@@ -70,7 +70,7 @@ const Download: React.FC = () => {
       navigator.clipboard.writeText(macInstallCommand);
       setNotificationMessage('Installation command copied to clipboard!');
     } else if (selectedPlatform === 'android') {
-      window.open('https://loot-link.com/s?I5BBincV', '_blank');
+      window.open('https://loot-link.com/s?wRE8XUuO', '_blank');
       setNotificationMessage('Redirecting to Android installation...');
     } else {
       setNotificationMessage(`${selectedPlatformData?.name} is currently ${selectedPlatformData?.status.toLowerCase()}`);
