@@ -14,7 +14,6 @@ const Footer: React.FC = () => {
   return ( 
     <footer className="bg-black/95 border-t py-16 px-4 sm:px-6 relative overflow-hidden"
             style={{ borderColor: `${colors.primary}20` }}>
-      {/* Background gradient */}
       <div 
         className="absolute inset-0 opacity-30"
         style={{
@@ -23,9 +22,7 @@ const Footer: React.FC = () => {
       ></div>
       
       <div className="max-w-6xl mx-auto relative z-10">
-        {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {/* Brand Section */}
           <div className="lg:col-span-1">
             <h3 
               className="font-orbitron font-black text-2xl sm:text-3xl mb-4"
@@ -83,7 +80,6 @@ const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Links Sections with Enhanced Hover */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
               <h4 
@@ -100,7 +96,6 @@ const Footer: React.FC = () => {
                       className="text-gray-400 hover:text-white transition-all duration-300 text-sm relative group inline-block font-orbitron"
                     >
                       <span className="relative z-10">{link}</span>
-                      {/* Clean underline effect */}
                       <span 
                         className="absolute -bottom-0.5 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full rounded-full"
                         style={{ 
@@ -108,7 +103,6 @@ const Footer: React.FC = () => {
                           boxShadow: `0 0 6px ${colors.primary}60`,
                         }}
                       ></span>
-                      {/* Secondary glow layer */}
                       <span 
                         className="absolute -bottom-1 left-0 w-0 h-1 transition-all duration-300 group-hover:w-full rounded-full blur-sm opacity-0 group-hover:opacity-100"
                         style={{ 
@@ -123,7 +117,6 @@ const Footer: React.FC = () => {
           ))}
         </div>
 
-        {/* Bottom Section */}
         <div 
           className="border-t pt-8 flex flex-col md:flex-row justify-between items-center"
           style={{ borderColor: `${colors.primary}20` }}
