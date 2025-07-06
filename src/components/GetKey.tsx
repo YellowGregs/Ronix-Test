@@ -57,7 +57,6 @@ const GetKey: React.FC = () => {
                 background: `linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.3))`,
               }}
             >
-              {/* Provider Logo */}
               <div className="mb-6">
                 <div 
                   className="w-16 h-16 mx-auto rounded-xl border flex items-center justify-center overflow-hidden"
@@ -111,7 +110,6 @@ const GetKey: React.FC = () => {
                   boxShadow: `0 8px 25px ${provider.color}30`,
                 }}
               >
-                {/* Animated background layers */}
                 <div 
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
                   style={{
@@ -119,7 +117,6 @@ const GetKey: React.FC = () => {
                   }}
                 ></div>
                 
-                {/* Shimmer effect */}
                 <div 
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700"
                   style={{
@@ -129,7 +126,6 @@ const GetKey: React.FC = () => {
                   }}
                 ></div>
 
-                {/* Pulse rings */}
                 <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300">
                   <div 
                     className="absolute inset-0 rounded-xl animate-ping"
@@ -140,7 +136,6 @@ const GetKey: React.FC = () => {
                   ></div>
                 </div>
 
-                {/* Content */}
                 <div className="relative z-10 flex items-center gap-3 group-hover:scale-105 transition-transform duration-300">
                   <div 
                     className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 group-hover:rotate-12"
@@ -157,7 +152,6 @@ const GetKey: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Bottom glow line */}
                 <div 
                   className="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   style={{
@@ -170,7 +164,6 @@ const GetKey: React.FC = () => {
           ))}
         </div>
 
-        {/* Instructions */}
         <div className="max-w-3xl mx-auto">
           <div 
             className="bg-black/30 backdrop-blur-sm rounded-2xl p-6 border"
