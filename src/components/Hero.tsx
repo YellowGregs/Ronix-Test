@@ -10,7 +10,20 @@ const Hero: React.FC = () => {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 px-4 sm:px-6">
       <div className="text-center z-10 max-w-4xl mx-auto w-full">
-        {/* Main Logo */}
+        {/* <div className="mb-8 animate-float">
+          <img 
+            src="https://files.catbox.moe/puvtcw.png" 
+            alt="Ronix Banner"
+            className="mx-auto max-w-full h-auto rounded-2xl shadow-2xl border"
+            style={{
+              borderColor: `${colors.primary}30`,
+              boxShadow: `0 25px 50px ${colors.primary}20, 0 0 100px ${colors.primary}10`,
+              maxHeight: '300px',
+              objectFit: 'contain'
+            }}
+          />
+        </div> */}
+
         <div className="mb-8 animate-float">
           <h1 
             className="font-orbitron font-black text-5xl sm:text-6xl md:text-7xl mb-6 relative"
@@ -20,7 +33,6 @@ const Hero: React.FC = () => {
             }}
           >
             RONIX
-            {/* Glow effect */}
             <div 
               className="absolute inset-0 font-orbitron font-black text-5xl sm:text-6xl md:text-7xl opacity-30 blur-sm -z-10"
               style={{ color: colors.primary }}
@@ -36,17 +48,15 @@ const Hero: React.FC = () => {
           ></div>
         </div>
 
-        {/* Tagline */}
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 animate-fadeInUp leading-tight">
           The Best Roblox Utility.
         </h2>
 
-        {/* Description */}
         <p className="text-lg sm:text-xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed animate-fadeInUp">
           Description
         </p>
 
-        {/* CTA Button - Normal Size with Fixed Icon Animation */} 
+          }
         <div className="flex justify-center animate-fadeInUp">
           <Link 
             to="/download"
@@ -69,7 +79,6 @@ const Hero: React.FC = () => {
               e.currentTarget.style.border = `1px solid ${colors.primary}60`;
             }}
           >
-            {/* Animated background pattern */}
             <div 
               className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               style={{
@@ -77,17 +86,14 @@ const Hero: React.FC = () => {
               }}
             ></div>
             
-            {/* Lightning effect */}
             <div className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <Zap size={12} style={{ color: colors.primaryLight }} className="animate-pulse" />
             </div>
             
-            {/* Sparkle effect */}
             <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <Sparkles size={10} style={{ color: colors.primaryLight }} />
             </div>
             
-            {/* Content */}
             <div className="relative z-10 flex items-center gap-3">
               <div 
                 className="flex items-center justify-center w-8 h-8 rounded-full"
@@ -102,7 +108,6 @@ const Hero: React.FC = () => {
               <span className="font-semibold tracking-wide text-shadow">Download</span>
             </div>
 
-            {/* Bottom shine line */}
             <div 
               className="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               style={{
@@ -110,7 +115,6 @@ const Hero: React.FC = () => {
               }}
             ></div>
 
-            {/* Side glow effects */}
             <div 
               className="absolute -left-1 top-1/2 transform -translate-y-1/2 w-0.5 h-6 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               style={{
