@@ -237,7 +237,7 @@ const Script: React.FC = () => {
 
               <div className="mt-6 p-4 bg-black/20 rounded-xl border" style={{ borderColor: `${colors.primary}15` }}>
                 <p className="text-gray-300 text-sm text-center">
-                  Copy the script above and paste it into your executor to access premium features for these supported games.
+                  Copy the script above and paste it into your executor that supported these games.
                 </p>
               </div>
             </div>
