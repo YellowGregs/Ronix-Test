@@ -5,10 +5,11 @@ import { useTheme } from '../context/ThemeContext';
 import Notification from './Notification';
 
 const Download: React.FC = () => {
-  const [selectedPlatform, setSelectedPlatform] = useState('android'); // Changed default to android
+  const [selectedPlatform, setSelectedPlatform] = useState('android');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
   const [notificationMessage, setNotificationMessage] = useState('');
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
 
@@ -18,8 +19,8 @@ const Download: React.FC = () => {
       name: 'Windows', 
       icon: <FaWindows size={18} />, 
       version: 'v.1.0.0',
-      status: 'Discontinued',
-      statusColor: '#EF4444'
+      status: 'W.I.P',
+      statusColor: '#F59E0B'
     },
     { 
       id: 'macos', 
@@ -51,6 +52,17 @@ const Download: React.FC = () => {
   const availablePlatforms = platforms.filter(p => p.id !== selectedPlatform);
 
   const macInstallCommand = `cd ~/ && curl -s "https://raw.githubusercontent.com/Nexus42Dev/RonixMac/refs/heads/main/install.sh" | bash </dev/tty`;
+
+  const handlePlatformChange = (newPlatform: string) => {
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setSelectedPlatform(newPlatform);
+      setIsDropdownOpen(false);
+      setTimeout(() => {
+        setIsTransitioning(false);
+      }, 150);
+    }, 150);
+  };
 
   const handleDownload = () => {
     if (selectedPlatform === 'macos') {
@@ -98,7 +110,7 @@ const Download: React.FC = () => {
         onClose={() => setShowNotification(false)}
       />
       
-      <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6 page-transition">
+      <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
         <div className="text-center z-10 max-w-4xl mx-auto w-full">
           {/* Header */}
           <div className="mb-12">
@@ -146,7 +158,7 @@ const Download: React.FC = () => {
                       e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
                     }}
                   >
-                    <div className="flex items-center space-x-3">
+                    <div className={`flex items-center space-x-3 transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
                       <div 
                         className="flex items-center justify-center w-8 h-8 rounded-lg"
                         style={{ 
@@ -194,10 +206,7 @@ const Download: React.FC = () => {
                       {availablePlatforms.map((platform) => (
                         <button
                           key={platform.id}
-                          onClick={() => {
-                            setSelectedPlatform(platform.id);
-                            setIsDropdownOpen(false);
-                          }}
+                          onClick={() => handlePlatformChange(platform.id)}
                           className="w-full flex items-center space-x-3 p-3 text-left transition-all duration-300 hover:bg-white/5"
                         >
                           <div 
@@ -233,7 +242,7 @@ const Download: React.FC = () => {
 
               {/* macOS Installation Instructions - Improved Design */}
               {selectedPlatform === 'macos' && (
-                <div className="mb-6 p-5 bg-black/30 rounded-xl border" style={{ borderColor: `${colors.primary}20` }}>
+                <div className={`mb-6 p-5 bg-black/30 rounded-xl border transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`} style={{ borderColor: `${colors.primary}20` }}>
                   <div className="flex items-center gap-3 mb-4">
                     <div 
                       className="flex items-center justify-center w-10 h-10 rounded-xl"
@@ -293,11 +302,11 @@ const Download: React.FC = () => {
                 </div>
               )}
 
-              {/* Enhanced Download Button */}
+              {/* Enhanced Download Button - No Scale Animation */}
               <button
                 onClick={handleDownload}
                 disabled={selectedPlatformData?.status === 'Discontinued' || selectedPlatformData?.status === 'W.I.P'}
-                className="download-button w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-500 group relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-500 group relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{
                   background: selectedPlatformData?.status === 'Discontinued' || selectedPlatformData?.status === 'W.I.P' 
                     ? '#6B7280' 
@@ -337,7 +346,7 @@ const Download: React.FC = () => {
                 </div>
 
                 {/* Content */}
-                <div className="relative z-10 flex items-center gap-3 group-hover:scale-105 transition-transform duration-300">
+                <div className={`relative z-10 flex items-center gap-3 transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
                   <div 
                     className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 group-hover:rotate-12"
                     style={{
@@ -379,7 +388,7 @@ const Download: React.FC = () => {
               >
                 Features
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
                 {features.map((feature, index) => (
                   <div key={index} className="flex items-center space-x-3 group p-3 rounded-xl transition-all duration-300 hover:bg-white/5">
                     <div 
