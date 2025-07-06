@@ -61,27 +61,6 @@ const Footer: React.FC = () => {
               >
                 <FaDiscord className="text-gray-300 group-hover:text-white transition-colors duration-300" size={16} />
               </button>
-              <a
-                href="https://github.com/AdvanceFTeam"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-300 hover:scale-110 border group"
-                style={{
-                  backgroundColor: `${colors.primary}15`,
-                  borderColor: `${colors.primary}30`,
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = colors.primary;
-                  e.currentTarget.style.borderColor = colors.primary;
-                  e.currentTarget.style.boxShadow = `0 0 20px ${colors.primary}50`;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = `${colors.primary}15`;
-                  e.currentTarget.style.borderColor = `${colors.primary}30`;
-                  e.currentTarget.style.boxShadow = 'none';
-                }}
-              >
-              </a>
             </div>
           </div>
 
