@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Copy, Code, Play, Star, CheckCircle } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import Notification from './Notification';
+import Footer from './Footer';
 
 const Script: React.FC = () => {
   const [showNotification, setShowNotification] = useState(false);
@@ -95,7 +96,7 @@ const Script: React.FC = () => {
               </div>
 
               <div 
-                className="bg-black/60 p-4 rounded-xl border font-mono text-sm text-gray-300 mb-4 relative group max-h-32 overflow-hidden"
+                className="bg-black/60 p-4 rounded-lg border font-mono text-sm text-gray-300 mb-4 relative group max-h-32 overflow-hidden"
                 style={{ borderColor: `${colors.primary}20` }}
               >
                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -248,6 +249,8 @@ const Script: React.FC = () => {
           </div>
         </div>
       </section>
+      
+      <Footer />
     </>
   );
 };
