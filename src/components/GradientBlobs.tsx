@@ -7,7 +7,6 @@ const GradientBlobs: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {/* Navbar visibility blob - top center */}
       <div 
         className="absolute top-0 left-1/2 transform -translate-x-1/2 w-96 h-32 rounded-full blur-3xl"
         style={{
@@ -16,7 +15,6 @@ const GradientBlobs: React.FC = () => {
         }}
       ></div>
 
-      {/* Large blob - top left */}
       <div 
         className="absolute -top-40 -left-40 w-80 sm:w-96 h-80 sm:h-96 rounded-full blur-3xl animate-blob"
         style={{
@@ -24,7 +22,6 @@ const GradientBlobs: React.FC = () => {
         }}
       ></div>
       
-      {/* Medium blob - top right */}
       <div 
         className="absolute -top-20 -right-20 w-60 sm:w-72 h-60 sm:h-72 rounded-full blur-3xl animate-blob animation-delay-2000"
         style={{
@@ -32,7 +29,6 @@ const GradientBlobs: React.FC = () => {
         }}
       ></div>
       
-      {/* Large blob - bottom right */}
       <div 
         className="absolute -bottom-40 -right-40 w-72 sm:w-80 h-72 sm:h-80 rounded-full blur-3xl animate-blob animation-delay-4000"
         style={{
@@ -40,7 +36,6 @@ const GradientBlobs: React.FC = () => {
         }}
       ></div>
       
-      {/* Medium blob - bottom left */}
       <div 
         className="absolute -bottom-20 -left-20 w-56 sm:w-64 h-56 sm:h-64 rounded-full blur-3xl animate-blob animation-delay-6000"
         style={{
@@ -48,7 +43,6 @@ const GradientBlobs: React.FC = () => {
         }}
       ></div>
       
-      {/* Small floating blob - center */}
       <div 
         className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 sm:w-48 h-40 sm:h-48 rounded-full blur-2xl animate-float-slow"
         style={{
@@ -56,7 +50,6 @@ const GradientBlobs: React.FC = () => {
         }}
       ></div>
 
-      {/* Additional floating elements */}
       <div 
         className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full blur-2xl animate-float animation-delay-2000"
         style={{
@@ -70,8 +63,6 @@ const GradientBlobs: React.FC = () => {
           background: `radial-gradient(circle, ${colors.primaryDark}20, transparent)`,
         }}
       ></div>
-
-      {/* Animated particles */}
       <div 
         className="absolute top-1/3 right-1/3 w-16 h-16 rounded-full blur-lg animate-pulse"
         style={{
@@ -88,7 +79,6 @@ const GradientBlobs: React.FC = () => {
         }}
       ></div>
 
-      {/* Side accent blobs */}
       <div 
         className="absolute top-1/2 -left-10 w-28 h-40 rounded-full blur-2xl animate-drift"
         style={{
@@ -103,7 +93,6 @@ const GradientBlobs: React.FC = () => {
         }}
       ></div>
 
-      {/* More background blobs for depth */}
       <div 
         className="absolute top-3/4 left-1/6 w-36 h-36 rounded-full blur-3xl animate-float animation-delay-6000"
         style={{
@@ -118,7 +107,6 @@ const GradientBlobs: React.FC = () => {
         }}
       ></div>
 
-      {/* Corner accent blobs */}
       <div 
         className="absolute top-10 left-10 w-20 h-20 rounded-full blur-xl animate-pulse"
         style={{
