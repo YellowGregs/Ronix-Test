@@ -109,24 +109,58 @@ const Script: React.FC = () => {
 
               <button
                 onClick={handleCopyScript}
-                className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-300 hover:scale-105 group relative overflow-hidden"
+                className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-700 group relative overflow-hidden"
                 style={{
                   background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
                   boxShadow: `0 8px 25px ${colors.primary}30`,
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = `linear-gradient(135deg, ${colors.primaryLight}, ${colors.primary})`;
-                  e.currentTarget.style.boxShadow = `0 12px 35px ${colors.primary}40`;
-                  e.currentTarget.style.transform = 'scale(1.05) translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`;
-                  e.currentTarget.style.boxShadow = `0 8px 25px ${colors.primary}30`;
-                  e.currentTarget.style.transform = 'scale(1)';
-                }}
               >
-                <Copy size={18} />
-                <span>Copy Script</span>
+                <div 
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700"
+                  style={{
+                    background: `linear-gradient(135deg, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight})`,
+                  }}
+                ></div>
+                
+                <div 
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-1000"
+                  style={{
+                    background: `linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%)`,
+                    transform: 'translateX(-100%)',
+                    animation: 'shimmer 2s ease-in-out infinite',
+                  }}
+                ></div>
+
+                <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <div 
+                    className="absolute inset-0 rounded-xl animate-ping"
+                    style={{
+                      background: `linear-gradient(135deg, ${colors.primary}30, transparent)`,
+                      animationDuration: '2.5s',
+                    }}
+                  ></div>
+                </div>
+
+                <div className="relative z-10 flex items-center gap-3 group-hover:scale-105 transition-transform duration-500">
+                  <div 
+                    className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-500 group-hover:rotate-12"
+                    style={{
+                      background: `linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1))`,
+                      boxShadow: `0 0 15px ${colors.primary}60`,
+                    }}
+                  >
+                    <Copy size={16} className="text-white drop-shadow-lg" />
+                  </div>
+                  <span className="font-semibold tracking-wide">Copy Script</span>
+                </div>
+
+                <div 
+                  className="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  style={{
+                    background: `linear-gradient(to right, transparent, ${colors.primary}, transparent)`,
+                    boxShadow: `0 0 10px ${colors.primary}`,
+                  }}
+                ></div>
               </button>
             </div>
           </div>
@@ -161,7 +195,7 @@ const Script: React.FC = () => {
                     }}
                   >
                     <div 
-                      className="w-full h-24 rounded-lg mb-3 flex items-center justify-center border overflow-hidden"
+                      className="w-full h-32 rounded-lg mb-3 flex items-center justify-center border overflow-hidden"
                       style={{ 
                         backgroundColor: 'rgba(0, 0, 0, 0.6)',
                         borderColor: `${colors.primary}30`
@@ -172,6 +206,7 @@ const Script: React.FC = () => {
                           src={game.thumbnail} 
                           alt={game.name}
                           className="w-full h-full object-cover rounded-lg transition-transform duration-300 group-hover:scale-110"
+                          style={{ objectFit: 'cover' }}
                         />
                       ) : (
                         <div className="text-gray-500 text-sm">No Image</div>
@@ -202,7 +237,7 @@ const Script: React.FC = () => {
 
               <div className="mt-6 p-4 bg-black/20 rounded-xl border" style={{ borderColor: `${colors.primary}15` }}>
                 <p className="text-gray-300 text-sm text-center">
-                  Copy the script above and paste it into your executor for these supported games.
+                  Copy the script above and paste it into your executor to access premium features for these supported games.
                 </p>
               </div>
             </div>
