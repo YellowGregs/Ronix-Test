@@ -127,7 +127,7 @@ const Footer: React.FC = () => {
           style={{ borderColor: `${colors.primary}20` }}
         >
           <div className="text-gray-400 text-sm mb-4 md:mb-0 font-orbitron">
-            © 2025 Ronix. All rights reserved.
+            © 2025 Ronix Hub. All rights reserved.
           </div>
           <div className="flex items-center space-x-4">
             <div className="text-gray-400 text-sm font-orbitron">
