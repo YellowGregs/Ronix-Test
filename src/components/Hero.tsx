@@ -56,7 +56,6 @@ const Hero: React.FC = () => {
           Description
         </p>
 
-          }
         <div className="flex justify-center animate-fadeInUp">
           <Link 
             to="/download"
