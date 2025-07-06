@@ -77,7 +77,6 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     setThemeState(newTheme);
     localStorage.setItem('ronix-theme', newTheme);
     
-    // Update scrollbar colors
     updateScrollbarColors(themeColors[newTheme]);
   };
 
@@ -95,7 +94,6 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       }
     `;
     
-    // Remove existing scrollbar styles
     const existingStyle = document.getElementById('scrollbar-theme');
     if (existingStyle) {
       existingStyle.remove();
@@ -106,7 +104,6 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   };
 
   useEffect(() => {
-    // Update scrollbar colors on theme change
     updateScrollbarColors(themeColors[theme]);
   }, [theme]);
 
