@@ -40,10 +40,10 @@ const Features: React.FC = () => {
               textShadow: `0 0 30px ${colors.primary}50`,
             }}
           >
-            Features
+            Why Choose Ronix Hub?
           </h2>
           <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto">
-            Here are some features on Ronix.
+            Here are some stuff why you should choose ronix.
           </p>
         </div>
 
