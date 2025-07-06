@@ -112,7 +112,6 @@ const Download: React.FC = () => {
       
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
         <div className="text-center z-10 max-w-4xl mx-auto w-full">
-          {/* Header */}
           <div className="mb-12">
             <h1 
               className="font-orbitron font-black text-3xl sm:text-4xl md:text-5xl mb-6"
@@ -128,7 +127,6 @@ const Download: React.FC = () => {
             </p>
           </div>
 
-          {/* Main Download Card */}
           <div className="max-w-lg mx-auto mb-12">
             <div 
               className="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border transition-all duration-300 hover:border-opacity-60"
@@ -137,7 +135,6 @@ const Download: React.FC = () => {
                 background: `linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.3))`,
               }}
             >
-              {/* Platform Selector */}
               <div className="mb-6">
                 <label className="block text-white font-medium mb-3 text-left text-sm">
                   Select Platform
@@ -197,7 +194,6 @@ const Download: React.FC = () => {
                     />
                   </button>
 
-                  {/* Dropdown opens upward - only show non-selected platforms */}
                   {isDropdownOpen && (
                     <div 
                       className="absolute bottom-full left-0 right-0 mb-2 bg-black/95 backdrop-blur-sm border rounded-xl overflow-hidden z-20 animate-slideDown"
@@ -240,7 +236,6 @@ const Download: React.FC = () => {
                 </div>
               </div>
 
-              {/* macOS Installation Instructions - Improved Design */}
               {selectedPlatform === 'macos' && (
                 <div className={`mb-6 p-5 bg-black/30 rounded-xl border transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`} style={{ borderColor: `${colors.primary}20` }}>
                   <div className="flex items-center gap-3 mb-4">
@@ -283,7 +278,6 @@ const Download: React.FC = () => {
                       </div>
                     </div>
                     
-                    {/* Hover effect overlay */}
                     <div 
                       className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-lg"
                       style={{
@@ -302,7 +296,6 @@ const Download: React.FC = () => {
                 </div>
               )}
 
-              {/* Enhanced Download Button - No Scale Animation */}
               <button
                 onClick={handleDownload}
                 disabled={selectedPlatformData?.status === 'Discontinued' || selectedPlatformData?.status === 'W.I.P'}
@@ -316,7 +309,6 @@ const Download: React.FC = () => {
                     : `0 8px 25px ${colors.primary}30`,
                 }}
               >
-                {/* Animated background layers */}
                 <div 
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
                   style={{
@@ -324,7 +316,6 @@ const Download: React.FC = () => {
                   }}
                 ></div>
                 
-                {/* Shimmer effect */}
                 <div 
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700"
                   style={{
@@ -334,7 +325,6 @@ const Download: React.FC = () => {
                   }}
                 ></div>
 
-                {/* Pulse rings */}
                 <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300">
                   <div 
                     className="absolute inset-0 rounded-xl animate-ping"
@@ -345,7 +335,6 @@ const Download: React.FC = () => {
                   ></div>
                 </div>
 
-                {/* Content */}
                 <div className={`relative z-10 flex items-center gap-3 transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
                   <div 
                     className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 group-hover:rotate-12"
@@ -364,7 +353,6 @@ const Download: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Bottom glow line */}
                 <div 
                   className="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   style={{
@@ -376,7 +364,6 @@ const Download: React.FC = () => {
             </div>
           </div>
 
-          {/* Features Only */}
           <div className="max-w-2xl mx-auto">
             <div 
               className="bg-black/30 backdrop-blur-sm rounded-2xl p-6 border"
