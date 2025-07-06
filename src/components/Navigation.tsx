@@ -21,7 +21,6 @@ const Navigation: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Home, Download, Script, and Get Key nav items
   const navItems = [
     { name: 'Home', path: '/' },
     { name: 'Download', path: '/download' },
@@ -63,7 +62,6 @@ const Navigation: React.FC = () => {
         }}
       >
         <div className="flex items-center justify-between gap-8">
-          {/* Logo */}
           <Link to="/" className="flex items-center">
             <h1 
               className="font-orbitron font-black text-xl transition-all duration-200 hover:scale-105 cursor-pointer"
@@ -76,7 +74,6 @@ const Navigation: React.FC = () => {
             </h1>
           </Link>
 
-          {/* Desktop Navigation Links */}
           <div className="hidden sm:flex items-center space-x-8">
             {navItems.map((item) => (
               <Link
@@ -86,7 +83,6 @@ const Navigation: React.FC = () => {
                 className="relative text-gray-300 hover:text-white transition-all duration-300 font-medium text-sm tracking-wide group py-2 font-orbitron"
               >
                 {item.name}
-                {/* Clean underline effect */}
                 <span 
                   className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 transition-all duration-300 group-hover:w-full rounded-full"
                   style={{
@@ -94,7 +90,6 @@ const Navigation: React.FC = () => {
                     boxShadow: `0 0 8px ${colors.primary}60`,
                   }}
                 ></span>
-                {/* Secondary glow layer */}
                 <span 
                   className="absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 w-0 h-1 transition-all duration-300 group-hover:w-3/4 rounded-full blur-sm opacity-0 group-hover:opacity-100"
                   style={{
@@ -105,9 +100,7 @@ const Navigation: React.FC = () => {
             ))}
           </div>
 
-          {/* Right Section */}
           <div className="flex items-center space-x-3">
-            {/* Theme Selector */}
             <div className="relative">
               <button
                 onClick={() => setShowThemeMenu(!showThemeMenu)}
@@ -145,7 +138,6 @@ const Navigation: React.FC = () => {
               )}
             </div>
 
-            {/* Discord Button */}
             <button 
               className="flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-200 hover:scale-105 group"
               style={{
@@ -166,7 +158,6 @@ const Navigation: React.FC = () => {
               />
             </button>
 
-            {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="sm:hidden flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-200"
@@ -185,13 +176,11 @@ const Navigation: React.FC = () => {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-40 sm:hidden">
-          {/* Backdrop */}
           <div 
             className="absolute inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setIsMobileMenuOpen(false)}
           ></div>
           
-          {/* Menu Content */}
           <div 
             className="absolute top-20 left-4 right-4 bg-black/95 backdrop-blur-md border rounded-2xl p-6 animate-slideDown"
             style={{ 
@@ -199,7 +188,6 @@ const Navigation: React.FC = () => {
               boxShadow: `0 25px 50px ${colors.primary}30`,
             }}
           >
-            {/* Header */}
             <div className="flex items-center justify-between mb-6">
               <h3 
                 className="font-orbitron font-bold text-lg"
@@ -218,7 +206,6 @@ const Navigation: React.FC = () => {
               </button>
             </div>
 
-            {/* Navigation Links */}
             <div className="space-y-3 mb-6">
               {navItems.map((item) => (
                 <Link
@@ -248,7 +235,6 @@ const Navigation: React.FC = () => {
               ))}
             </div>
 
-            {/* Theme Selector in Mobile */}
             <div className="border-t pt-4" style={{ borderColor: `${colors.primary}20` }}>
               <h4 className="text-gray-300 font-medium mb-3 text-sm font-orbitron">Choose Theme</h4>
               <div className="grid grid-cols-5 gap-2">
