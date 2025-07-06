@@ -9,28 +9,20 @@ const FAQ: React.FC = () => {
 
   const faqs = [
     {
-      question: 'What is Ronix and how does it work?',
-      answer: 'Ronix is a premium gaming platform designed to enhance your gaming experience with advanced features, security, and performance optimization.',
+      question: 'Is Ronix Hub safe to use?',
+      answer: 'Yes, Ronix Hub uses advanced anti-detection technology and is regularly updated to ensure maximum safety and security for all users.',
     },
     {
-      question: 'Is Ronix safe to use?',
-      answer: 'Absolutely! Ronix uses military-grade encryption and anti-cheat protection. Our anti-cheat protection ensures fair play.',
+      question: 'Which platforms are supported?',
+      answer: 'Ronix Hub supports Windows, macOS, iOS, and Android. Download the appropriate version for your device from the download page.',
     },
     {
-      question: 'Which games are supported?',
-      answer: 'Ronix supports all major gaming platforms and popular titles. Our integration system is constantly updated to support new games.',
+      question: 'Do I need to pay for Ronix Hub?',
+      answer: 'Ronix Hub offers both free and premium tiers. The free version includes core functionality, while premium unlocks advanced features and priority support.',
     },
     {
-      question: 'How much does Ronix cost?',
-      answer: 'We offer flexible pricing plans including a free tier with basic features. Premium plans start at competitive rates.',
-    },
-    {
-      question: 'Can I use Ronix on multiple devices?',
-      answer: 'Yes! Your Ronix account works across all your devices. You can seamlessly switch between PC, mobile, and other platforms.',
-    },
-    {
-      question: 'What kind of support do you provide?',
-      answer: 'We provide 24/7 customer support through multiple channels including live chat, email, and our Discord community.',
+      question: 'How do I get support?',
+      answer: 'Join our Discord community for instant support, updates, and to connect with other users. Our team is active and ready to help!',
     },
   ];
 
@@ -57,7 +49,6 @@ const FAQ: React.FC = () => {
           </p>
         </div>
 
-        {/* FAQ Items */}
         <div className="space-y-3">
           {faqs.map((faq, index) => (
             <div
@@ -70,7 +61,6 @@ const FAQ: React.FC = () => {
                 boxShadow: openIndex === index ? `0 10px 25px ${colors.primary}20` : undefined,
               }}
             >
-              {/* Gradient background for active state */}
               <div 
                 className={`absolute inset-0 transition-opacity duration-300 ${
                   openIndex === index ? 'opacity-100' : 'opacity-0'
