@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
         </h2>
 
         <p className="text-lg sm:text-xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed animate-fadeInUp">
-          Description
+          The ultimate solution for undetected, stable, and performant automation
         </p>
 
         <div className="flex justify-center animate-fadeInUp">
