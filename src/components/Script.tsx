@@ -57,7 +57,6 @@ const Script: React.FC = () => {
       
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
         <div className="text-center z-10 max-w-5xl mx-auto w-full">
-          {/* Header */}
           <div className="mb-12">
             <h1 
               className="font-orbitron font-black text-3xl sm:text-4xl md:text-5xl mb-6"
@@ -73,7 +72,6 @@ const Script: React.FC = () => {
             </p>
           </div>
 
-          {/* Script Code Card */}
           <div className="max-w-3xl mx-auto mb-12">
             <div 
               className="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border transition-all duration-300"
@@ -96,7 +94,6 @@ const Script: React.FC = () => {
                 </div>
               </div>
 
-              {/* Script Code Display */}
               <div 
                 className="bg-black/60 p-4 rounded-xl border font-mono text-sm text-gray-300 break-all mb-4 relative group"
                 style={{ borderColor: `${colors.primary}20` }}
@@ -110,7 +107,6 @@ const Script: React.FC = () => {
                 {scriptCode}
               </div>
 
-              {/* Copy Button */}
               <button
                 onClick={handleCopyScript}
                 className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-300 hover:scale-105 group relative overflow-hidden"
@@ -135,7 +131,6 @@ const Script: React.FC = () => {
             </div>
           </div>
 
-          {/* Supported Games */}
           <div className="max-w-4xl mx-auto">
             <div 
               className="bg-black/30 backdrop-blur-sm rounded-2xl p-6 border"
@@ -165,7 +160,6 @@ const Script: React.FC = () => {
                       e.currentTarget.style.background = 'rgba(0, 0, 0, 0.4)';
                     }}
                   >
-                    {/* Game Thumbnail */}
                     <div 
                       className="w-full h-24 rounded-lg mb-3 flex items-center justify-center border overflow-hidden"
                       style={{ 
@@ -184,7 +178,6 @@ const Script: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Game Name */}
                     <div className="flex items-center justify-between">
                       <h4 className="text-white font-medium text-sm group-hover:text-gray-100 transition-colors duration-300">
                         {game.name}
@@ -197,7 +190,6 @@ const Script: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Hover glow effect */}
                     <div 
                       className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none"
                       style={{
@@ -208,10 +200,9 @@ const Script: React.FC = () => {
                 ))}
               </div>
 
-              {/* Instructions */}
               <div className="mt-6 p-4 bg-black/20 rounded-xl border" style={{ borderColor: `${colors.primary}15` }}>
                 <p className="text-gray-300 text-sm text-center">
-                  Copy the script above and paste it into your executor to access premium features for these supported games.
+                  Copy the script above and paste it into your executor for these supported games.
                 </p>
               </div>
             </div>
