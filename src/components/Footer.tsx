@@ -62,7 +62,9 @@ const Footer: React.FC = () => {
                 <FaDiscord className="text-gray-300 group-hover:text-white transition-colors duration-300" size={16} />
               </button>
               <a
-                href="#"
+                href="https://github.com/AdvanceFTeam"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-300 hover:scale-110 border group"
                 style={{
                   backgroundColor: `${colors.primary}15`,
