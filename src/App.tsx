@@ -77,11 +77,9 @@ function App() {
     <ThemeProvider>
       <Router>
         <div className="min-h-screen bg-black relative overflow-hidden">
-          {/* Animated Background */}
           <GradientBlobs />
           <ShootingStars />
           
-          {/* Main Content */}
           <div className="relative z-10">
             <Navigation />
             <AnimatedRoutes />
