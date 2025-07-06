@@ -43,7 +43,7 @@ const Hero: React.FC = () => {
 
         {/* Description */}
         <p className="text-lg sm:text-xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed animate-fadeInUp">
-          The best Roblox Utility
+          Description
         </p>
 
         {/* CTA Button - Normal Size with Fixed Icon Animation */} 
