@@ -133,7 +133,7 @@ const Footer: React.FC = () => {
               style={{ backgroundColor: colors.primary }}
             ></div>
             <div className="flex items-center space-x-2 text-gray-400 text-sm font-orbitron">
-              <span>Made with</span>
+              <span>Made in</span>
               <FaReact 
                 className="animate-spin" 
                 style={{ 
