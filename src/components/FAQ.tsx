@@ -33,7 +33,6 @@ const FAQ: React.FC = () => {
   return (
     <section id="faq" className="py-12 px-4 sm:px-6 relative">
       <div className="max-w-3xl mx-auto">
-        {/* Section Header */}
         <div className="text-center mb-10">
           <h2 
             className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 font-orbitron"
