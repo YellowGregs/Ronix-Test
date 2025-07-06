@@ -6,6 +6,10 @@ const Footer: React.FC = () => {
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
 
+  const handleDiscordClick = () => {
+    window.open('https://discord.com/invite/ronix', '_blank');
+  };
+
   const footerLinks = {
     'Quick Links': ['Features', 'Download'],
     'Community': ['Discord'],
@@ -37,8 +41,8 @@ const Footer: React.FC = () => {
               A Roblox Utility 
             </p>
             <div className="flex space-x-3">
-              <a
-                href="#"
+              <button
+                onClick={handleDiscordClick}
                 className="flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-300 hover:scale-110 border group"
                 style={{
                   backgroundColor: `${colors.primary}15`,
@@ -56,7 +60,7 @@ const Footer: React.FC = () => {
                 }}
               >
                 <FaDiscord className="text-gray-300 group-hover:text-white transition-colors duration-300" size={16} />
-              </a>
+              </button>
               <a
                 href="#"
                 className="flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-300 hover:scale-110 border group"
@@ -91,9 +95,9 @@ const Footer: React.FC = () => {
               <ul className="space-y-3">
                 {links.map((link) => (
                   <li key={link}>
-                    <a
-                      href="#"
-                      className="text-gray-400 hover:text-white transition-all duration-300 text-sm relative group inline-block font-orbitron"
+                    <button
+                      onClick={link === 'Discord' ? handleDiscordClick : undefined}
+                      className="text-gray-400 hover:text-white transition-all duration-300 text-sm relative group inline-block font-orbitron cursor-pointer"
                     >
                       <span className="relative z-10">{link}</span>
                       <span 
@@ -109,7 +113,7 @@ const Footer: React.FC = () => {
                           background: `linear-gradient(90deg, transparent, ${colors.primary}80, transparent)`,
                         }}
                       ></span>
-                    </a>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -126,7 +130,31 @@ const Footer: React.FC = () => {
           </div>
           <div className="flex items-center space-x-4">
             <div className="text-gray-400 text-sm font-orbitron">
-              Designed by <span style={{ color: colors.primary }}>AdvanceFalling Team</span>
+              Designed by{' '}
+              <a 
+                href="https://github.com/AdvanceFTeam" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="transition-all duration-300 hover:scale-105 relative group"
+                style={{ color: colors.primary }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = colors.primaryLight;
+                  e.currentTarget.style.textShadow = `0 0 10px ${colors.primary}60`;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = colors.primary;
+                  e.currentTarget.style.textShadow = 'none';
+                }}
+              >
+                AdvanceFalling Team
+                <span 
+                  className="absolute -bottom-0.5 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full rounded-full"
+                  style={{ 
+                    background: `linear-gradient(90deg, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight})`,
+                    boxShadow: `0 0 6px ${colors.primary}60`,
+                  }}
+                ></span>
+              </a>
             </div>
             <div 
               className="w-2 h-2 rounded-full animate-pulse"

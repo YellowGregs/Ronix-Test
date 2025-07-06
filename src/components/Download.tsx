@@ -255,7 +255,7 @@ const Download: React.FC = () => {
                   </div>
                   
                   <div 
-                    className="bg-black/60 p-4 rounded-lg border font-mono text-sm text-gray-300 cursor-pointer hover:bg-black/70 transition-all duration-200 group relative overflow-hidden"
+                    className="bg-black/60 p-4 rounded-lg border font-mono text-sm text-gray-300 cursor-pointer hover:bg-black/70 transition-all duration-200 group relative overflow-hidden max-h-32"
                     style={{ borderColor: `${colors.primary}30` }}
                     onClick={() => {
                       navigator.clipboard.writeText(macInstallCommand);
@@ -264,9 +264,11 @@ const Download: React.FC = () => {
                     }}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <code className="flex-1 break-all leading-relaxed">
-                        {macInstallCommand}
-                      </code>
+                      <div className="flex-1 overflow-y-auto custom-scrollbar max-h-24">
+                        <code className="break-all leading-relaxed block">
+                          {macInstallCommand}
+                        </code>
+                      </div>
                       <div 
                         className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 group-hover:scale-110 flex-shrink-0"
                         style={{ 

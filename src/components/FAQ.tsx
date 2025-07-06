@@ -52,7 +52,7 @@ const FAQ: React.FC = () => {
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className={`group relative bg-black/30 backdrop-blur-sm rounded-xl border transition-all duration-300 overflow-hidden ${
+              className={`group relative bg-black/30 backdrop-blur-sm rounded-xl border transition-all duration-500 overflow-hidden ${
                 openIndex === index ? 'shadow-lg' : ''
               }`}
               style={{
@@ -61,7 +61,7 @@ const FAQ: React.FC = () => {
               }}
             >
               <div 
-                className={`absolute inset-0 transition-opacity duration-300 ${
+                className={`absolute inset-0 transition-all duration-500 ${
                   openIndex === index ? 'opacity-100' : 'opacity-0'
                 }`}
                 style={{
@@ -78,7 +78,7 @@ const FAQ: React.FC = () => {
                 </h3>
                 
                 <div 
-                  className={`flex items-center justify-center w-7 h-7 rounded-lg border transition-all duration-300 flex-shrink-0 ${
+                  className={`flex items-center justify-center w-7 h-7 rounded-lg border transition-all duration-500 flex-shrink-0 ${
                     openIndex === index ? 'rotate-180' : ''
                   }`}
                   style={{
@@ -94,18 +94,20 @@ const FAQ: React.FC = () => {
                 </div>
               </button>
               
-              <div className={`transition-all duration-300 ease-in-out ${
-                openIndex === index 
-                  ? 'max-h-32 opacity-100' 
-                  : 'max-h-0 opacity-0'
-              } overflow-hidden`}>
+              <div 
+                className={`transition-all duration-500 ease-in-out overflow-hidden ${
+                  openIndex === index 
+                    ? 'max-h-40 opacity-100' 
+                    : 'max-h-0 opacity-0'
+                }`}
+              >
                 <div className="px-4 pb-4">
                   <div 
                     className="border-t pt-3"
                     style={{ borderColor: `${colors.primary}15` }}
                   >
-                    <div className={`transform transition-all duration-300 ${
-                      openIndex === index ? 'translate-y-0' : 'translate-y-2'
+                    <div className={`transform transition-all duration-500 ${
+                      openIndex === index ? 'translate-y-0 scale-100' : 'translate-y-2 scale-95'
                     }`}>
                       <p className="text-gray-300 leading-relaxed text-xs sm:text-sm">
                         {faq.answer}

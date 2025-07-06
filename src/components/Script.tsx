@@ -95,7 +95,7 @@ const Script: React.FC = () => {
               </div>
 
               <div 
-                className="bg-black/60 p-4 rounded-xl border font-mono text-sm text-gray-300 break-all mb-4 relative group"
+                className="bg-black/60 p-4 rounded-xl border font-mono text-sm text-gray-300 mb-4 relative group max-h-32 overflow-hidden"
                 style={{ borderColor: `${colors.primary}20` }}
               >
                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -104,7 +104,11 @@ const Script: React.FC = () => {
                     style={{ backgroundColor: colors.primary }}
                   ></div>
                 </div>
-                {scriptCode}
+                <div className="overflow-y-auto custom-scrollbar max-h-24">
+                  <code className="break-all leading-relaxed block">
+                    {scriptCode}
+                  </code>
+                </div>
               </div>
 
               <button
