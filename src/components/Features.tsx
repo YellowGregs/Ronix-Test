@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Zap, Users, Gamepad2, Star, Lock, Gauge } from 'lucide-react';
+import { Shield, Zap, Users, Gamepad2, Star, Lock, Gauge, Code } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 const Features: React.FC = () => {
@@ -23,7 +23,7 @@ const Features: React.FC = () => {
       description: 'Lightning-fast execution with exceptional performance optimization. Our utilities are engineered for speed and efficiency, delivering rapid results while maintaining minimal resource usage, so you can enjoy smooth operation without compromising your devices performance.',
     },
     {
-      icon: <Star size={20} />,
+      icon: <Code size={20} />,
       title: 'Script Support',
       description: 'Amazing script support which allows you to run nearly every script available, with limitations only being the script itself and its current status. Any reports of scripts not working are addressed actively by our development team, ensuring maximum compatibility and functionality.',
     },
