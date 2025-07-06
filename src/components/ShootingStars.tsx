@@ -43,7 +43,6 @@ const ShootingStars: React.FC = () => {
             filter: 'brightness(1.5)',
           }}
         >
-          {/* Bright core */}
           <div 
             className="absolute inset-0 rounded-full blur-sm animate-pulse"
             style={{ 
@@ -51,7 +50,6 @@ const ShootingStars: React.FC = () => {
               animationDuration: '0.8s',
             }}
           ></div>
-          {/* Outer glow */}
           <div 
             className="absolute -inset-2 rounded-full blur-md animate-pulse"
             style={{ 
