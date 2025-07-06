@@ -3,6 +3,7 @@ import { Download as DownloadIcon, ChevronDown, Shield, Zap, Users, Star, Lock, 
 import { FaWindows, FaApple, FaAndroid } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
 import Notification from './Notification';
+import Footer from './Footer';
 
 const Download: React.FC = () => {
   const [selectedPlatform, setSelectedPlatform] = useState('android');
@@ -112,7 +113,7 @@ const Download: React.FC = () => {
       
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
         <div className="text-center z-10 max-w-4xl mx-auto w-full">
-          <div className="mb-12">
+          <div className="mb-8">
             <h1 
               className="font-orbitron font-black text-3xl sm:text-4xl md:text-5xl mb-6"
               style={{
@@ -125,6 +126,30 @@ const Download: React.FC = () => {
             <p className="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
               Choose your platform and download the utility you want.
             </p>
+          </div>
+
+          <div className="mb-12 animate-float">
+            <div className="relative max-w-2xl mx-auto">
+              <img 
+                src="https://files.catbox.moe/puvtcw.png" 
+                alt="Ronix Banner"
+                className="w-full h-auto rounded-2xl shadow-2xl border"
+                style={{
+                  borderColor: `${colors.primary}30`,
+                  boxShadow: `0 25px 50px ${colors.primary}20, 0 0 100px ${colors.primary}10`,
+                  maxHeight: '300px',
+                  objectFit: 'contain'
+                }}
+              />
+              
+              <div 
+                className="absolute inset-0 rounded-2xl blur-2xl opacity-30 -z-10"
+                style={{
+                  background: `linear-gradient(135deg, ${colors.primary}40, ${colors.primaryLight}30, ${colors.primary}40)`,
+                  transform: 'scale(1.1)',
+                }}
+              ></div>
+            </div>
           </div>
 
           <div className="max-w-lg mx-auto mb-12">
@@ -399,6 +424,8 @@ const Download: React.FC = () => {
           </div>
         </div>
       </section>
+      
+      <Footer />
     </>
   );
 };
