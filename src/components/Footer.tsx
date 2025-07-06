@@ -81,7 +81,6 @@ const Footer: React.FC = () => {
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               >
-                <FaGithub className="text-gray-300 group-hover:text-white transition-colors duration-300" size={16} />
               </a>
             </div>
           </div>
