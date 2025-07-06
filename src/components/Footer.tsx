@@ -12,7 +12,6 @@ const Footer: React.FC = () => {
 
   const footerLinks = {
     'Quick Links': ['Features', 'Download'],
-    'Community': ['Discord'],
   }; 
 
   return ( 
