@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import Download from './components/Download';
 import Script from './components/Script';
 import GetKey from './components/GetKey';
+import Premium from './components/Premium';
 import ShootingStars from './components/ShootingStars';
 import GradientBlobs from './components/GradientBlobs';
 import { ThemeProvider } from './context/ThemeContext';
@@ -67,6 +68,7 @@ function AnimatedRoutes() {
           <Route path="/download" element={<Download />} />
           <Route path="/script" element={<Script />} />
           <Route path="/get-key" element={<GetKey />} />
+          <Route path="/premium" element={<Premium />} />
         </Routes>
       </motion.div>
     </AnimatePresence>

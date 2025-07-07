@@ -1,11 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ExternalLink, Key, Shield, Zap } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import KeyModal from './KeyModal';
 import Footer from './Footer';
 
 const GetKey: React.FC = () => {
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
+  const [showModal, setShowModal] = useState(false);
+  const [selectedProvider, setSelectedProvider] = useState<string>('');
 
   const keyProviders = [
     {
@@ -26,12 +29,34 @@ const GetKey: React.FC = () => {
     }
   ];
 
-  const handleGetKey = (url: string) => {
-    window.open(url, '_blank');
+  const handleGetKey = (provider: typeof keyProviders[0]) => {
+    setSelectedProvider(provider.name);
+    setShowModal(true);
+  };
+
+  const handleConfirmGetKey = () => {
+    const provider = keyProviders.find(p => p.name === selectedProvider);
+    if (provider) {
+      window.open(provider.url, '_blank');
+    }
+    setShowModal(false);
+    setSelectedProvider('');
+  };
+
+  const handleCloseModal = () => {
+    setShowModal(false);
+    setSelectedProvider('');
   };
 
   return (
     <>
+      <KeyModal
+        isVisible={showModal}
+        onClose={handleCloseModal}
+        onConfirm={handleConfirmGetKey}
+        providerName={selectedProvider}
+      />
+      
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6 page-transition">
         <div className="text-center z-10 max-w-5xl mx-auto w-full">
           <div className="mb-12">
@@ -105,7 +130,7 @@ const GetKey: React.FC = () => {
                 </div>
 
                 <button
-                  onClick={() => handleGetKey(provider.url)}
+                  onClick={() => handleGetKey(provider)}
                   className="get-key-button w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-500 relative overflow-hidden group"
                   style={{
                     background: `linear-gradient(135deg, ${provider.color}, ${provider.color}CC)`,

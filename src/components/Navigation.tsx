@@ -26,6 +26,7 @@ const Navigation: React.FC = () => {
     { name: 'Download', path: '/download' },
     { name: 'Script', path: '/script' },
     { name: 'Get Key', path: '/get-key' },
+    { name: 'Premium', path: '/premium' },
   ];
 
   const themes: { name: string; value: Theme; color: string }[] = [
@@ -57,8 +58,8 @@ const Navigation: React.FC = () => {
         style={{
           borderColor: isScrolled ? `${colors.primary}40` : `${colors.primary}20`,
           boxShadow: isScrolled ? `0 25px 50px ${colors.primary}20` : undefined,
-          minWidth: '750px',
-          maxWidth: '850px',
+          minWidth: '900px',
+          maxWidth: '950px',
         }}
       >
         <div className="flex items-center justify-between gap-8">
@@ -74,7 +75,7 @@ const Navigation: React.FC = () => {
             </h1>
           </Link>
 
-          <div className="hidden sm:flex items-center space-x-8">
+          <div className="hidden sm:flex items-center space-x-6">
             {navItems.map((item) => (
               <Link
                 key={item.name}

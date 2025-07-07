@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaDiscord, FaGithub, FaReact } from 'react-icons/fa';
+import { FaDiscord, FaReact } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
 
 const Footer: React.FC = () => {
@@ -15,7 +15,7 @@ const Footer: React.FC = () => {
   }; 
 
   return ( 
-    <footer className="bg-black/95 border-t py-16 px-4 sm:px-6 relative overflow-hidden"
+    <footer className="bg-black/95 border-t py-8 px-4 sm:px-6 relative overflow-hidden"
             style={{ borderColor: `${colors.primary}20` }}>
       <div 
         className="absolute inset-0 opacity-30"
@@ -25,10 +25,10 @@ const Footer: React.FC = () => {
       ></div>
       
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
           <div className="lg:col-span-1">
             <h3 
-              className="font-orbitron font-black text-2xl sm:text-3xl mb-4"
+              className="font-orbitron font-black text-2xl sm:text-3xl mb-3"
               style={{
                 color: colors.primary,
                 textShadow: `0 0 20px ${colors.primary}50`,
@@ -36,7 +36,7 @@ const Footer: React.FC = () => {
             >
               RONIX
             </h3>
-            <p className="text-gray-300 mb-6 leading-relaxed text-sm font-orbitron">
+            <p className="text-gray-300 mb-4 leading-relaxed text-sm font-orbitron">
               A Roblox Utility 
             </p>
             <div className="flex space-x-3">
@@ -66,12 +66,12 @@ const Footer: React.FC = () => {
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
               <h4 
-                className="text-white font-semibold mb-4 text-sm uppercase tracking-wide font-orbitron"
+                className="text-white font-semibold mb-3 text-sm uppercase tracking-wide font-orbitron"
                 style={{ color: colors.primaryLight }}
               >
                 {category}
               </h4>
-              <ul className="space-y-3">
+              <ul className="space-y-2">
                 {links.map((link) => (
                   <li key={link}>
                     <button
@@ -86,12 +86,6 @@ const Footer: React.FC = () => {
                           boxShadow: `0 0 6px ${colors.primary}60`,
                         }}
                       ></span>
-                      <span 
-                        className="absolute -bottom-1 left-0 w-0 h-1 transition-all duration-300 group-hover:w-full rounded-full blur-sm opacity-0 group-hover:opacity-100"
-                        style={{ 
-                          background: `linear-gradient(90deg, transparent, ${colors.primary}80, transparent)`,
-                        }}
-                      ></span>
                     </button>
                   </li>
                 ))}
@@ -101,14 +95,15 @@ const Footer: React.FC = () => {
         </div>
 
         <div 
-          className="border-t pt-8 flex flex-col md:flex-row justify-between items-center"
+          className="border-t pt-4 flex flex-col lg:flex-row justify-between items-center gap-3"
           style={{ borderColor: `${colors.primary}20` }}
         >
-          <div className="text-gray-400 text-sm mb-4 md:mb-0 font-orbitron">
+          <div className="text-gray-400 text-sm font-orbitron text-center lg:text-left">
             © 2025 Ronix Hub. All rights reserved.
           </div>
-          <div className="flex items-center space-x-4">
-            <div className="text-gray-400 text-sm font-orbitron">
+          
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+            <div className="text-gray-400 text-sm font-orbitron text-center">
               Designed by{' '}
               <a 
                 href="https://github.com/AdvanceFTeam" 
@@ -135,21 +130,23 @@ const Footer: React.FC = () => {
                 ></span>
               </a>
             </div>
-            <div 
-              className="w-2 h-2 rounded-full animate-pulse"
-              style={{ backgroundColor: colors.primary }}
-            ></div>
-            <div className="flex items-center space-x-2 text-gray-400 text-sm font-orbitron">
-              <span></span>
-              <FaReact 
-                className="animate-spin" 
-                style={{ 
-                  color: colors.primaryLight,
-                  animationDuration: '3s',
-                }} 
-                size={16} 
-              />
-              <span>React</span>
+            
+            <div className="flex items-center gap-2">
+              <div 
+                className="w-2 h-2 rounded-full animate-pulse"
+                style={{ backgroundColor: colors.primary }}
+              ></div>
+              <div className="flex items-center space-x-2 text-gray-400 text-sm font-orbitron">
+                <FaReact 
+                  className="animate-spin" 
+                  style={{ 
+                    color: colors.primaryLight,
+                    animationDuration: '3s',
+                  }} 
+                  size={16} 
+                />
+                <span>React</span>
+              </div>
             </div>
           </div>
         </div>

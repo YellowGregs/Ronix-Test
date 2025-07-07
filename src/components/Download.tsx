@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Download as DownloadIcon, ChevronDown, Shield, Zap, Users, Star, Lock, Gamepad2, Copy, Terminal } from 'lucide-react';
 import { FaWindows, FaApple, FaAndroid } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
@@ -6,6 +7,8 @@ import Notification from './Notification';
 import Footer from './Footer';
 
 const Download: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [selectedPlatform, setSelectedPlatform] = useState('android');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
@@ -49,6 +52,15 @@ const Download: React.FC = () => {
     },
   ];
 
+  useEffect(() => {
+    const platformParam = searchParams.get('platform');
+    if (platformParam && platforms.some(p => p.id === platformParam)) {
+      setSelectedPlatform(platformParam);
+    } else if (!platformParam) {
+      setSearchParams({ platform: 'android' });
+    }
+  }, [searchParams, setSearchParams]);
+
   const selectedPlatformData = platforms.find(p => p.id === selectedPlatform);
   const availablePlatforms = platforms.filter(p => p.id !== selectedPlatform);
 
@@ -56,6 +68,10 @@ const Download: React.FC = () => {
 
   const handlePlatformChange = (newPlatform: string) => {
     setIsTransitioning(true);
+    
+    // Update URL parameter
+    setSearchParams({ platform: newPlatform });
+    
     setTimeout(() => {
       setSelectedPlatform(newPlatform);
       setIsDropdownOpen(false);
