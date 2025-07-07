@@ -139,25 +139,29 @@ const Navigation: React.FC = () => {
               )}
             </div>
 
-            <button 
-              className="flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-200 hover:scale-105 group"
-              style={{
-                borderColor: `${colors.primary}30`,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = `${colors.primary}15`;
-                e.currentTarget.style.borderColor = `${colors.primary}60`;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
-                e.currentTarget.style.borderColor = `${colors.primary}30`;
-              }}
-            >
-              <FaDiscord 
-                className="text-gray-300 group-hover:text-white transition-colors duration-200" 
-                size={14}
-              />
-            </button>
+            <a 
+  href="https://discord.com/invite/ronix"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-200 hover:scale-105 group"
+  style={{
+    borderColor: `${colors.primary}30`,
+  }}
+  onMouseEnter={(e) => {
+    e.currentTarget.style.backgroundColor = `${colors.primary}15`;
+    e.currentTarget.style.borderColor = `${colors.primary}60`;
+  }}
+  onMouseLeave={(e) => {
+    e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+    e.currentTarget.style.borderColor = `${colors.primary}30`;
+  }}
+>
+  <FaDiscord 
+    className="text-gray-300 group-hover:text-white transition-colors duration-200" 
+    size={14}
+  />
+</a>
+
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
