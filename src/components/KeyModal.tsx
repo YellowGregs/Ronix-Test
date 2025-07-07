@@ -171,7 +171,7 @@ const KeyModal: React.FC<KeyModalProps> = ({ isVisible, onClose, onConfirm, prov
 
         <div className="mt-4 p-3 bg-black/20 rounded-lg border" style={{ borderColor: `${colors.primary}15` }}>
           <p className="text-gray-400 text-xs text-center">
-            You will be redirected to {providerName}.
+            You will be redirected to a website and do a {providerName} to get your key.
           </p>
         </div>
       </div>
