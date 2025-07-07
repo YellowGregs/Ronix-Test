@@ -69,7 +69,6 @@ const Download: React.FC = () => {
   const handlePlatformChange = (newPlatform: string) => {
     setIsTransitioning(true);
     
-    // Update URL parameter
     setSearchParams({ platform: newPlatform });
     
     setTimeout(() => {
