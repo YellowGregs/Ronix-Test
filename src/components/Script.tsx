@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { Copy, Code, Play, Star, CheckCircle } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import Notification from './Notification';
 import Footer from './Footer';
 
 const Script: React.FC = () => {
-  const [showNotification, setShowNotification] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
 
@@ -41,7 +40,8 @@ const Script: React.FC = () => {
 
   const handleCopyScript = () => {
     navigator.clipboard.writeText(scriptCode);
-    setShowNotification(true);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2000);
   };
 
   const handleGameClick = (url: string) => {
@@ -50,12 +50,6 @@ const Script: React.FC = () => {
 
   return (
     <>
-      <Notification 
-        message="Script copied to clipboard!"
-        isVisible={showNotification}
-        onClose={() => setShowNotification(false)}
-      />
-      
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
         <div className="text-center z-10 max-w-5xl mx-auto w-full">
           <div className="mb-12">
@@ -96,25 +90,51 @@ const Script: React.FC = () => {
               </div>
 
               <div 
-                className="bg-black/60 p-4 rounded-lg border font-mono text-sm text-gray-300 mb-4 relative group max-h-32 overflow-hidden"
+                className="bg-black/60 p-4 rounded-lg border font-mono text-sm text-gray-300 mb-4 relative group"
                 style={{ borderColor: `${colors.primary}20` }}
               >
-                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex-1 overflow-x-auto custom-scrollbar py-1">
+                    <code className="whitespace-nowrap block leading-relaxed select-text">
+                      {scriptCode}
+                    </code>
+                  </div>
                   <div 
-                    className="w-2 h-2 rounded-full animate-pulse"
+                    className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 hover:scale-110 flex-shrink-0 cursor-pointer"
+                    style={{ 
+                      borderColor: isCopied ? '#10B981' : `${colors.primary}40`,
+                      backgroundColor: isCopied ? '#10B98120' : `${colors.primary}10`
+                    }}
+                    onClick={handleCopyScript}
+                    onMouseEnter={(e) => {
+                      if (!isCopied) {
+                        e.currentTarget.style.borderColor = `${colors.primary}80`;
+                        e.currentTarget.style.backgroundColor = `${colors.primary}20`;
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!isCopied) {
+                        e.currentTarget.style.borderColor = `${colors.primary}40`;
+                        e.currentTarget.style.backgroundColor = `${colors.primary}10`;
+                      }
+                    }}
+                  >
+                    <Copy size={14} style={{ color: isCopied ? '#10B981' : colors.primaryLight }} />
+                  </div>
+                </div>
+
+                <div className="mt-3 flex items-center gap-2 text-xs text-gray-400">
+                  <div 
+                    className="w-2 h-2 rounded-full"
                     style={{ backgroundColor: colors.primary }}
                   ></div>
-                </div>
-                <div className="overflow-y-auto custom-scrollbar max-h-24">
-                  <code className="break-all leading-relaxed block">
-                    {scriptCode}
-                  </code>
+                  <span>Scroll to view full script • Click copy button to copy</span>
                 </div>
               </div>
 
               <button
                 onClick={handleCopyScript}
-                className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-700 group relative overflow-hidden"
+                className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-300 group relative overflow-hidden"
                 style={{
                   background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
                   boxShadow: `0 8px 25px ${colors.primary}30`,
@@ -126,29 +146,10 @@ const Script: React.FC = () => {
                     background: `linear-gradient(135deg, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight})`,
                   }}
                 ></div>
-                
-                <div 
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-1000"
-                  style={{
-                    background: `linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%)`,
-                    transform: 'translateX(-100%)',
-                    animation: 'shimmer 2s ease-in-out infinite',
-                  }}
-                ></div>
 
-                <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500">
+                <div className="relative z-10 flex items-center gap-3 transition-transform duration-300">
                   <div 
-                    className="absolute inset-0 rounded-xl animate-ping"
-                    style={{
-                      background: `linear-gradient(135deg, ${colors.primary}30, transparent)`,
-                      animationDuration: '2.5s',
-                    }}
-                  ></div>
-                </div>
-
-                <div className="relative z-10 flex items-center gap-3 group-hover:scale-105 transition-transform duration-500">
-                  <div 
-                    className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-500 group-hover:rotate-12"
+                    className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300"
                     style={{
                       background: `linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1))`,
                       boxShadow: `0 0 15px ${colors.primary}60`,
@@ -156,16 +157,10 @@ const Script: React.FC = () => {
                   >
                     <Copy size={16} className="text-white drop-shadow-lg" />
                   </div>
-                  <span className="font-semibold tracking-wide">Copy Script</span>
+                  <span className="font-semibold tracking-wide">
+                    {isCopied ? 'Copied!' : 'Copy Script'}
+                  </span>
                 </div>
-
-                <div 
-                  className="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{
-                    background: `linear-gradient(to right, transparent, ${colors.primary}, transparent)`,
-                    boxShadow: `0 0 10px ${colors.primary}`,
-                  }}
-                ></div>
               </button>
             </div>
           </div>
