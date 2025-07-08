@@ -83,6 +83,15 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const updateScrollbarColors = (colors: typeof themeColors.purple) => {
     const style = document.createElement('style');
     style.textContent = `
+      :root {
+        --scrollbar-thumb-color: ${colors.primary}80;
+        --scrollbar-thumb-gradient: linear-gradient(135deg, ${colors.primary}60, ${colors.primaryLight}40);
+        --scrollbar-thumb-border: ${colors.primary}30;
+        --scrollbar-thumb-hover-gradient: linear-gradient(135deg, ${colors.primary}80, ${colors.primaryLight}60);
+        --scrollbar-thumb-glow: ${colors.primary}40;
+        --global-scrollbar-thumb: ${colors.primary}30;
+        --global-scrollbar-thumb-hover: ${colors.primary}50;
+      }
       ::-webkit-scrollbar-thumb {
         background: ${colors.primary}50 !important;
       }
