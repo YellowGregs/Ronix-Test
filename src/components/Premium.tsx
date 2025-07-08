@@ -59,7 +59,6 @@ const Premium: React.FC = () => {
       <section className="min-h-screen relative overflow-hidden pt-32 pb-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           
-          {/* Hero Section */}
           <div className="text-center mb-16 animate-fadeInUp">
             <div className="flex items-center justify-center mb-6">
               <div 
@@ -107,7 +106,6 @@ const Premium: React.FC = () => {
             </div>
           </div>
 
-          {/* Premium Features */}
           <div className="mb-16">
             <div className="text-center mb-10">
               <h2 
@@ -160,7 +158,6 @@ const Premium: React.FC = () => {
             </div>
           </div>
 
-          {/* Pricing Plans */}
           <div className="mb-16">
             <div className="text-center mb-10">
               <h2 
@@ -174,7 +171,6 @@ const Premium: React.FC = () => {
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
               
-              {/* Basic Plan */}
               <div 
                 className="relative bg-black/40 backdrop-blur-sm rounded-2xl p-6 border transition-all duration-300 hover:scale-105"
                 style={{ 
@@ -201,7 +197,6 @@ const Premium: React.FC = () => {
                 </div>
               </div>
 
-              {/* Premium Plan */}
               <div 
                 className="relative bg-black/40 backdrop-blur-sm rounded-2xl p-6 border transition-all duration-300 hover:scale-105"
                 style={{ 
@@ -247,7 +242,6 @@ const Premium: React.FC = () => {
             </div>
           </div>
 
-          {/* Payment Methods */}
           <div className="mb-16">
             <div className="text-center mb-10">
               <h2 
@@ -295,7 +289,6 @@ const Premium: React.FC = () => {
             </div>
           </div>
 
-          {/* CTA Section */}
           <div className="text-center mb-16">
             <button
               onClick={handleDiscordClick}
@@ -326,7 +319,6 @@ const Premium: React.FC = () => {
             </p>
           </div>
 
-          {/* Warning Section */}
           <div className="max-w-2xl mx-auto">
             <div 
               className="bg-red-500/10 border border-red-500/30 rounded-xl p-6"
