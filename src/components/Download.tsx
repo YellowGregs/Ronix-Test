@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { Download as DownloadIcon, ChevronDown, Shield, Zap, Users, Star, Lock, Gamepad2, Copy, Terminal } from 'lucide-react';
+import { Download as DownloadIcon, ChevronDown, Shield, Zap, Users, Star, Lock, Gamepad2, Copy, Terminal, CheckCircle } from 'lucide-react';
 import { FaWindows, FaApple, FaAndroid } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
-import Notification from './Notification';
 import Footer from './Footer';
 
 const Download: React.FC = () => {
@@ -11,8 +10,7 @@ const Download: React.FC = () => {
   const navigate = useNavigate();
   const [selectedPlatform, setSelectedPlatform] = useState('android');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [showNotification, setShowNotification] = useState(false);
-  const [notificationMessage, setNotificationMessage] = useState('');
+  const [isCopied, setIsCopied] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
@@ -83,14 +81,20 @@ const Download: React.FC = () => {
   const handleDownload = () => {
     if (selectedPlatform === 'macos') {
       navigator.clipboard.writeText(macInstallCommand);
-      setNotificationMessage('Installation command copied to clipboard!');
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
     } else if (selectedPlatform === 'android') {
       window.open('https://loot-link.com/s?wRE8XUuO', '_blank');
-      setNotificationMessage('Redirecting to Android installation...');
     } else {
-      setNotificationMessage(`${selectedPlatformData?.name} is currently ${selectedPlatformData?.status.toLowerCase()}`);
+      // For other platforms that are not ready
+      return;
     }
-    setShowNotification(true);
+  };
+
+  const handleCopyCommand = () => {
+    navigator.clipboard.writeText(macInstallCommand);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2000);
   };
 
   const getPlatformFeatures = () => {
@@ -120,12 +124,6 @@ const Download: React.FC = () => {
 
   return (
     <>
-      <Notification 
-        message={notificationMessage}
-        isVisible={showNotification}
-        onClose={() => setShowNotification(false)}
-      />
-      
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
         <div className="text-center z-10 max-w-4xl mx-auto w-full">
           <div className="mb-8">
@@ -236,7 +234,7 @@ const Download: React.FC = () => {
 
                   {isDropdownOpen && (
                     <div 
-                      className="absolute bottom-full left-0 right-0 mb-2 bg-black/95 backdrop-blur-sm border rounded-xl overflow-hidden z-20 animate-slideDown"
+                      className="absolute bottom-full left-0 right-0 mb-2 bg-black/95 backdrop-blur-sm border rounded-xl overflow-hidden z-20 animate-dropdown"
                       style={{ borderColor: `${colors.primary}30` }}
                     >
                       {availablePlatforms.map((platform) => (
@@ -295,45 +293,52 @@ const Download: React.FC = () => {
                   </div>
                   
                   <div 
-                    className="bg-black/60 p-4 rounded-lg border font-mono text-sm text-gray-300 cursor-pointer hover:bg-black/70 transition-all duration-200 group relative overflow-hidden max-h-32"
+                    className="bg-black/60 p-4 rounded-lg border font-mono text-sm text-gray-300 group relative overflow-hidden"
                     style={{ borderColor: `${colors.primary}30` }}
-                    onClick={() => {
-                      navigator.clipboard.writeText(macInstallCommand);
-                      setNotificationMessage('Command copied to clipboard!');
-                      setShowNotification(true);
-                    }}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex-1 overflow-y-auto custom-scrollbar max-h-24">
-                        <code className="break-all leading-relaxed block">
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div className="flex-1 overflow-x-auto custom-scrollbar py-1">
+                        <code className="whitespace-nowrap leading-relaxed block select-text">
                           {macInstallCommand}
                         </code>
                       </div>
                       <div 
-                        className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 group-hover:scale-110 flex-shrink-0"
+                        className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 hover:scale-110 flex-shrink-0 cursor-pointer"
                         style={{ 
-                          borderColor: `${colors.primary}40`,
-                          backgroundColor: `${colors.primary}10`
+                          borderColor: isCopied ? '#10B981' : `${colors.primary}40`,
+                          backgroundColor: isCopied ? '#10B98120' : `${colors.primary}10`
+                        }}
+                        onClick={handleCopyCommand}
+                        onMouseEnter={(e) => {
+                          if (!isCopied) {
+                            e.currentTarget.style.borderColor = `${colors.primary}80`;
+                            e.currentTarget.style.backgroundColor = `${colors.primary}20`;
+                          }
+                        }}
+                        onMouseLeave={(e) => {
+                          if (!isCopied) {
+                            e.currentTarget.style.borderColor = `${colors.primary}40`;
+                            e.currentTarget.style.backgroundColor = `${colors.primary}10`;
+                          }
                         }}
                       >
-                        <Copy size={14} style={{ color: colors.primaryLight }} />
+                        {isCopied ? (
+                          <CheckCircle size={14} style={{ color: '#10B981' }} />
+                        ) : (
+                          <Copy size={14} style={{ color: colors.primaryLight }} />
+                        )}
                       </div>
                     </div>
-                    
-                    <div 
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-lg"
-                      style={{
-                        background: `linear-gradient(135deg, ${colors.primary}05, transparent, ${colors.primaryLight}05)`,
-                      }}
-                    ></div>
-                  </div>
-                  
-                  <div className="mt-3 flex items-center gap-2 text-xs text-gray-400">
-                    <div 
-                      className="w-2 h-2 rounded-full"
-                      style={{ backgroundColor: colors.primary }}
-                    ></div>
-                    <span>Click the code block above to copy</span>
+
+                    <div className="flex items-center gap-2 text-xs text-gray-400">
+                      <div 
+                        className="w-2 h-2 rounded-full"
+                        style={{ backgroundColor: colors.primary }}
+                      ></div>
+                      <span>
+                        {isCopied ? 'Command copied to clipboard!' : 'Scroll to view full command • Click copy button to copy'}
+                      </span>
+                    </div>
                   </div>
                 </div>
               )}
@@ -351,31 +356,14 @@ const Download: React.FC = () => {
                     : `0 8px 25px ${colors.primary}30`,
                 }}
               >
-                <div 
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
-                  style={{
-                    background: `linear-gradient(135deg, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight})`,
-                  }}
-                ></div>
-                
-                <div 
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700"
-                  style={{
-                    background: `linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%)`,
-                    transform: 'translateX(-100%)',
-                    animation: 'shimmer 1.5s ease-in-out infinite',
-                  }}
-                ></div>
-
-                <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300">
+                {!(selectedPlatformData?.status === 'Discontinued' || selectedPlatformData?.status === 'W.I.P') && (
                   <div 
-                    className="absolute inset-0 rounded-xl animate-ping"
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
                     style={{
-                      background: `linear-gradient(135deg, ${colors.primary}40, transparent)`,
-                      animationDuration: '2s',
+                      background: `linear-gradient(135deg, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight})`,
                     }}
                   ></div>
-                </div>
+                )}
 
                 <div className={`relative z-10 flex items-center gap-3 transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
                   <div 
@@ -388,20 +376,12 @@ const Download: React.FC = () => {
                     <DownloadIcon size={16} className="text-white drop-shadow-lg" />
                   </div>
                   <span className="font-semibold tracking-wide">
-                    {selectedPlatform === 'macos' ? 'Copy Install Command' : 
+                    {selectedPlatform === 'macos' ? (isCopied ? 'Copied!' : 'Copy Install Command') : 
                      selectedPlatformData?.status === 'Discontinued' ? 'Discontinued' :
                      selectedPlatformData?.status === 'W.I.P' ? 'In Development' :
                      `Download for ${selectedPlatformData?.name}`}
                   </span>
                 </div>
-
-                <div 
-                  className="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{
-                    background: `linear-gradient(to right, transparent, ${colors.primary}, transparent)`,
-                    boxShadow: `0 0 10px ${colors.primary}`,
-                  }}
-                ></div>
               </button>
             </div>
           </div>
