@@ -29,8 +29,8 @@ const Download: React.FC = () => {
       name: 'macOS', 
       icon: <FaApple size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://raw.githubusercontent.com/Nexus42Dev/RonixMac/refs/heads/main/install.sh',
-      manualStatus: null,
+      url: '',
+      manualStatus: 'Released',
     },
     { 
       id: 'ios', 
