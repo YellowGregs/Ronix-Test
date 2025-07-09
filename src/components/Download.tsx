@@ -21,34 +21,64 @@ const Download: React.FC = () => {
       name: 'Windows', 
       icon: <FaWindows size={18} />, 
       version: 'v.1.0.0',
-      status: 'W.I.P',
-      statusColor: '#F59E0B'
+      url: '', // Empty URL = W.I.P Status automatically
+      manualStatus: null, // Can override: 'Released', 'W.I.P', 'Discontinued', or null for auto-detection
     },
     { 
       id: 'macos', 
       name: 'macOS', 
       icon: <FaApple size={18} />, 
       version: 'v.1.0.0',
-      status: 'Released',
-      statusColor: '#10B981'
+      url: 'https://raw.githubusercontent.com/Nexus42Dev/RonixMac/refs/heads/main/install.sh',
+      manualStatus: null,
     },
     { 
       id: 'ios', 
       name: 'iOS', 
       icon: <FaApple size={18} />, 
       version: 'v.1.0.0',
-      status: 'W.I.P',
-      statusColor: '#F59E0B'
+      url: '', // Empty URL = W.I.P automatically
+      manualStatus: null, // same thing what i said above
     },
     { 
       id: 'android', 
       name: 'Android', 
       icon: <FaAndroid size={18} />, 
       version: 'v.1.0.0',
-      status: 'Released',
-      statusColor: '#10B981'
+      url: 'https://loot-link.com/s?wRE8XUuO',
+      manualStatus: null,
     },
   ];
+
+  const getPlatformStatus = (platform: typeof platforms[0]) => {
+    //manual status
+    if (platform.manualStatus) {
+      const statusColors = {
+        'Released': '#10B981',
+        'W.I.P': '#F59E0B',
+        'Discontinued': '#EF4444',
+        'Beta': '#3B82F6',
+        'Coming Soon': '#8B5CF6'
+      };
+      return {
+        status: platform.manualStatus,
+        statusColor: statusColors[platform.manualStatus] || '#6B7280'
+      };
+    }
+    
+    // Auto-detect
+    if (platform.url && platform.url.trim() !== '') {
+      return {
+        status: 'Released',
+        statusColor: '#10B981'
+      };
+    } else {
+      return {
+        status: 'W.I.P',
+        statusColor: '#F59E0B'
+      };
+    }
+  };
 
   useEffect(() => {
     const platformParam = searchParams.get('platform');
@@ -60,6 +90,7 @@ const Download: React.FC = () => {
   }, [searchParams, setSearchParams]);
 
   const selectedPlatformData = platforms.find(p => p.id === selectedPlatform);
+  const selectedPlatformStatus = selectedPlatformData ? getPlatformStatus(selectedPlatformData) : null;
   const availablePlatforms = platforms.filter(p => p.id !== selectedPlatform);
 
   const macInstallCommand = `cd ~/ && curl -s "https://raw.githubusercontent.com/Nexus42Dev/RonixMac/refs/heads/main/install.sh" | bash </dev/tty`;
@@ -79,15 +110,26 @@ const Download: React.FC = () => {
   };
 
   const handleDownload = () => {
+    if (!selectedPlatformData || !selectedPlatformStatus) return;
+    
+    const isAvailable = selectedPlatformStatus.status === 'Released';
+    
+    if (!isAvailable) {
+      return;
+    }
+
     if (selectedPlatform === 'macos') {
       navigator.clipboard.writeText(macInstallCommand);
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 2000);
     } else if (selectedPlatform === 'android') {
-      window.open('https://loot-link.com/s?wRE8XUuO', '_blank');
+      if (selectedPlatformData.url) {
+        window.open(selectedPlatformData.url, '_blank');
+      }
     } else {
-      // For other platforms that are not ready
-      return;
+      if (selectedPlatformData.url) {
+        window.open(selectedPlatformData.url, '_blank');
+      }
     }
   };
 
@@ -211,11 +253,11 @@ const Download: React.FC = () => {
                           <span 
                             className="text-xs px-2 py-0.5 rounded-full font-medium"
                             style={{ 
-                              backgroundColor: `${selectedPlatformData?.statusColor}20`,
-                              color: selectedPlatformData?.statusColor
+                              backgroundColor: `${selectedPlatformStatus?.statusColor}20`,
+                              color: selectedPlatformStatus?.statusColor
                             }}
                           >
-                            {selectedPlatformData?.status}
+                            {selectedPlatformStatus?.status}
                           </span>
                         </div>
                         <div className="text-gray-400 text-xs">
@@ -238,43 +280,48 @@ const Download: React.FC = () => {
                       style={{ borderColor: `${colors.primary}30` }}
                     >
                       {availablePlatforms.map((platform) => (
-                        <button
-                          key={platform.id}
-                          onClick={() => handlePlatformChange(platform.id)}
-                          className="w-full flex items-center space-x-3 p-3 text-left transition-all duration-300 hover:bg-white/5"
-                        >
-                          <div 
-                            className="flex items-center justify-center w-7 h-7 rounded-lg"
-                            style={{ 
-                              color: colors.primaryLight,
-                              backgroundColor: `${colors.primary}15`
-                            }}
-                          >
-                            {platform.icon}
-                          </div>
-                          <div className="flex-1">
-                            <div className="flex items-center space-x-2">
-                              <span className="text-white font-medium text-sm">{platform.name}</span>
-                              <span 
-                                className="text-xs px-2 py-0.5 rounded-full font-medium"
+                        (() => {
+                          const platformStatus = getPlatformStatus(platform);
+                          return (
+                            <button
+                              key={platform.id}
+                              onClick={() => handlePlatformChange(platform.id)}
+                              className="w-full flex items-center space-x-3 p-3 text-left transition-all duration-300 hover:bg-white/5"
+                            >
+                              <div 
+                                className="flex items-center justify-center w-7 h-7 rounded-lg"
                                 style={{ 
-                                  backgroundColor: `${platform.statusColor}20`,
-                                  color: platform.statusColor
+                                  color: colors.primaryLight,
+                                  backgroundColor: `${colors.primary}15`
                                 }}
                               >
-                                {platform.status}
-                              </span>
-                            </div>
-                            <div className="text-gray-400 text-xs">{platform.version}</div>
-                          </div>
-                        </button>
+                                {platform.icon}
+                              </div>
+                              <div className="flex-1">
+                                <div className="flex items-center space-x-2">
+                                  <span className="text-white font-medium text-sm">{platform.name}</span>
+                                  <span 
+                                    className="text-xs px-2 py-0.5 rounded-full font-medium"
+                                    style={{ 
+                                      backgroundColor: `${platformStatus.statusColor}20`,
+                                      color: platformStatus.statusColor
+                                    }}
+                                  >
+                                    {platformStatus.status}
+                                  </span>
+                                </div>
+                                <div className="text-gray-400 text-xs">{platform.version}</div>
+                              </div>
+                            </button>
+                          );
+                        })()
                       ))}
                     </div>
                   )}
                 </div>
               </div>
 
-              {selectedPlatform === 'macos' && (
+              {selectedPlatform === 'macos' && selectedPlatformStatus?.status === 'Released' && (
                 <div className={`mb-6 p-5 bg-black/30 rounded-xl border transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`} style={{ borderColor: `${colors.primary}20` }}>
                   <div className="flex items-center gap-3 mb-4">
                     <div 
@@ -295,7 +342,7 @@ const Download: React.FC = () => {
                   <div 
                     className="bg-black/60 p-4 rounded-lg border font-mono text-sm text-gray-300 group relative overflow-hidden"
                     style={{ borderColor: `${colors.primary}30` }}
-                  >
+                          >
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex-1 overflow-x-auto custom-scrollbar py-1">
                         <code className="whitespace-nowrap leading-relaxed block select-text">
@@ -339,24 +386,24 @@ const Download: React.FC = () => {
                         {isCopied ? 'Command copied to clipboard!' : 'Scroll to view full command • Click copy button to copy'}
                       </span>
                     </div>
-                  </div>
+                          </div>
                 </div>
               )}
 
               <button
                 onClick={handleDownload}
-                disabled={selectedPlatformData?.status === 'Discontinued' || selectedPlatformData?.status === 'W.I.P'}
+                disabled={!selectedPlatformStatus || selectedPlatformStatus.status !== 'Released'}
                 className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-500 group relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{
-                  background: selectedPlatformData?.status === 'Discontinued' || selectedPlatformData?.status === 'W.I.P' 
+                  background: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released'
                     ? '#6B7280' 
                     : `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
-                  boxShadow: selectedPlatformData?.status === 'Discontinued' || selectedPlatformData?.status === 'W.I.P' 
+                  boxShadow: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released'
                     ? 'none' 
                     : `0 8px 25px ${colors.primary}30`,
                 }}
               >
-                {!(selectedPlatformData?.status === 'Discontinued' || selectedPlatformData?.status === 'W.I.P') && (
+                {selectedPlatformStatus && selectedPlatformStatus.status === 'Released' && (
                   <div 
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
                     style={{
@@ -377,8 +424,8 @@ const Download: React.FC = () => {
                   </div>
                   <span className="font-semibold tracking-wide">
                     {selectedPlatform === 'macos' ? (isCopied ? 'Copied!' : 'Copy Install Command') : 
-                     selectedPlatformData?.status === 'Discontinued' ? 'Discontinued' :
-                     selectedPlatformData?.status === 'W.I.P' ? 'In Development' :
+                     selectedPlatformStatus?.status === 'Discontinued' ? 'Discontinued' :
+                     selectedPlatformStatus?.status === 'W.I.P' ? 'In Development' :
                      `Download for ${selectedPlatformData?.name}`}
                   </span>
                 </div>
