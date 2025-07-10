@@ -9,7 +9,7 @@ const Premium: React.FC = () => {
   const colors = getThemeColors();
 
   const handleDiscordClick = () => {
-    window.open('https://discord.gg/mAUPTKht', '_blank');
+    window.open('https://discord.gg/ronixhub', '_blank');
   };
 
   const premiumFeatures = [
