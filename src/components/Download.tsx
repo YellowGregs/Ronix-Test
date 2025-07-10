@@ -29,7 +29,7 @@ const Download: React.FC = () => {
       name: 'macOS', 
       icon: <FaApple size={18} />, 
       version: 'v.1.0.0',
-      url: '',
+      url: 'https://lootdest.org/s?jhzgmoyA',
       manualStatus: 'Released',
     },
     { 
@@ -93,7 +93,7 @@ const Download: React.FC = () => {
   const selectedPlatformStatus = selectedPlatformData ? getPlatformStatus(selectedPlatformData) : null;
   const availablePlatforms = platforms.filter(p => p.id !== selectedPlatform);
 
-  const macInstallCommand = `cd ~/ && curl -s "https://raw.githubusercontent.com/Nexus42Dev/RonixMac/refs/heads/main/install.sh" | bash </dev/tty`;
+  const macInstallCommand = `https://lootdest.org/s?jhzgmoyA`;
 
   const handlePlatformChange = (newPlatform: string) => {
     setIsTransitioning(true);
