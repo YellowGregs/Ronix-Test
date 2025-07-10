@@ -21,7 +21,7 @@ const Download: React.FC = () => {
       name: 'Windows', 
       icon: <FaWindows size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://gofile.io/d/NWJ9Qk', // Empty URL = W.I.P Status automatically
+      url: 'https://wearedevs.net/d/Ronix', // Empty URL = W.I.P Status automatically
       manualStatus: null, // Can override: 'Released', 'W.I.P', 'Discontinued', or null for auto-detection
     },
     { 
