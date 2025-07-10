@@ -21,7 +21,7 @@ const Download: React.FC = () => {
       name: 'Windows', 
       icon: <FaWindows size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://wearedevs.net/d/Ronix', // Empty URL = W.I.P Status automatically
+      url: 'https://lootdest.org/s?jhzgmoyA', // Empty URL = W.I.P Status automatically
       manualStatus: null, // Can override: 'Released', 'W.I.P', 'Discontinued', or null for auto-detection
     },
     { 
@@ -45,7 +45,7 @@ const Download: React.FC = () => {
       name: 'Android', 
       icon: <FaAndroid size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://loot-link.com/s?wRE8XUuO',
+      url: 'https://lootdest.org/s?jhzgmoyA',
       manualStatus: null,
     },
   ];
