@@ -21,7 +21,7 @@ const Download: React.FC = () => {
       name: 'Windows', 
       icon: <FaWindows size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://lootdest.org/s?jhzgmoyA', // Empty URL = W.I.P Status automatically
+      url: 'https://loot-link.com/s?II1JdfST', // Empty URL = W.I.P Status automatically
       manualStatus: null, // Can override: 'Released', 'W.I.P', 'Discontinued', or null for auto-detection
     },
     { 
@@ -29,7 +29,7 @@ const Download: React.FC = () => {
       name: 'macOS', 
       icon: <FaApple size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://lootdest.org/s?jhzgmoyA',
+      url: 'https://loot-link.com/s?II1JdfST',
       manualStatus: 'Released',
     },
     { 
@@ -45,7 +45,7 @@ const Download: React.FC = () => {
       name: 'Android', 
       icon: <FaAndroid size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://lootdest.org/s?jhzgmoyA',
+      url: 'https://loot-link.com/s?II1JdfST',
       manualStatus: null,
     },
   ];
@@ -93,7 +93,7 @@ const Download: React.FC = () => {
   const selectedPlatformStatus = selectedPlatformData ? getPlatformStatus(selectedPlatformData) : null;
   const availablePlatforms = platforms.filter(p => p.id !== selectedPlatform);
 
-  const macInstallCommand = `https://lootdest.org/s?jhzgmoyA`;
+  const macInstallCommand = `https://loot-link.com/s?II1JdfST`;
 
   const handlePlatformChange = (newPlatform: string) => {
     setIsTransitioning(true);
