@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { FaDiscord } from 'react-icons/fa';
 import { Palette, Menu, X } from 'lucide-react';
 import { useTheme, Theme } from '../context/ThemeContext';
-import LogoIcon from './LogoIcon';
 
 const Navigation: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
