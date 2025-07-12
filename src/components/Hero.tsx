@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Download, Sparkles, Zap } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import LogoIcon from './LogoIcon';
 
 const Hero: React.FC = () => {
   const { getThemeColors } = useTheme();
@@ -10,20 +11,6 @@ const Hero: React.FC = () => {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 px-4 sm:px-6">
       <div className="text-center z-10 max-w-4xl mx-auto w-full">
-        {/* <div className="mb-8 animate-float">
-          <img 
-            src="https://files.catbox.moe/puvtcw.png" 
-            alt="Ronix Banner"
-            className="mx-auto max-w-full h-auto rounded-2xl shadow-2xl border"
-            style={{
-              borderColor: `${colors.primary}30`,
-              boxShadow: `0 25px 50px ${colors.primary}20, 0 0 100px ${colors.primary}10`,
-              maxHeight: '300px',
-              objectFit: 'contain'
-            }}
-          />
-        </div> */}
-
         <div className="mb-8 animate-float">
           <h1 
             className="font-orbitron font-black text-5xl sm:text-6xl md:text-7xl mb-6 relative"

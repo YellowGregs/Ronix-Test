@@ -1,6 +1,7 @@
 import React from 'react';
 import { FaDiscord, FaReact } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
+import LogoIcon from './LogoIcon';
 
 const Footer: React.FC = () => {
   const { getThemeColors } = useTheme();
@@ -76,14 +77,20 @@ const Footer: React.FC = () => {
                   <li key={link}>
                     <button
                       onClick={link === 'Discord' ? handleDiscordClick : undefined}
-                      className="text-gray-400 hover:text-white transition-all duration-300 text-sm relative group inline-block font-orbitron cursor-pointer"
+                      className="text-gray-400 hover:text-white transition-all duration-500 text-sm relative group inline-block font-orbitron cursor-pointer"
                     >
-                      <span className="relative z-10">{link}</span>
+                      <span className="relative z-10 transition-all duration-500">{link}</span>
                       <span 
-                        className="absolute -bottom-0.5 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full rounded-full"
+                        className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 transition-all duration-500 group-hover:w-full rounded-full"
                         style={{ 
-                          background: `linear-gradient(90deg, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight})`,
-                          boxShadow: `0 0 6px ${colors.primary}60`,
+                          background: `linear-gradient(90deg, transparent, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight}, transparent)`,
+                          boxShadow: `0 0 8px ${colors.primary}80, 0 0 16px ${colors.primary}40`,
+                        }}
+                      ></span>
+                      <span 
+                        className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-0 h-1 transition-all duration-500 group-hover:w-3/4 rounded-full blur-sm opacity-0 group-hover:opacity-100"
+                        style={{ 
+                          background: `linear-gradient(90deg, transparent, ${colors.primary}60, transparent)`,
                         }}
                       ></span>
                     </button>
@@ -122,10 +129,10 @@ const Footer: React.FC = () => {
               >
                 AdvanceFalling Team
                 <span 
-                  className="absolute -bottom-0.5 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full rounded-full"
+                  className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 transition-all duration-500 group-hover:w-full rounded-full"
                   style={{ 
-                    background: `linear-gradient(90deg, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight})`,
-                    boxShadow: `0 0 6px ${colors.primary}60`,
+                    background: `linear-gradient(90deg, transparent, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight}, transparent)`,
+                    boxShadow: `0 0 8px ${colors.primary}80, 0 0 16px ${colors.primary}40`,
                   }}
                 ></span>
               </a>

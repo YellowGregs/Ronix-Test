@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Code, Play, Star, CheckCircle } from 'lucide-react';
+import { Copy, Code, Play, Star, CheckCircle, Terminal, Zap } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import Footer from './Footer';
 
@@ -51,40 +51,49 @@ const Script: React.FC = () => {
   return (
     <>
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
-        <div className="text-center z-10 max-w-5xl mx-auto w-full">
-          <div className="mb-12">
+        <div className="max-w-4xl mx-auto w-full"> 
+          <div className="text-center mb-12">
+            
             <h1 
-              className="font-orbitron font-black text-3xl sm:text-4xl md:text-5xl mb-6"
+              className="font-orbitron font-bold text-2xl sm:text-3xl mb-4"
               style={{
                 color: colors.primary,
-                textShadow: `0 0 30px ${colors.primary}50`,
+                textShadow: `0 0 20px ${colors.primary}50`,
               }}
             >
               Ronix Script
             </h1>
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-              Copy our script and execute it in your Roblox executor.
+            <p className="text-gray-300 leading-relaxed max-w-xl mx-auto">
+              Copy our script and execute it in your Roblox executor to get started.
             </p>
           </div>
 
-          <div className="max-w-3xl mx-auto mb-12">
+          <div className="mb-12">
             <div 
-              className="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border transition-all duration-300"
+              className="bg-black/40 backdrop-blur-sm rounded-xl p-6 border transition-all duration-300"
               style={{ 
                 borderColor: `${colors.primary}30`,
                 background: `linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.3))`,
               }}
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 
-                  className="font-semibold text-lg flex items-center gap-2"
-                  style={{ color: colors.primary }}
-                >
-                  <Code size={20} />
-                  Ronix Script
-                </h3>
+                <div className="flex items-center gap-3">
+                  <div 
+                    className="flex items-center justify-center w-8 h-8 rounded-lg"
+                    style={{ 
+                      backgroundColor: `${colors.primary}15`,
+                      color: colors.primary
+                    }}
+                  >
+                    <Code size={16} />
+                  </div>
+                  <h3 className="text-white font-semibold">Ronix Script</h3>
+                </div>
                 <div className="flex items-center gap-2 text-sm text-gray-400">
-                  <Play size={14} />
+                  <div 
+                    className="w-2 h-2 rounded-full animate-pulse"
+                    style={{ backgroundColor: '#10B981' }}
+                  ></div>
                   <span>Ready to Execute</span>
                 </div>
               </div>
@@ -99,28 +108,17 @@ const Script: React.FC = () => {
                       {scriptCode}
                     </code>
                   </div>
-                  <div 
-                    className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 hover:scale-110 flex-shrink-0 cursor-pointer"
+                  <button
+                    onClick={handleCopyScript}
+                    className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 hover:scale-110 flex-shrink-0"
                     style={{ 
                       borderColor: isCopied ? '#10B981' : `${colors.primary}40`,
-                      backgroundColor: isCopied ? '#10B98120' : `${colors.primary}10`
-                    }}
-                    onClick={handleCopyScript}
-                    onMouseEnter={(e) => {
-                      if (!isCopied) {
-                        e.currentTarget.style.borderColor = `${colors.primary}80`;
-                        e.currentTarget.style.backgroundColor = `${colors.primary}20`;
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (!isCopied) {
-                        e.currentTarget.style.borderColor = `${colors.primary}40`;
-                        e.currentTarget.style.backgroundColor = `${colors.primary}10`;
-                      }
+                      backgroundColor: isCopied ? '#10B98120' : `${colors.primary}10`,
+                      color: isCopied ? '#10B981' : colors.primaryLight
                     }}
                   >
-                    <Copy size={14} style={{ color: isCopied ? '#10B981' : colors.primaryLight }} />
-                  </div>
+                    <Copy size={14} />
+                  </button>
                 </div>
 
                 <div className="mt-3 flex items-center gap-2 text-xs text-gray-400">
@@ -128,74 +126,62 @@ const Script: React.FC = () => {
                     className="w-2 h-2 rounded-full"
                     style={{ backgroundColor: colors.primary }}
                   ></div>
-                  <span>Scroll to view full script • Click copy button to copy</span>
+                  <span>Click copy button to copy script</span>
                 </div>
               </div>
 
               <button
                 onClick={handleCopyScript}
-                className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-300 group relative overflow-hidden"
+                className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 group relative overflow-hidden"
                 style={{
                   background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
-                  boxShadow: `0 8px 25px ${colors.primary}30`,
+                  boxShadow: `0 6px 20px ${colors.primary}30`,
                 }}
               >
                 <div 
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700"
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
                   style={{
-                    background: `linear-gradient(135deg, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight})`,
+                    background: `linear-gradient(135deg, ${colors.primaryLight}, ${colors.primary})`,
                   }}
                 ></div>
 
-                <div className="relative z-10 flex items-center gap-3 transition-transform duration-300">
+                <div className="relative z-10 flex items-center gap-3">
                   <div 
-                    className="flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300"
+                    className="flex items-center justify-center w-6 h-6 rounded-full"
                     style={{
                       background: `linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1))`,
-                      boxShadow: `0 0 15px ${colors.primary}60`,
                     }}
                   >
-                    <Copy size={16} className="text-white drop-shadow-lg" />
+                    <Copy size={12} className="text-white" />
                   </div>
-                  <span className="font-semibold tracking-wide">
-                    {isCopied ? 'Copied!' : 'Copy Script'}
-                  </span>
+                  <span>{isCopied ? 'Copied!' : 'Copy Script'}</span>
                 </div>
               </button>
             </div>
           </div>
 
-          <div className="max-w-4xl mx-auto">
+          <div>
             <div 
-              className="bg-black/30 backdrop-blur-sm rounded-2xl p-6 border"
+              className="bg-black/30 backdrop-blur-sm rounded-xl p-6 border"
               style={{ borderColor: `${colors.primary}20` }}
             >
-              <h3 
-                className="font-semibold mb-6 text-lg text-center flex items-center justify-center gap-2"
-                style={{ color: colors.primary }}
-              >
-                <Star size={20} />
-                Supported Games
-              </h3>
+              <div className="flex items-center justify-center gap-2 mb-6">
+                <Star size={18} style={{ color: colors.primary }} />
+                <h3 className="font-semibold text-lg text-white text-center">
+                  Supported Games
+                </h3>
+              </div>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                 {supportedGames.map((game, index) => (
                   <div 
                     key={index} 
-                    className="group relative bg-black/40 rounded-xl p-4 border transition-all duration-300 hover:scale-105 overflow-hidden cursor-pointer"
+                    className="group relative bg-black/40 rounded-lg p-4 border transition-all duration-300 hover:scale-105 overflow-hidden cursor-pointer"
                     style={{ borderColor: `${colors.primary}20` }}
                     onClick={() => handleGameClick(game.url)}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = `${colors.primary}60`;
-                      e.currentTarget.style.background = `linear-gradient(135deg, ${colors.primary}08, rgba(0,0,0,0.4))`;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = `${colors.primary}20`;
-                      e.currentTarget.style.background = 'rgba(0, 0, 0, 0.4)';
-                    }}
                   >
                     <div 
-                      className="w-full h-32 rounded-lg mb-3 flex items-center justify-center border overflow-hidden"
+                      className="w-full h-24 rounded-lg mb-3 flex items-center justify-center border overflow-hidden"
                       style={{ 
                         backgroundColor: 'rgba(0, 0, 0, 0.6)',
                         borderColor: `${colors.primary}30`
@@ -206,7 +192,6 @@ const Script: React.FC = () => {
                           src={game.thumbnail} 
                           alt={game.name}
                           className="w-full h-full object-cover rounded-lg transition-transform duration-300 group-hover:scale-110"
-                          style={{ objectFit: 'cover' }}
                         />
                       ) : (
                         <div className="text-gray-500 text-sm">No Image</div>
@@ -218,26 +203,20 @@ const Script: React.FC = () => {
                         {game.name}
                       </h4>
                       <div 
-                        className="flex items-center justify-center w-6 h-6 rounded-full transition-all duration-300 group-hover:scale-110"
+                        className="flex items-center justify-center w-5 h-5 rounded-full transition-all duration-300 group-hover:scale-110"
                         style={{ backgroundColor: `${colors.primary}20` }}
                       >
-                        <CheckCircle size={12} style={{ color: colors.primaryLight }} />
+                        <CheckCircle size={10} style={{ color: colors.primaryLight }} />
                       </div>
                     </div>
-
-                    <div 
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl pointer-events-none"
-                      style={{
-                        boxShadow: `0 15px 30px ${colors.primary}20`,
-                      }}
-                    ></div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 p-4 bg-black/20 rounded-xl border" style={{ borderColor: `${colors.primary}15` }}>
-                <p className="text-gray-300 text-sm text-center">
-                  Copy the script above and paste it into your executor that supported these games.
+              <div className="p-4 bg-black/20 rounded-lg border flex items-center gap-3" style={{ borderColor: `${colors.primary}15` }}>
+                <Zap size={16} style={{ color: colors.primary }} />
+                <p className="text-gray-300 text-sm">
+                  Copy the script above and paste it into your executor in these support games.
                 </p>
               </div>
             </div>
