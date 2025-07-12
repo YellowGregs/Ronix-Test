@@ -1,7 +1,6 @@
 import React from 'react';
 import { FaDiscord, FaReact } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
-import LogoIcon from './LogoIcon';
 
 const Footer: React.FC = () => {
   const { getThemeColors } = useTheme();
