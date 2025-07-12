@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Download, Sparkles, Zap } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import LogoIcon from './LogoIcon';
 
 const Hero: React.FC = () => {
   const { getThemeColors } = useTheme();
