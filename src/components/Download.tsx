@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { Download as DownloadIcon, ChevronDown, Shield, Zap, Users, Star, Lock, Gamepad2, Copy, Terminal, CheckCircle } from 'lucide-react';
+import { Download as DownloadIcon, ChevronDown, Shield, Zap, Users, Star, Lock, Gamepad2, AlertTriangle, X, Terminal, Copy } from 'lucide-react';
 import { FaWindows, FaApple, FaAndroid } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
 import Footer from './Footer';
@@ -10,8 +10,8 @@ const Download: React.FC = () => {
   const navigate = useNavigate();
   const [selectedPlatform, setSelectedPlatform] = useState('android');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isCopied, setIsCopied] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [userCountry, setUserCountry] = useState<string | null>(null);
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
 
@@ -21,7 +21,7 @@ const Download: React.FC = () => {
       name: 'Windows', 
       icon: <FaWindows size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://loot-link.com/s?II1JdfST', // Empty URL = W.I.P Status automatically
+      url: 'https://loot-link.com/s?II1JdfST', // Empty URL = W.I.P automatically
       manualStatus: null, // Can override: 'Released', 'W.I.P', 'Discontinued', or null for auto-detection
     },
     { 
@@ -37,8 +37,8 @@ const Download: React.FC = () => {
       name: 'iOS', 
       icon: <FaApple size={18} />, 
       version: 'v.1.0.0',
-      url: '', // Empty URL = W.I.P automatically
-      manualStatus: null, // same thing what i said above
+      url: '',
+      manualStatus: null,
     },
     { 
       id: 'android', 
@@ -48,9 +48,18 @@ const Download: React.FC = () => {
       url: 'https://loot-link.com/s?II1JdfST',
       manualStatus: null,
     },
+    { 
+      id: 'vietnam', 
+      name: 'Vietnam', 
+      icon: <span className="text-lg">🇻🇳</span>, 
+      version: 'v.1.0.0',
+      url: '', // vietnam apk link here
+      manualStatus: null,
+      flag: null,
+    },
   ];
 
-  const getPlatformStatus = (platform: typeof platforms[0]) => {
+  const _PlatformStatus = (platform: typeof platforms[0]) => {
     //manual status
     if (platform.manualStatus) {
       const statusColors = {
@@ -66,7 +75,6 @@ const Download: React.FC = () => {
       };
     }
     
-    // Auto-detect
     if (platform.url && platform.url.trim() !== '') {
       return {
         status: 'Released',
@@ -81,6 +89,26 @@ const Download: React.FC = () => {
   };
 
   useEffect(() => {
+    const detectCountry = async () => {
+      try {
+        const response = await fetch('https://ipapi.co/json/');
+        const data = await response.json();
+        setUserCountry(data.country_code);
+        
+        // Auto-select Vietnam if user is from Vietnam
+        if (data.country_code === 'VN' && !searchParams.get('platform')) {
+          setSearchParams({ platform: 'vietnam' });
+          setSelectedPlatform('vietnam');
+        }
+      } catch (error) {
+        console.log('Could not detect country');
+      }
+    };
+    
+    detectCountry();
+  }, []);
+
+  useEffect(() => {
     const platformParam = searchParams.get('platform');
     if (platformParam && platforms.some(p => p.id === platformParam)) {
       setSelectedPlatform(platformParam);
@@ -90,10 +118,9 @@ const Download: React.FC = () => {
   }, [searchParams, setSearchParams]);
 
   const selectedPlatformData = platforms.find(p => p.id === selectedPlatform);
-  const selectedPlatformStatus = selectedPlatformData ? getPlatformStatus(selectedPlatformData) : null;
+  const selectedPlatformStatus = selectedPlatformData ? _PlatformStatus(selectedPlatformData) : null;
   const availablePlatforms = platforms.filter(p => p.id !== selectedPlatform);
 
-  const macInstallCommand = `https://loot-link.com/s?II1JdfST`;
 
   const handlePlatformChange = (newPlatform: string) => {
     setIsTransitioning(true);
@@ -118,25 +145,9 @@ const Download: React.FC = () => {
       return;
     }
 
-    if (selectedPlatform === 'macos') {
-      navigator.clipboard.writeText(macInstallCommand);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    } else if (selectedPlatform === 'android') {
-      if (selectedPlatformData.url) {
-        window.open(selectedPlatformData.url, '_blank');
-      }
-    } else {
-      if (selectedPlatformData.url) {
-        window.open(selectedPlatformData.url, '_blank');
-      }
+    if (selectedPlatformData?.url) {
+      window.open(selectedPlatformData.url, '_blank');
     }
-  };
-
-  const handleCopyCommand = () => {
-    navigator.clipboard.writeText(macInstallCommand);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2000);
   };
 
   const getPlatformFeatures = () => {
@@ -151,6 +162,13 @@ const Download: React.FC = () => {
       case 'macos':
         return [
           { icon: <Shield size={16} />, text: '98% UNC' },
+        ];
+      case 'vietnam':
+        return [
+          { icon: <Shield size={16} />, text: '100% UNC' },
+          { icon: <Zap size={16} />, text: '100% rUNC' },
+          { icon: <Star size={16} />, text: 'Vietnam Optimized' },
+          { icon: <Lock size={16} />, text: 'Region Specific' },
         ];
       default:
         return [
@@ -246,10 +264,9 @@ const Download: React.FC = () => {
                         {selectedPlatformData?.icon}
                       </div>
                       <div>
-                        <div className="flex items-center space-x-2">
-                          <span className="text-white font-medium text-sm">
-                            {selectedPlatformData?.name}
-                          </span>
+                        <span className="text-white font-medium text-sm">
+                          {selectedPlatformData?.name}
+                        </span>
                           <span 
                             className="text-xs px-2 py-0.5 rounded-full font-medium"
                             style={{ 
@@ -264,7 +281,6 @@ const Download: React.FC = () => {
                           {selectedPlatformData?.version}
                         </div>
                       </div>
-                    </div>
                     <ChevronDown 
                       className={`transform transition-transform duration-300 ${
                         isDropdownOpen ? 'rotate-180' : ''
@@ -281,7 +297,7 @@ const Download: React.FC = () => {
                     >
                       {availablePlatforms.map((platform) => (
                         (() => {
-                          const platformStatus = getPlatformStatus(platform);
+                          const platformStatus = _PlatformStatus(platform);
                           return (
                             <button
                               key={platform.id}
@@ -299,7 +315,9 @@ const Download: React.FC = () => {
                               </div>
                               <div className="flex-1">
                                 <div className="flex items-center space-x-2">
-                                  <span className="text-white font-medium text-sm">{platform.name}</span>
+                                  <span className="text-white font-medium text-sm">
+                                    {platform.name}
+                                  </span>
                                   <span 
                                     className="text-xs px-2 py-0.5 rounded-full font-medium"
                                     style={{ 
@@ -321,89 +339,76 @@ const Download: React.FC = () => {
                 </div>
               </div>
 
-              {selectedPlatform === 'macos' && selectedPlatformStatus?.status === 'Released' && (
-                <div className={`mb-6 p-5 bg-black/30 rounded-xl border transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`} style={{ borderColor: `${colors.primary}20` }}>
-                  <div className="flex items-center gap-3 mb-4">
+              {selectedPlatform === 'vietnam' && selectedPlatformStatus?.status === 'Released' && (
+                <div className={`mb-6 p-4 bg-orange-500/10 border border-orange-500/30 rounded-xl transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
+                  <div className="flex items-start gap-3">
                     <div 
-                      className="flex items-center justify-center w-10 h-10 rounded-xl"
+                      className="flex items-center justify-center w-8 h-8 rounded-lg mt-0.5"
                       style={{ 
-                        backgroundColor: `${colors.primary}15`,
-                        color: colors.primary
+                        backgroundColor: '#F59E0B15',
+                        color: '#F59E0B'
                       }}
                     >
-                      <Terminal size={20} />
+                      <AlertTriangle size={16} />
                     </div>
-                    <div>
-                      <h4 className="text-white font-semibold text-base">Installation Setup</h4>
-                      <p className="text-gray-400 text-sm">Run this command in Terminal</p>
+                    <div className="flex-1">
+                      <h4 className="text-orange-400 font-semibold text-sm mb-2">Warning</h4>
+                      <p className="text-orange-200 text-sm leading-relaxed">
+                        "Roblox VNG" is intended for Vietnam residents only. Downloading this version may permanently change your account localization, limiting or locking access to the global version of Roblox.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {selectedPlatform === 'macos' && selectedPlatformStatus?.status === 'Released' && (
+                <div className={`mb-6 transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
+                  <div 
+                    className="bg-black/60 p-3 rounded-lg border font-mono text-sm text-gray-300 mb-3 relative group max-h-20 overflow-y-auto custom-scrollbar"
+                    style={{ borderColor: `${colors.primary}20` }}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex-1 overflow-x-auto custom-scrollbar py-1">
+                        <code className="whitespace-nowrap block leading-relaxed select-text">
+                          bash -c "$(curl -fsSL https://www.ronixmac.lol/install)"
+                        </code>
+                      </div>
+                      <button
+                        onClick={() => {
+                          navigator.clipboard.writeText('bash -c "$(curl -fsSL https://www.ronixmac.lol/install)"');
+                        }}
+                        className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 hover:scale-110 flex-shrink-0"
+                        style={{ 
+                          borderColor: `${colors.primary}40`,
+                          backgroundColor: `${colors.primary}10`,
+                          color: colors.primaryLight
+                        }}
+                      >
+                        <Copy size={14} />
+                      </button>
                     </div>
                   </div>
                   
-                  <div 
-                    className="bg-black/60 p-4 rounded-lg border font-mono text-sm text-gray-300 group relative overflow-hidden"
-                    style={{ borderColor: `${colors.primary}30` }}
-                          >
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="flex-1 overflow-x-auto custom-scrollbar py-1">
-                        <code className="whitespace-nowrap leading-relaxed block select-text">
-                          {macInstallCommand}
-                        </code>
-                      </div>
-                      <div 
-                        className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 hover:scale-110 flex-shrink-0 cursor-pointer"
-                        style={{ 
-                          borderColor: isCopied ? '#10B981' : `${colors.primary}40`,
-                          backgroundColor: isCopied ? '#10B98120' : `${colors.primary}10`
-                        }}
-                        onClick={handleCopyCommand}
-                        onMouseEnter={(e) => {
-                          if (!isCopied) {
-                            e.currentTarget.style.borderColor = `${colors.primary}80`;
-                            e.currentTarget.style.backgroundColor = `${colors.primary}20`;
-                          }
-                        }}
-                        onMouseLeave={(e) => {
-                          if (!isCopied) {
-                            e.currentTarget.style.borderColor = `${colors.primary}40`;
-                            e.currentTarget.style.backgroundColor = `${colors.primary}10`;
-                          }
-                        }}
-                      >
-                        {isCopied ? (
-                          <CheckCircle size={14} style={{ color: '#10B981' }} />
-                        ) : (
-                          <Copy size={14} style={{ color: colors.primaryLight }} />
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-xs text-gray-400">
-                      <div 
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: colors.primary }}
-                      ></div>
-                      <span>
-                        {isCopied ? 'Command copied to clipboard!' : 'Scroll to view full command • Click copy button to copy'}
-                      </span>
-                    </div>
-                          </div>
+                  <p className="text-gray-400 text-xs">
+                    Copy and paste this command into your Terminal to install Ronix
+                  </p>
                 </div>
               )}
 
               <button
                 onClick={handleDownload}
-                disabled={!selectedPlatformStatus || selectedPlatformStatus.status !== 'Released'}
+                disabled={!selectedPlatformStatus || selectedPlatformStatus.status !== 'Released' || selectedPlatform === 'macos'}
                 className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-500 group relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{
-                  background: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released'
+                  background: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released' || selectedPlatform === 'macos'
                     ? '#6B7280' 
                     : `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
-                  boxShadow: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released'
+                  boxShadow: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released' || selectedPlatform === 'macos'
                     ? 'none' 
                     : `0 8px 25px ${colors.primary}30`,
                 }}
               >
-                {selectedPlatformStatus && selectedPlatformStatus.status === 'Released' && (
+                {selectedPlatformStatus && selectedPlatformStatus.status === 'Released' && selectedPlatform !== 'macos' && (
                   <div 
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
                     style={{
@@ -423,9 +428,9 @@ const Download: React.FC = () => {
                     <DownloadIcon size={16} className="text-white drop-shadow-lg" />
                   </div>
                   <span className="font-semibold tracking-wide">
-                    {selectedPlatform === 'macos' ? (isCopied ? 'Copied!' : 'Copy Install Command') : 
-                     selectedPlatformStatus?.status === 'Discontinued' ? 'Discontinued' :
+                    {selectedPlatformStatus?.status === 'Discontinued' ? 'Discontinued' :
                      selectedPlatformStatus?.status === 'W.I.P' ? 'In Development' :
+                     selectedPlatform === 'macos' ? 'Use Terminal Command Above' :
                      `Download for ${selectedPlatformData?.name}`}
                   </span>
                 </div>
