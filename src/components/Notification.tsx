@@ -14,7 +14,7 @@ const Notification: React.FC<NotificationProps> = ({ message, isVisible, onClose
 
   useEffect(() => {
     if (isVisible) {
-      const timer = setTimeout(() => {
+      const timer = setTimeout(() => { 
         onClose();
       }, 3000);
       return () => clearTimeout(timer);
@@ -24,8 +24,8 @@ const Notification: React.FC<NotificationProps> = ({ message, isVisible, onClose
   if (!isVisible) return null;
 
   return (
-    <div className="fixed top-4 right-4 z-50 animate-slideDown">
-      <div 
+    <div className="fixed top-60 right-4 z-50 animate-slideDown">
+      <div  
         className="flex items-center gap-3 bg-black/90 backdrop-blur-sm border rounded-xl p-4 min-w-[300px] shadow-lg"
         style={{
           borderColor: `${colors.primary}60`,
