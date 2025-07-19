@@ -4,6 +4,7 @@ import { Download as DownloadIcon, ChevronDown, Shield, Zap, Users, Star, Lock, 
 import { FaWindows, FaApple, FaAndroid } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
 import Footer from './Footer';
+import Notification from './Notification';
 
 const Download: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -12,6 +13,7 @@ const Download: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [userCountry, setUserCountry] = useState<string | null>(null);
+  const [showCopyNotification, setShowCopyNotification] = useState(false);
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
 
@@ -184,6 +186,12 @@ const Download: React.FC = () => {
 
   return (
     <>
+      <Notification
+        message="Bash command copied to clipboard!"
+        isVisible={showCopyNotification}
+        onClose={() => setShowCopyNotification(false)}
+      />
+      
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
         <div className="text-center z-10 max-w-4xl mx-auto w-full">
           <div className="mb-8">
@@ -376,6 +384,7 @@ const Download: React.FC = () => {
                       <button
                         onClick={() => {
                           navigator.clipboard.writeText('bash -c "$(curl -fsSL https://www.ronixmac.lol/install)"');
+                          setShowCopyNotification(true);
                         }}
                         className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 hover:scale-110 flex-shrink-0"
                         style={{ 
