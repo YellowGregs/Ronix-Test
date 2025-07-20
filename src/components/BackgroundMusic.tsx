@@ -13,12 +13,14 @@ const BackgroundMusic: React.FC = () => {
   const [volume, setVolume] = useState(0.15); // Low volume by default
   const [beatIntensity, setBeatIntensity] = useState(0);
   const [frequencyData, setFrequencyData] = useState<number[]>([]);
-  const [isVisualizationEnabled, setIsVisualizationEnabled] = useState(() => {
-  if (typeof window !== 'undefined') {
-    return window.innerWidth >= 768;
-  }
-    return true;
-  });
+  const [isVisualizationEnabled, setIsVisualizationEnabled] = useState(true);
+
+  // const [isVisualizationEnabled, setIsVisualizationEnabled] = useState(() => {
+  // if (typeof window !== 'undefined') {
+  //   return window.innerWidth >= 768;
+  // }
+  //   return true;
+  // });
   const lastUpdateTimeRef = useRef<number>(0);
   const isMobile = window.innerWidth < 768;
   const { getThemeColors } = useTheme();
