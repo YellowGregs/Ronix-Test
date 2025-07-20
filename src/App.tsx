@@ -88,9 +88,7 @@ function App() {
           <div className="relative z-10">
             <Navigation />
             <AnimatedRoutes />
-        {/* idek why ronver want this 😭 */}
             <BackgroundMusic />
-            
           </div>
         </div>
       </Router>

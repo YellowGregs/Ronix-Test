@@ -4,12 +4,111 @@ import { useTheme } from '../context/ThemeContext';
 
 const BackgroundMusic: React.FC = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const dataArrayRef = useRef<Uint8Array | null>(null);
+  const animationFrameRef = useRef<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.15); // Low volume by default
+  const [beatIntensity, setBeatIntensity] = useState(0);
+  const [frequencyData, setFrequencyData] = useState<number[]>([]);
+  const [isVisualizationEnabled, setIsVisualizationEnabled] = useState(true);
+  const lastUpdateTimeRef = useRef<number>(0);
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
 
+  // Initialize audio context and analyser
+  const initializeAudioAnalysis = () => {
+    const audio = audioRef.current;
+    if (!audio || audioContextRef.current) return;
+
+    try {
+      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const analyser = audioContext.createAnalyser();
+      const source = audioContext.createMediaElementSource(audio);
+      
+      analyser.fftSize = 256;
+      const bufferLength = analyser.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+      
+      source.connect(analyser);
+      analyser.connect(audioContext.destination);
+      
+      audioContextRef.current = audioContext;
+      analyserRef.current = analyser;
+      dataArrayRef.current = dataArray;
+      
+      startBeatDetection();
+    } catch (error) {
+      console.log('Audio analysis not supported');
+    }
+  };
+
+  // Beat detection and visualization
+  const startBeatDetection = () => {
+    const detectBeat = () => {
+      const now = performance.now();
+      // Throttle to 60fps max for performance
+      if (now - lastUpdateTimeRef.current < 16.67) {
+        if (isPlaying) {
+          animationFrameRef.current = requestAnimationFrame(detectBeat);
+        }
+        return;
+      }
+      lastUpdateTimeRef.current = now;
+
+      if (!analyserRef.current || !dataArrayRef.current) return;
+      
+      analyserRef.current.getByteFrequencyData(dataArrayRef.current);
+      
+      // Optimized frequency analysis
+      const bassRange = dataArrayRef.current.slice(0, 6);
+      const bassAverage = bassRange.reduce((sum, value) => sum + value, 0) / bassRange.length;
+      
+      const midRange = dataArrayRef.current.slice(6, 24);
+      const midAverage = midRange.reduce((sum, value) => sum + value, 0) / midRange.length;
+      
+      const intensity = (bassAverage + midAverage) / 2;
+      const normalizedIntensity = Math.min(intensity / 128, 1);
+      
+      setBeatIntensity(normalizedIntensity);
+      
+      // Reduced bars for better performance
+      const bars = window.innerWidth < 768 ? 16 : 24;
+      const frequencyBars: number[] = [];
+      const step = Math.floor(dataArrayRef.current.length / bars);
+      
+      for (let i = 0; i < bars; i++) {
+        const start = i * step;
+        const end = start + step;
+        const slice = dataArrayRef.current.slice(start, end);
+        const average = slice.reduce((sum, value) => sum + value, 0) / slice.length;
+        frequencyBars.push(Math.min(average / 255, 1));
+      }
+      
+      setFrequencyData(frequencyBars);
+      
+      if (isPlaying) {
+        animationFrameRef.current = requestAnimationFrame(detectBeat);
+      }
+    };
+    
+    if (isPlaying) {
+      detectBeat();
+    }
+  };
+
+  // Update beat detection when play state changes
+  useEffect(() => {
+    if (isPlaying && analyserRef.current) {
+      startBeatDetection();
+    } else if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+      setBeatIntensity(0);
+      setFrequencyData([]);
+    }
+  }, [isPlaying]);
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -23,6 +122,7 @@ const BackgroundMusic: React.FC = () => {
       try {
         await audio.play();
         setIsPlaying(true);
+        initializeAudioAnalysis();
       } catch (error) {
         console.log('Autoplay blocked, waiting for user interaction');
         
@@ -30,6 +130,7 @@ const BackgroundMusic: React.FC = () => {
           try {
             await audio.play();
             setIsPlaying(true);
+            initializeAudioAnalysis();
             document.removeEventListener('click', handleFirstInteraction);
             document.removeEventListener('keydown', handleFirstInteraction);
             document.removeEventListener('touchstart', handleFirstInteraction);
@@ -71,6 +172,9 @@ const BackgroundMusic: React.FC = () => {
       } else {
         await audio.play();
         setIsPlaying(true);
+        if (!audioContextRef.current) {
+          initializeAudioAnalysis();
+        }
       }
     } catch (error) {
       console.log('Audio playback failed');
@@ -106,7 +210,163 @@ const BackgroundMusic: React.FC = () => {
         ref={audioRef}
         src="https://files.catbox.moe/79p4r5.mp3"
         preload="auto"
+        crossOrigin="anonymous"
       />
+      
+      {/* Beat-synchronized background effects */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        {isVisualizationEnabled && (
+          <>
+            {/* Optimized Main Pulse */}
+            <div 
+              className="absolute inset-0 transition-opacity duration-100"
+              style={{
+                background: `radial-gradient(circle at center, ${colors.primary}${Math.floor(beatIntensity * 20).toString(16).padStart(2, '0')}, transparent 60%)`,
+                opacity: beatIntensity * 0.4,
+              }}
+            />
+            
+            {/* Bottom Spectrum - Clean Design */}
+            <div className="fixed bottom-0 left-0 right-0 flex items-end justify-center gap-1 px-2 sm:px-4 pb-2 sm:pb-4 pointer-events-none z-10">
+              {frequencyData.map((frequency, index) => {
+                const barWidth = Math.max(2, (window.innerWidth * 0.8) / frequencyData.length - 2);
+                const barHeight = Math.max(3, frequency * (window.innerWidth < 768 ? 80 : 120));
+                const alpha = Math.floor(frequency * 200).toString(16).padStart(2, '0');
+                
+                return (
+                  <div
+                    key={index}
+                    className="will-change-transform"
+                    style={{
+                      width: `${barWidth}px`,
+                      height: `${barHeight}px`,
+                      background: `linear-gradient(to top, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 150).toString(16).padStart(2, '0')})`,
+                      borderRadius: '2px 2px 0 0',
+                      boxShadow: frequency > 0.3 ? `0 0 ${frequency * 8}px ${colors.primary}60` : 'none',
+                      opacity: isPlaying ? 0.9 : 0.3,
+                      transform: `scaleY(${0.3 + frequency * 0.7})`,
+                      transformOrigin: 'bottom',
+                      transition: 'transform 0.1s ease-out',
+                    }}
+                  />
+                );
+              })}
+            </div>
+            
+            {/* Circular Visualization - Optimized */}
+            {window.innerWidth >= 768 && (
+              <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none z-5">
+                <div className="relative w-48 h-48 sm:w-64 sm:h-64">
+                  {frequencyData.slice(0, 16).map((frequency, index) => {
+                    const angle = (index / 16) * 360;
+                    const radius = window.innerWidth < 1024 ? 60 : 80;
+                    const barLength = frequency * 35;
+                    const alpha = Math.floor(frequency * 180).toString(16).padStart(2, '0');
+                    
+                    return (
+                      <div
+                        key={`circular-${index}`}
+                        className="absolute will-change-transform"
+                        style={{
+                          width: '3px',
+                          height: `${Math.max(6, barLength)}px`,
+                          background: `linear-gradient(to top, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 120).toString(16).padStart(2, '0')})`,
+                          transformOrigin: 'bottom center',
+                          transform: `rotate(${angle}deg) translateY(-${radius}px) scaleY(${0.4 + frequency * 0.6})`,
+                          left: '50%',
+                          bottom: '50%',
+                          marginLeft: '-1.5px',
+                          borderRadius: '2px',
+                          boxShadow: frequency > 0.4 ? `0 0 ${frequency * 6}px ${colors.primary}50` : 'none',
+                          opacity: isPlaying ? 0.8 : 0.2,
+                          transition: 'transform 0.1s ease-out',
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+            
+            {/* Side Bars - Mobile Optimized */}
+            {window.innerWidth >= 1024 && (
+              <>
+                <div className="fixed left-2 top-1/2 transform -translate-y-1/2 flex flex-col items-start gap-1 pointer-events-none z-10">
+                  {frequencyData.slice(0, 8).map((frequency, index) => {
+                    const alpha = Math.floor(frequency * 200).toString(16).padStart(2, '0');
+                    return (
+                      <div
+                        key={`left-${index}`}
+                        className="will-change-transform"
+                        style={{
+                          width: `${Math.max(4, frequency * 40)}px`,
+                          height: '4px',
+                          background: `linear-gradient(to right, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 150).toString(16).padStart(2, '0')})`,
+                          borderRadius: '0 2px 2px 0',
+                          boxShadow: frequency > 0.3 ? `0 0 ${frequency * 4}px ${colors.primary}40` : 'none',
+                          opacity: isPlaying ? 0.8 : 0.3,
+                          transform: `scaleX(${0.3 + frequency * 0.7})`,
+                          transformOrigin: 'left',
+                          transition: 'transform 0.1s ease-out',
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+                
+                <div className="fixed right-2 top-1/2 transform -translate-y-1/2 flex flex-col items-end gap-1 pointer-events-none z-10">
+                  {frequencyData.slice(8, 16).map((frequency, index) => {
+                    const alpha = Math.floor(frequency * 200).toString(16).padStart(2, '0');
+                    return (
+                      <div
+                        key={`right-${index}`}
+                        className="will-change-transform"
+                        style={{
+                          width: `${Math.max(4, frequency * 40)}px`,
+                          height: '4px',
+                          background: `linear-gradient(to left, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 150).toString(16).padStart(2, '0')})`,
+                          borderRadius: '2px 0 0 2px',
+                          boxShadow: frequency > 0.3 ? `0 0 ${frequency * 4}px ${colors.primary}40` : 'none',
+                          opacity: isPlaying ? 0.8 : 0.3,
+                          transform: `scaleX(${0.3 + frequency * 0.7})`,
+                          transformOrigin: 'right',
+                          transition: 'transform 0.1s ease-out',
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+              </>
+            )}
+            
+            {/* Corner Pulse Effects - Simplified */}
+            <div 
+              className="absolute top-4 left-4 w-16 h-16 sm:w-24 sm:h-24 rounded-full blur-xl transition-all duration-150"
+              style={{
+                background: `radial-gradient(circle, ${colors.primaryLight}${Math.floor(beatIntensity * 50).toString(16).padStart(2, '0')}, transparent)`,
+                transform: `scale(${1 + beatIntensity * 0.3})`,
+              }}
+            />
+            
+            <div 
+              className="absolute top-4 right-4 w-16 h-16 sm:w-24 sm:h-24 rounded-full blur-xl transition-all duration-150"
+              style={{
+                background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 50).toString(16).padStart(2, '0')}, transparent)`,
+                transform: `scale(${1 + beatIntensity * 0.3})`,
+              }}
+            />
+            
+            {/* Center Glow - Optimized */}
+            <div 
+              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 sm:w-48 sm:h-48 rounded-full blur-3xl transition-all duration-100"
+              style={{
+                background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 30).toString(16).padStart(2, '0')}, transparent)`,
+                transform: `translate(-50%, -50%) scale(${1 + beatIntensity * 0.4})`,
+              }}
+            />
+          </>
+        )}
+      </div>
       
       <div className="fixed bottom-6 right-6 z-50">
         <div 
@@ -169,6 +429,35 @@ const BackgroundMusic: React.FC = () => {
               </div>
             </button>
 
+            {/* Visualization Toggle */}
+            <button
+              onClick={() => setIsVisualizationEnabled(!isVisualizationEnabled)}
+              className="relative flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-300 hover:scale-110 overflow-hidden group/btn"
+              style={{
+                background: isVisualizationEnabled 
+                  ? `linear-gradient(135deg, ${colors.primary}20, ${colors.primary}10)` 
+                  : 'linear-gradient(135deg, #6B728020, #6B728010)',
+                border: isVisualizationEnabled 
+                  ? `1px solid ${colors.primary}30` 
+                  : '1px solid #6B728030',
+              }}
+            >
+              <div 
+                className="absolute inset-0 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"
+                style={{
+                  background: isVisualizationEnabled 
+                    ? `linear-gradient(135deg, ${colors.primary}30, ${colors.primary}15)` 
+                    : 'linear-gradient(135deg, #6B728030, #6B728015)',
+                }}
+              ></div>
+              <div className="relative z-10">
+                <div className="flex space-x-0.5">
+                  <div className={`w-0.5 h-2 rounded-full ${isVisualizationEnabled ? 'bg-current' : 'bg-gray-500'}`} style={{ color: isVisualizationEnabled ? colors.primaryLight : '#6B7280' }}></div>
+                  <div className={`w-0.5 h-3 rounded-full ${isVisualizationEnabled ? 'bg-current' : 'bg-gray-500'}`} style={{ color: isVisualizationEnabled ? colors.primaryLight : '#6B7280' }}></div>
+                  <div className={`w-0.5 h-2 rounded-full ${isVisualizationEnabled ? 'bg-current' : 'bg-gray-500'}`} style={{ color: isVisualizationEnabled ? colors.primaryLight : '#6B7280' }}></div>
+                </div>
+              </div>
+            </button>
             {/* Volume Slider */}
             <div className="relative">
               <input
