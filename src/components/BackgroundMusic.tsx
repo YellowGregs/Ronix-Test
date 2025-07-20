@@ -17,6 +17,7 @@ const BackgroundMusic: React.FC = () => {
   const lastUpdateTimeRef = useRef<number>(0);
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
+
   const initializeAudioAnalysis = () => {
     const audio = audioRef.current;
     if (!audio || audioContextRef.current) return;
@@ -43,7 +44,7 @@ const BackgroundMusic: React.FC = () => {
     }
   };
 
-  // beat detection & visualization
+  // beat detection and visualization
   const startBeatDetection = () => {
     const detectBeat = () => {
       const now = performance.now();
@@ -60,7 +61,7 @@ const BackgroundMusic: React.FC = () => {
       
       analyserRef.current.getByteFrequencyData(dataArrayRef.current);
       
-      //i optimized frequency analysis
+      // Optimized
       const bassRange = dataArrayRef.current.slice(0, 6);
       const bassAverage = bassRange.reduce((sum, value) => sum + value, 0) / bassRange.length;
       
@@ -213,189 +214,115 @@ const BackgroundMusic: React.FC = () => {
         {isVisualizationEnabled && (
           <>
             <div 
-              className="absolute inset-0 transition-all duration-200"
+              className="absolute inset-0 transition-opacity duration-100"
               style={{
-                background: `radial-gradient(ellipse at center, ${colors.primary}${Math.floor(beatIntensity * 25).toString(16).padStart(2, '0')}, ${colors.primaryLight}${Math.floor(beatIntensity * 15).toString(16).padStart(2, '0')} 40%, transparent 70%)`,
-                opacity: beatIntensity * 0.6,
-                transform: `scale(${1 + beatIntensity * 0.1})`,
+                background: `radial-gradient(circle at center, ${colors.primary}${Math.floor(beatIntensity * 20).toString(16).padStart(2, '0')}, transparent 60%)`,
+                opacity: beatIntensity * 0.4,
               }}
             />
             
-            <div className="fixed bottom-0 left-0 right-0 flex items-end justify-center gap-1 px-4 pb-6 pointer-events-none z-5">
+            <div className="fixed bottom-0 left-0 right-0 flex items-end justify-center gap-1 px-2 sm:px-4 pb-2 sm:pb-4 pointer-events-none z-10">
               {frequencyData.map((frequency, index) => {
-                const barWidth = Math.max(3, (window.innerWidth * 0.7) / frequencyData.length - 1);
-                const barHeight = Math.max(4, frequency * (window.innerWidth < 768 ? 100 : 150));
-                const alpha = Math.floor(frequency * 180).toString(16).padStart(2, '0');
-                const glowAlpha = Math.floor(frequency * 120).toString(16).padStart(2, '0');
+                const barWidth = Math.max(2, (window.innerWidth * 0.8) / frequencyData.length - 2);
+                const barHeight = Math.max(3, frequency * (window.innerWidth < 768 ? 80 : 120));
+                const alpha = Math.floor(frequency * 200).toString(16).padStart(2, '0');
                 
                 return (
                   <div
                     key={index}
-                    className="will-change-transform relative"
+                    className="will-change-transform"
                     style={{
                       width: `${barWidth}px`,
                       height: `${barHeight}px`,
-                      background: `linear-gradient(to top, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 120).toString(16).padStart(2, '0')}, #FFFFFF${Math.floor(frequency * 80).toString(16).padStart(2, '0')})`,
-                      borderRadius: '3px 3px 0 0',
-                      boxShadow: frequency > 0.2 ? `0 0 ${frequency * 12}px ${colors.primary}${glowAlpha}, 0 0 ${frequency * 20}px ${colors.primaryLight}40` : 'none',
-                      opacity: isPlaying ? 0.8 : 0.2,
+                      background: `linear-gradient(to top, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 150).toString(16).padStart(2, '0')})`,
+                      borderRadius: '2px 2px 0 0',
+                      boxShadow: frequency > 0.3 ? `0 0 ${frequency * 8}px ${colors.primary}60` : 'none',
+                      opacity: isPlaying ? 0.9 : 0.3,
                       transform: `scaleY(${0.3 + frequency * 0.7})`,
                       transformOrigin: 'bottom',
-                      transition: 'all 0.15s ease-out',
-                      filter: frequency > 0.4 ? `brightness(${1 + frequency * 0.5})` : 'none',
+                      transition: 'transform 0.1s ease-out',
                     }}
-                  >
-                    <div 
-                      className="absolute inset-0 rounded-t-sm"
-                      style={{
-                        background: `linear-gradient(to top, transparent 20%, ${colors.primaryLight}${Math.floor(frequency * 60).toString(16).padStart(2, '0')} 80%)`,
-                        opacity: frequency * 0.8,
-                      }}
-                    />
-                  </div>
+                  />
                 );
               })}
             </div>
             
             {window.innerWidth >= 768 && (
-              <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none z-3">
-                <div className="relative w-56 h-56 sm:w-72 sm:h-72">
-                  {frequencyData.slice(0, 20).map((frequency, index) => {
+              <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none z-5">
+                <div className="relative w-48 h-48 sm:w-64 sm:h-64">
+                  {frequencyData.slice(0, 16).map((frequency, index) => {
                     const angle = (index / 16) * 360;
-                    const radius = window.innerWidth < 1024 ? 80 : 110;
-                    const barLength = frequency * 45;
-                    const alpha = Math.floor(frequency * 160).toString(16).padStart(2, '0');
-                    const glowAlpha = Math.floor(frequency * 100).toString(16).padStart(2, '0');
+                    const radius = window.innerWidth < 1024 ? 60 : 80;
+                    const barLength = frequency * 35;
+                    const alpha = Math.floor(frequency * 180).toString(16).padStart(2, '0');
                     
                     return (
                       <div
                         key={`circular-${index}`}
                         className="absolute will-change-transform"
                         style={{
-                          width: '4px',
+                          width: '3px',
                           height: `${Math.max(6, barLength)}px`,
-                          background: `linear-gradient(to top, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 100).toString(16).padStart(2, '0')}, #FFFFFF${Math.floor(frequency * 60).toString(16).padStart(2, '0')})`,
+                          background: `linear-gradient(to top, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 120).toString(16).padStart(2, '0')})`,
                           transformOrigin: 'bottom center',
-                          transform: `rotate(${angle}deg) translateY(-${radius}px) scaleY(${0.3 + frequency * 0.7})`,
+                          transform: `rotate(${angle}deg) translateY(-${radius}px) scaleY(${0.4 + frequency * 0.6})`,
                           left: '50%',
                           bottom: '50%',
-                          marginLeft: '-2px',
-                          borderRadius: '3px',
-                          boxShadow: frequency > 0.3 ? `0 0 ${frequency * 8}px ${colors.primary}${glowAlpha}, 0 0 ${frequency * 15}px ${colors.primaryLight}30` : 'none',
-                          opacity: isPlaying ? 0.7 : 0.15,
-                          transition: 'all 0.12s ease-out',
-                          filter: frequency > 0.5 ? `brightness(${1 + frequency * 0.3})` : 'none',
-                        }}
-                      />
-                    );
-                  })}
-                                    {frequencyData.slice(0, 12).map((frequency, index) => {
-                    const angle = (index / 12) * 360;
-                    const radius = window.innerWidth < 1024 ? 50 : 70;
-                    const barLength = frequency * 25;
-                    const alpha = Math.floor(frequency * 140).toString(16).padStart(2, '0');
-                    
-                    return (
-                      <div
-                        key={`inner-${index}`}
-                        className="absolute will-change-transform"
-                        style={{
-                          width: '2px',
-                          height: `${Math.max(4, barLength)}px`,
-                          background: `linear-gradient(to top, ${colors.primaryLight}${alpha}, #FFFFFF${Math.floor(frequency * 80).toString(16).padStart(2, '0')})`,
-                          transformOrigin: 'bottom center',
-                          transform: `rotate(${angle + 15}deg) translateY(-${radius}px) scaleY(${0.4 + frequency * 0.6})`,
-                          left: '50%',
-                          bottom: '50%',
-                          marginLeft: '-1px',
+                          marginLeft: '-1.5px',
                           borderRadius: '2px',
-                          opacity: isPlaying ? 0.6 : 0.1,
-                          transition: 'all 0.1s ease-out',
+                          boxShadow: frequency > 0.4 ? `0 0 ${frequency * 6}px ${colors.primary}50` : 'none',
+                          opacity: isPlaying ? 0.8 : 0.2,
+                          transition: 'transform 0.1s ease-out',
                         }}
                       />
                     );
                   })}
-                  
-                  <div 
-                    className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-200"
-                    style={{
-                      transform: `translate(-50%, -50%) scale(${1 + beatIntensity * 0.15}) rotate(${beatIntensity * 5}deg)`,
-                    }}
-                  >
-                    <div className="relative">
-                      <div 
-                        className="absolute inset-0 rounded-full blur-xl"
-                        style={{
-                          background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 60).toString(16).padStart(2, '0')}, transparent)`,
-                          transform: `scale(${2 + beatIntensity * 0.5})`,
-                        }}
-                      />
-                      <div 
-                        className="absolute inset-0 rounded-full blur-lg"
-                        style={{
-                          background: `radial-gradient(circle, ${colors.primaryLight}${Math.floor(beatIntensity * 40).toString(16).padStart(2, '0')}, transparent)`,
-                          transform: `scale(${1.5 + beatIntensity * 0.3})`,
-                        }}
-                      />
-                      
-                      {/* <img 
-                        src="https://files.catbox.moe/28tc6e.png" 
-                        alt="Ronix Logo"
-                        className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 object-contain"
-                        style={{
-                          filter: `brightness(${1 + beatIntensity * 0.3}) drop-shadow(0 0 ${beatIntensity * 20}px ${colors.primary}80)`,
-                        }}
-                      /> */} 
-                    </div>
-                  </div>
                 </div>
               </div>
             )}
             
             {window.innerWidth >= 1024 && (
               <>
-                <div className="fixed left-4 top-1/2 transform -translate-y-1/2 flex flex-col items-start gap-2 pointer-events-none z-5">
+                <div className="fixed left-2 top-1/2 transform -translate-y-1/2 flex flex-col items-start gap-1 pointer-events-none z-10">
                   {frequencyData.slice(0, 8).map((frequency, index) => {
-                    const alpha = Math.floor(frequency * 160).toString(16).padStart(2, '0');
-                    const glowAlpha = Math.floor(frequency * 100).toString(16).padStart(2, '0');
+                    const alpha = Math.floor(frequency * 200).toString(16).padStart(2, '0');
                     return (
                       <div
                         key={`left-${index}`}
                         className="will-change-transform"
                         style={{
-                          width: `${Math.max(6, frequency * 50)}px`,
-                          height: '5px',
-                          background: `linear-gradient(to right, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 120).toString(16).padStart(2, '0')}, #FFFFFF${Math.floor(frequency * 60).toString(16).padStart(2, '0')})`,
-                          borderRadius: '0 3px 3px 0',
-                          boxShadow: frequency > 0.2 ? `0 0 ${frequency * 8}px ${colors.primary}${glowAlpha}, 0 0 ${frequency * 15}px ${colors.primaryLight}30` : 'none',
-                          opacity: isPlaying ? 0.7 : 0.2,
+                          width: `${Math.max(4, frequency * 40)}px`,
+                          height: '4px',
+                          background: `linear-gradient(to right, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 150).toString(16).padStart(2, '0')})`,
+                          borderRadius: '0 2px 2px 0',
+                          boxShadow: frequency > 0.3 ? `0 0 ${frequency * 4}px ${colors.primary}40` : 'none',
+                          opacity: isPlaying ? 0.8 : 0.3,
                           transform: `scaleX(${0.3 + frequency * 0.7})`,
                           transformOrigin: 'left',
-                          transition: 'all 0.12s ease-out',
+                          transition: 'transform 0.1s ease-out',
                         }}
                       />
                     );
                   })}
                 </div>
                 
-                <div className="fixed right-4 top-1/2 transform -translate-y-1/2 flex flex-col items-end gap-2 pointer-events-none z-5">
+                <div className="fixed right-2 top-1/2 transform -translate-y-1/2 flex flex-col items-end gap-1 pointer-events-none z-10">
                   {frequencyData.slice(8, 16).map((frequency, index) => {
-                    const alpha = Math.floor(frequency * 160).toString(16).padStart(2, '0');
-                    const glowAlpha = Math.floor(frequency * 100).toString(16).padStart(2, '0');
+                    const alpha = Math.floor(frequency * 200).toString(16).padStart(2, '0');
                     return (
                       <div
                         key={`right-${index}`}
                         className="will-change-transform"
                         style={{
-                          width: `${Math.max(6, frequency * 50)}px`,
-                          height: '5px',
-                          background: `linear-gradient(to left, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 120).toString(16).padStart(2, '0')}, #FFFFFF${Math.floor(frequency * 60).toString(16).padStart(2, '0')})`,
-                          borderRadius: '3px 0 0 3px',
-                          boxShadow: frequency > 0.2 ? `0 0 ${frequency * 8}px ${colors.primary}${glowAlpha}, 0 0 ${frequency * 15}px ${colors.primaryLight}30` : 'none',
-                          opacity: isPlaying ? 0.7 : 0.2,
+                          width: `${Math.max(4, frequency * 40)}px`,
+                          height: '4px',
+                          background: `linear-gradient(to left, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 150).toString(16).padStart(2, '0')})`,
+                          borderRadius: '2px 0 0 2px',
+                          boxShadow: frequency > 0.3 ? `0 0 ${frequency * 4}px ${colors.primary}40` : 'none',
+                          opacity: isPlaying ? 0.8 : 0.3,
                           transform: `scaleX(${0.3 + frequency * 0.7})`,
                           transformOrigin: 'right',
-                          transition: 'all 0.12s ease-out',
+                          transition: 'transform 0.1s ease-out',
                         }}
                       />
                     );
@@ -405,68 +332,26 @@ const BackgroundMusic: React.FC = () => {
             )}
             
             <div 
-              className="absolute top-6 left-6 w-20 h-20 sm:w-28 sm:h-28 rounded-full blur-2xl transition-all duration-200"
+              className="absolute top-4 left-4 w-16 h-16 sm:w-24 sm:h-24 rounded-full blur-xl transition-all duration-150"
               style={{
-                background: `radial-gradient(circle, ${colors.primaryLight}${Math.floor(beatIntensity * 60).toString(16).padStart(2, '0')}, ${colors.primary}${Math.floor(beatIntensity * 30).toString(16).padStart(2, '0')} 50%, transparent)`,
-                transform: `scale(${1 + beatIntensity * 0.4}) rotate(${beatIntensity * 10}deg)`,
+                background: `radial-gradient(circle, ${colors.primaryLight}${Math.floor(beatIntensity * 50).toString(16).padStart(2, '0')}, transparent)`,
+                transform: `scale(${1 + beatIntensity * 0.3})`,
               }}
             />
             
             <div 
-              className="absolute top-6 right-6 w-20 h-20 sm:w-28 sm:h-28 rounded-full blur-2xl transition-all duration-200"
+              className="absolute top-4 right-4 w-16 h-16 sm:w-24 sm:h-24 rounded-full blur-xl transition-all duration-150"
               style={{
-                background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 60).toString(16).padStart(2, '0')}, ${colors.primaryLight}${Math.floor(beatIntensity * 30).toString(16).padStart(2, '0')} 50%, transparent)`,
-                transform: `scale(${1 + beatIntensity * 0.4}) rotate(${-beatIntensity * 10}deg)`,
+                background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 50).toString(16).padStart(2, '0')}, transparent)`,
+                transform: `scale(${1 + beatIntensity * 0.3})`,
               }}
             />
             
             <div 
-              className="absolute bottom-6 left-6 w-16 h-16 sm:w-20 sm:h-20 rounded-full blur-xl transition-all duration-200"
+              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 sm:w-48 sm:h-48 rounded-full blur-3xl transition-all duration-100"
               style={{
-                background: `radial-gradient(circle, ${colors.primaryLight}${Math.floor(beatIntensity * 40).toString(16).padStart(2, '0')}, transparent)`,
-                transform: `scale(${1 + beatIntensity * 0.2})`,
-              }}
-            />
-            
-            <div 
-              className="absolute bottom-6 right-6 w-16 h-16 sm:w-20 sm:h-20 rounded-full blur-xl transition-all duration-200"
-              style={{
-                background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 40).toString(16).padStart(2, '0')}, transparent)`,
-                transform: `scale(${1 + beatIntensity * 0.2})`,
-              }}
-            />
-            
-            <div 
-              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 sm:w-60 sm:h-60 rounded-full blur-3xl transition-all duration-150"
-              style={{
-                background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 35).toString(16).padStart(2, '0')}, ${colors.primaryLight}${Math.floor(beatIntensity * 20).toString(16).padStart(2, '0')} 40%, transparent 70%)`,
-                transform: `translate(-50%, -50%) scale(${1 + beatIntensity * 0.5})`,
-              }}
-            />
-            
-            {[...Array(6)].map((_, i) => (
-              <div
-                key={`particle-${i}`}
-                className="absolute w-1 h-1 rounded-full animate-float opacity-30"
-                style={{
-                  backgroundColor: i % 2 === 0 ? colors.primary : colors.primaryLight,
-                  left: `${20 + (i * 15)}%`,
-                  top: `${30 + (i * 10)}%`,
-                  animationDelay: `${i * 0.5}s`,
-                  animationDuration: `${4 + i}s`,
-                  boxShadow: `0 0 ${4 + i * 2}px ${i % 2 === 0 ? colors.primary : colors.primaryLight}80`,
-                  transform: `scale(${0.5 + beatIntensity * 0.5})`,
-                  transition: 'transform 0.2s ease-out',
-                }}
-              />
-            ))}
-            
-            <div 
-              className="absolute inset-0 opacity-20"
-              style={{
-                background: `linear-gradient(45deg, transparent 40%, ${colors.primary}${Math.floor(beatIntensity * 15).toString(16).padStart(2, '0')} 50%, transparent 60%)`,
-                transform: `translateX(${beatIntensity * 20 - 10}px) translateY(${beatIntensity * 10 - 5}px)`,
-                transition: 'all 0.3s ease-out',
+                background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 30).toString(16).padStart(2, '0')}, transparent)`,
+                transform: `translate(-50%, -50%) scale(${1 + beatIntensity * 0.4})`,
               }}
             />
           </>
@@ -582,19 +467,19 @@ const BackgroundMusic: React.FC = () => {
             <div className="flex items-center gap-1">
               <div 
                 className={`w-1 h-1 rounded-full transition-all duration-300 ${isPlaying ? 'animate-pulse' : ''}`}
-                style={{ backgroundColor: isPlaying ? colors.primary : '#80509bff' }}
+                style={{ backgroundColor: isPlaying ? colors.primary : '#6B7280' }}
               ></div>
               <div 
                 className={`w-1 h-1 rounded-full transition-all duration-300 ${isPlaying ? 'animate-pulse' : ''}`}
                 style={{ 
-                  backgroundColor: isPlaying ? colors.primaryLight : '#80509bff',
+                  backgroundColor: isPlaying ? colors.primaryLight : '#6B7280',
                   animationDelay: '0.2s'
                 }}
               ></div>
               <div 
                 className={`w-1 h-1 rounded-full transition-all duration-300 ${isPlaying ? 'animate-pulse' : ''}`}
                 style={{ 
-                  backgroundColor: isPlaying ? colors.primary : '#80509bff',
+                  backgroundColor: isPlaying ? colors.primary : '#6B7280',
                   animationDelay: '0.4s'
                 }}
               ></div>
@@ -611,7 +496,7 @@ const BackgroundMusic: React.FC = () => {
           border-radius: 50%;
           background: ${colors.primary};
           cursor: pointer;
-          border: 1px solid rgba(243, 27, 225, 0.3);
+          border: 1px solid rgba(255,255,255,0.3);
           box-shadow: 0 0 8px ${colors.primary}60, 0 2px 4px rgba(0,0,0,0.3);
           transition: all 0.2s ease;
         }
@@ -627,7 +512,7 @@ const BackgroundMusic: React.FC = () => {
           border-radius: 50%;
           background: ${colors.primary};
           cursor: pointer;
-          border: 1px solid rgba(243, 27, 225, 0.3);
+          border: 1px solid rgba(255,255,255,0.3);
           box-shadow: 0 0 8px ${colors.primary}60, 0 2px 4px rgba(0,0,0,0.3);
           transition: all 0.2s ease;
         }
@@ -640,7 +525,7 @@ const BackgroundMusic: React.FC = () => {
         input[type="range"]::-moz-range-track {
           height: 4px;
           border-radius: 2px;
-          background: rgba(79, 0, 85, 0.69);
+          background: rgba(255,255,255,0.15);
         }
 
         @media (max-width: 640px) {
