@@ -22,7 +22,7 @@ const GetKey: React.FC = () => {
     {
       name: 'Linkvertise',
       logo: 'https://www.stepstone.de/upload_de/logo/E/logoLinkvertise-Inh-Marc-Winter-255864DE-2101131647.gif',
-      url: 'https://ads.luarmor.net/get_key?for=Ronix_Script_Hub_Access_2-dAMNMVvIzQxg',
+      url: 'https://ads.luarmor.net/get_key?for=Ronix_Script_Hub_Access_3-XuUktzvDqLls',
       color: '#F97316',
       description: 'Fast and reliable',
       features: ['Easy Process', 'Secure Links', 'Fast Delivery']
