@@ -10,6 +10,9 @@ body {
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
   background: #000000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
 }
 
 .font-orbitron {
@@ -23,7 +26,7 @@ body {
 }
 
 .glass-effect-nav {
-  backdrop-filter: blur(25px);
+  backdrop-filter: blur(15px);
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(139, 92, 246, 0.3);
 }
@@ -152,6 +155,30 @@ body {
   }
   100% {
     transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  @keyframes blob {
+    0%, 100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+      transform: translate(15px, -25px) scale(1.05);
+    }
+  }
+  
+  .animate-blob {
+    animation-duration: 8s !important;
+  }
+  
+  .animate-float,
+  .animate-float-slow {
+    animation-duration: 4s !important;
+  }
+  
+  .animate-drift {
+    animation-duration: 10s !important;
   }
 }
 
@@ -284,8 +311,10 @@ body {
   will-change: auto;
 }
 
-.group:hover * {
-  will-change: transform, opacity, color, background-color, border-color, box-shadow;
+@media (min-width: 769px) {
+  .group:hover * {
+    will-change: transform, opacity, color, background-color, border-color, box-shadow;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -308,17 +337,20 @@ body {
 }
 
 @media (max-width: 640px) {
-  .animate-blob {
-    animation: blob 12s infinite;
-  }
-  
-  nav {
-    min-width: 320px !important;
-    max-width: 90vw !important;
+  .animate-blob,
+  .animate-float,
+  .animate-float-slow,
+  .animate-drift {
+    animation: none !important;
   }
   
   .animate-slideDown {
     animation: slideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  
+  .glass-effect,
+  .glass-effect-nav {
+    backdrop-filter: blur(8px);
   }
 }
 
@@ -329,9 +361,11 @@ body {
   perspective: 1000px;
 }
 
-.animate-blob,
-.animate-float,
-.animate-float-slow {
-  transform: translateZ(0);
-  backface-visibility: hidden;
+@media (min-width: 769px) {
+  .animate-blob,
+  .animate-float,
+  .animate-float-slow {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
 }

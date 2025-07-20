@@ -13,8 +13,11 @@ const BackgroundMusic: React.FC = () => {
   const [volume, setVolume] = useState(0.15); // Low volume by default
   const [beatIntensity, setBeatIntensity] = useState(0);
   const [frequencyData, setFrequencyData] = useState<number[]>([]);
-  const [isVisualizationEnabled, setIsVisualizationEnabled] = useState(true);
+  const [isVisualizationEnabled, setIsVisualizationEnabled] = useState(() => {
+    return window.innerWidth >= 768;
+  });
   const lastUpdateTimeRef = useRef<number>(0);
+  const isMobile = window.innerWidth < 768;
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
 
@@ -27,7 +30,7 @@ const BackgroundMusic: React.FC = () => {
       const analyser = audioContext.createAnalyser();
       const source = audioContext.createMediaElementSource(audio);
       
-      analyser.fftSize = 256;
+      analyser.fftSize = isMobile ? 128 : 256;
       const bufferLength = analyser.frequencyBinCount;
       const dataArray = new Uint8Array(bufferLength);
       
@@ -48,8 +51,8 @@ const BackgroundMusic: React.FC = () => {
   const startBeatDetection = () => {
     const detectBeat = () => {
       const now = performance.now();
-      // Throttle to 60fps max for performance
-      if (now - lastUpdateTimeRef.current < 16.67) {
+      const throttleTime = isMobile ? 33.33 : 16.67;
+      if (now - lastUpdateTimeRef.current < throttleTime) {
         if (isPlaying) {
           animationFrameRef.current = requestAnimationFrame(detectBeat);
         }
@@ -61,11 +64,10 @@ const BackgroundMusic: React.FC = () => {
       
       analyserRef.current.getByteFrequencyData(dataArrayRef.current);
       
-      // Optimized
-      const bassRange = dataArrayRef.current.slice(0, 6);
+      const bassRange = dataArrayRef.current.slice(0, isMobile ? 3 : 6);
       const bassAverage = bassRange.reduce((sum, value) => sum + value, 0) / bassRange.length;
       
-      const midRange = dataArrayRef.current.slice(6, 24);
+      const midRange = dataArrayRef.current.slice(isMobile ? 3 : 6, isMobile ? 12 : 24);
       const midAverage = midRange.reduce((sum, value) => sum + value, 0) / midRange.length;
       
       const intensity = (bassAverage + midAverage) / 2;
@@ -73,8 +75,7 @@ const BackgroundMusic: React.FC = () => {
       
       setBeatIntensity(normalizedIntensity);
       
-      // Reduced bars for better performance
-      const bars = window.innerWidth < 768 ? 16 : 24;
+      const bars = isMobile ? 8 : 16;
       const frequencyBars: number[] = [];
       const step = Math.floor(dataArrayRef.current.length / bars);
       
@@ -213,46 +214,48 @@ const BackgroundMusic: React.FC = () => {
       <div className="fixed inset-0 pointer-events-none z-0">
         {isVisualizationEnabled && (
           <>
-            <div 
-              className="absolute inset-0 transition-opacity duration-100"
-              style={{
-                background: `radial-gradient(circle at center, ${colors.primary}${Math.floor(beatIntensity * 20).toString(16).padStart(2, '0')}, transparent 60%)`,
-                opacity: beatIntensity * 0.4,
-              }}
-            />
+            {!isMobile && (
+              <div 
+                className="absolute inset-0 transition-opacity duration-200"
+                style={{
+                  background: `radial-gradient(circle at center, ${colors.primary}${Math.floor(beatIntensity * 20).toString(16).padStart(2, '0')}, transparent 60%)`,
+                  opacity: beatIntensity * 0.3,
+                }}
+              />
+            )}
             
             <div className="fixed bottom-0 left-0 right-0 flex items-end justify-center gap-1 px-2 sm:px-4 pb-2 sm:pb-4 pointer-events-none z-10">
               {frequencyData.map((frequency, index) => {
-                const barWidth = Math.max(2, (window.innerWidth * 0.8) / frequencyData.length - 2);
-                const barHeight = Math.max(3, frequency * (window.innerWidth < 768 ? 80 : 120));
+                const barWidth = Math.max(isMobile ? 4 : 2, (window.innerWidth * (isMobile ? 0.6 : 0.8)) / frequencyData.length - 2);
+                const barHeight = Math.max(3, frequency * (isMobile ? 40 : 80));
                 const alpha = Math.floor(frequency * 200).toString(16).padStart(2, '0');
                 
                 return (
                   <div
                     key={index}
-                    className="will-change-transform"
+                    className={isMobile ? "" : "will-change-transform"}
                     style={{
                       width: `${barWidth}px`,
                       height: `${barHeight}px`,
                       background: `linear-gradient(to top, ${colors.primary}${alpha}, ${colors.primaryLight}${Math.floor(frequency * 150).toString(16).padStart(2, '0')})`,
                       borderRadius: '2px 2px 0 0',
-                      boxShadow: frequency > 0.3 ? `0 0 ${frequency * 8}px ${colors.primary}60` : 'none',
+                      boxShadow: !isMobile && frequency > 0.3 ? `0 0 ${frequency * 8}px ${colors.primary}60` : 'none',
                       opacity: isPlaying ? 0.9 : 0.3,
                       transform: `scaleY(${0.3 + frequency * 0.7})`,
                       transformOrigin: 'bottom',
-                      transition: 'transform 0.1s ease-out',
+                      transition: isMobile ? 'none' : 'transform 0.1s ease-out',
                     }}
                   />
                 );
               })}
             </div>
             
-            {window.innerWidth >= 768 && (
+            {!isMobile && (
               <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none z-5">
-                <div className="relative w-48 h-48 sm:w-64 sm:h-64">
-                  {frequencyData.slice(0, 16).map((frequency, index) => {
-                    const angle = (index / 16) * 360;
-                    const radius = window.innerWidth < 1024 ? 60 : 80;
+                <div className="relative w-48 h-48 lg:w-64 lg:h-64">
+                  {frequencyData.slice(0, 12).map((frequency, index) => {
+                    const angle = (index / 12) * 360;
+                    const radius = window.innerWidth < 1024 ? 50 : 70;
                     const barLength = frequency * 35;
                     const alpha = Math.floor(frequency * 180).toString(16).padStart(2, '0');
                     
@@ -281,10 +284,10 @@ const BackgroundMusic: React.FC = () => {
               </div>
             )}
             
-            {window.innerWidth >= 1024 && (
+            {window.innerWidth >= 1200 && (
               <>
                 <div className="fixed left-2 top-1/2 transform -translate-y-1/2 flex flex-col items-start gap-1 pointer-events-none z-10">
-                  {frequencyData.slice(0, 8).map((frequency, index) => {
+                  {frequencyData.slice(0, 6).map((frequency, index) => {
                     const alpha = Math.floor(frequency * 200).toString(16).padStart(2, '0');
                     return (
                       <div
@@ -307,7 +310,7 @@ const BackgroundMusic: React.FC = () => {
                 </div>
                 
                 <div className="fixed right-2 top-1/2 transform -translate-y-1/2 flex flex-col items-end gap-1 pointer-events-none z-10">
-                  {frequencyData.slice(8, 16).map((frequency, index) => {
+                  {frequencyData.slice(6, 12).map((frequency, index) => {
                     const alpha = Math.floor(frequency * 200).toString(16).padStart(2, '0');
                     return (
                       <div
@@ -331,45 +334,41 @@ const BackgroundMusic: React.FC = () => {
               </>
             )}
             
-            <div 
-              className="absolute top-4 left-4 w-16 h-16 sm:w-24 sm:h-24 rounded-full blur-xl transition-all duration-150"
-              style={{
-                background: `radial-gradient(circle, ${colors.primaryLight}${Math.floor(beatIntensity * 50).toString(16).padStart(2, '0')}, transparent)`,
-                transform: `scale(${1 + beatIntensity * 0.3})`,
-              }}
-            />
-            
-            <div 
-              className="absolute top-4 right-4 w-16 h-16 sm:w-24 sm:h-24 rounded-full blur-xl transition-all duration-150"
-              style={{
-                background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 50).toString(16).padStart(2, '0')}, transparent)`,
-                transform: `scale(${1 + beatIntensity * 0.3})`,
-              }}
-            />
-            
-            <div 
-              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 sm:w-48 sm:h-48 rounded-full blur-3xl transition-all duration-100"
-              style={{
-                background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 30).toString(16).padStart(2, '0')}, transparent)`,
-                transform: `translate(-50%, -50%) scale(${1 + beatIntensity * 0.4})`,
-              }}
-            />
+            {!isMobile && (
+              <>
+                <div 
+                  className="absolute top-4 left-4 w-16 h-16 lg:w-24 lg:h-24 rounded-full blur-xl transition-all duration-200"
+                  style={{
+                    background: `radial-gradient(circle, ${colors.primaryLight}${Math.floor(beatIntensity * 40).toString(16).padStart(2, '0')}, transparent)`,
+                    transform: `scale(${1 + beatIntensity * 0.2})`,
+                  }}
+                />
+                
+                <div 
+                  className="absolute top-4 right-4 w-16 h-16 lg:w-24 lg:h-24 rounded-full blur-xl transition-all duration-200"
+                  style={{
+                    background: `radial-gradient(circle, ${colors.primary}${Math.floor(beatIntensity * 40).toString(16).padStart(2, '0')}, transparent)`,
+                    transform: `scale(${1 + beatIntensity * 0.2})`,
+                  }}
+                />
+              </>
+            )}
           </>
         )}
       </div>
       
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
         <div 
-          className="group bg-black/90 backdrop-blur-xl border rounded-2xl p-3 transition-all duration-300 hover:scale-105 hover:bg-black/95"
+          className="group bg-black/90 backdrop-blur-xl border rounded-2xl p-2 sm:p-3 transition-all duration-300 hover:scale-105 hover:bg-black/95"
           style={{
             borderColor: `${colors.primary}40`,
             boxShadow: `0 8px 32px ${colors.primary}20, 0 0 0 1px ${colors.primary}10`,
           }}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
               onClick={togglePlay}
-              className="relative flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-300 hover:scale-110 overflow-hidden group/btn"
+              className="relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-xl transition-all duration-300 hover:scale-110 overflow-hidden group/btn"
               style={{
                 background: `linear-gradient(135deg, ${colors.primary}20, ${colors.primary}10)`,
                 border: `1px solid ${colors.primary}30`,
@@ -383,16 +382,16 @@ const BackgroundMusic: React.FC = () => {
               ></div>
               <div className="relative z-10">
                 {isPlaying ? (
-                  <Pause size={12} style={{ color: colors.primaryLight }} />
+                  <Pause size={isMobile ? 10 : 12} style={{ color: colors.primaryLight }} />
                 ) : (
-                  <Play size={12} style={{ color: colors.primaryLight }} />
+                  <Play size={isMobile ? 10 : 12} style={{ color: colors.primaryLight }} />
                 )}
               </div>
             </button>
 
             <button
               onClick={toggleMute}
-              className="relative flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-300 hover:scale-110 overflow-hidden group/btn"
+              className="relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-xl transition-all duration-300 hover:scale-110 overflow-hidden group/btn"
               style={{
                 background: isMuted 
                   ? 'linear-gradient(135deg, #EF444420, #EF444410)' 
@@ -412,16 +411,16 @@ const BackgroundMusic: React.FC = () => {
               ></div>
               <div className="relative z-10">
                 {isMuted ? (
-                  <VolumeX size={12} className="text-red-400" />
+                  <VolumeX size={isMobile ? 10 : 12} className="text-red-400" />
                 ) : (
-                  <Volume2 size={12} style={{ color: colors.primaryLight }} />
+                  <Volume2 size={isMobile ? 10 : 12} style={{ color: colors.primaryLight }} />
                 )}
               </div>
             </button>
 
             <button
               onClick={() => setIsVisualizationEnabled(!isVisualizationEnabled)}
-              className="relative flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-300 hover:scale-110 overflow-hidden group/btn"
+              className="relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-xl transition-all duration-300 hover:scale-110 overflow-hidden group/btn"
               style={{
                 background: isVisualizationEnabled 
                   ? `linear-gradient(135deg, ${colors.primary}20, ${colors.primary}10)` 
@@ -441,9 +440,9 @@ const BackgroundMusic: React.FC = () => {
               ></div>
               <div className="relative z-10">
                 <div className="flex space-x-0.5">
-                  <div className={`w-0.5 h-2 rounded-full ${isVisualizationEnabled ? 'bg-current' : 'bg-gray-500'}`} style={{ color: isVisualizationEnabled ? colors.primaryLight : '#6B7280' }}></div>
-                  <div className={`w-0.5 h-3 rounded-full ${isVisualizationEnabled ? 'bg-current' : 'bg-gray-500'}`} style={{ color: isVisualizationEnabled ? colors.primaryLight : '#6B7280' }}></div>
-                  <div className={`w-0.5 h-2 rounded-full ${isVisualizationEnabled ? 'bg-current' : 'bg-gray-500'}`} style={{ color: isVisualizationEnabled ? colors.primaryLight : '#6B7280' }}></div>
+                  <div className={`w-0.5 h-1.5 sm:h-2 rounded-full ${isVisualizationEnabled ? 'bg-current' : 'bg-gray-500'}`} style={{ color: isVisualizationEnabled ? colors.primaryLight : '#6B7280' }}></div>
+                  <div className={`w-0.5 h-2 sm:h-3 rounded-full ${isVisualizationEnabled ? 'bg-current' : 'bg-gray-500'}`} style={{ color: isVisualizationEnabled ? colors.primaryLight : '#6B7280' }}></div>
+                  <div className={`w-0.5 h-1.5 sm:h-2 rounded-full ${isVisualizationEnabled ? 'bg-current' : 'bg-gray-500'}`} style={{ color: isVisualizationEnabled ? colors.primaryLight : '#6B7280' }}></div>
                 </div>
               </div>
             </button>
@@ -455,7 +454,7 @@ const BackgroundMusic: React.FC = () => {
                 step="0.05"
                 value={volume}
                 onChange={handleVolumeChange}
-                className="w-12 h-1 rounded-full appearance-none cursor-pointer transition-all duration-300 hover:scale-105"
+                className="w-8 sm:w-12 h-1 rounded-full appearance-none cursor-pointer transition-all duration-300 hover:scale-105"
                 style={{
                   background: `linear-gradient(to right, ${colors.primary} 0%, ${colors.primary} ${volume * 100}%, rgba(255,255,255,0.15) ${volume * 100}%, rgba(255,255,255,0.15) 100%)`,
                 }}
@@ -463,7 +462,7 @@ const BackgroundMusic: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-2 flex items-center justify-center">
+          <div className="mt-1 sm:mt-2 flex items-center justify-center">
             <div className="flex items-center gap-1">
               <div 
                 className={`w-1 h-1 rounded-full transition-all duration-300 ${isPlaying ? 'animate-pulse' : ''}`}
@@ -491,8 +490,8 @@ const BackgroundMusic: React.FC = () => {
       <style jsx>{`
         input[type="range"]::-webkit-slider-thumb {
           appearance: none;
-          width: 10px;
-          height: 10px;
+          width: ${isMobile ? '8px' : '10px'};
+          height: ${isMobile ? '8px' : '10px'};
           border-radius: 50%;
           background: ${colors.primary};
           cursor: pointer;
@@ -502,13 +501,13 @@ const BackgroundMusic: React.FC = () => {
         }
 
         input[type="range"]::-webkit-slider-thumb:hover {
-          transform: scale(1.2);
+          transform: scale(${isMobile ? '1.1' : '1.2'});
           box-shadow: 0 0 12px ${colors.primary}80, 0 4px 8px rgba(0,0,0,0.4);
         }
 
         input[type="range"]::-moz-range-thumb {
-          width: 10px;
-          height: 10px;
+          width: ${isMobile ? '8px' : '10px'};
+          height: ${isMobile ? '8px' : '10px'};
           border-radius: 50%;
           background: ${colors.primary};
           cursor: pointer;
@@ -529,7 +528,7 @@ const BackgroundMusic: React.FC = () => {
         }
 
         @media (max-width: 640px) {
-          .fixed.bottom-6.right-6 {
+          .fixed.bottom-4.right-4 {
             bottom: 1rem;
             right: 1rem;
           }

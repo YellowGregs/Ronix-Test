@@ -4,11 +4,11 @@ import { useTheme } from '../context/ThemeContext';
 const ShootingStars: React.FC = () => {
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
+  const isMobile = window.innerWidth < 768;
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {/* Regular shooting stars */}
-      {[...Array(3)].map((_, i) => (
+      {[...Array(isMobile ? 1 : 2)].map((_, i) => (
         <div
           key={`regular-${i}`}
           className="absolute w-1 h-1 rounded-full animate-shooting-star opacity-60"
@@ -21,15 +21,16 @@ const ShootingStars: React.FC = () => {
             boxShadow: `0 0 6px ${colors.primaryLight}`,
           }}
         >
-          <div 
-            className="absolute inset-0 rounded-full blur-sm"
-            style={{ backgroundColor: colors.primaryLight }}
-          ></div>
+          {!isMobile && (
+            <div 
+              className="absolute inset-0 rounded-full blur-sm"
+              style={{ backgroundColor: colors.primaryLight }}
+            ></div>
+          )}
         </div>
       ))}
 
-      {/* Blinking bright shooting stars */}
-      {[...Array(4)].map((_, i) => (
+      {[...Array(isMobile ? 1 : 2)].map((_, i) => (
         <div
           key={`bright-${i}`}
           className="absolute w-1.5 h-1.5 rounded-full animate-shooting-star opacity-80"
@@ -39,31 +40,36 @@ const ShootingStars: React.FC = () => {
             top: `${Math.random() * 100}%`,
             animationDelay: `${i * 0.8 + 0.5}s`,
             animationDuration: `${2.5 + Math.random() * 1.5}s`,
-            boxShadow: `0 0 12px ${colors.primary}, 0 0 24px ${colors.primaryLight}, 0 0 36px #FFFFFF`,
+            boxShadow: isMobile 
+              ? `0 0 8px ${colors.primary}` 
+              : `0 0 12px ${colors.primary}, 0 0 24px ${colors.primaryLight}, 0 0 36px #FFFFFF`,
             filter: 'brightness(1.5)',
           }}
         >
-          <div 
-            className="absolute inset-0 rounded-full blur-sm animate-pulse"
-            style={{ 
-              backgroundColor: '#FFFFFF',
-              animationDuration: '0.8s',
-            }}
-          ></div>
-          <div 
-            className="absolute -inset-2 rounded-full blur-md animate-pulse"
-            style={{ 
-              backgroundColor: colors.primaryLight,
-              opacity: 0.6,
-              animationDuration: '1.2s',
-              animationDelay: '0.3s',
-            }}
-          ></div>
+          {!isMobile && (
+            <>
+              <div 
+                className="absolute inset-0 rounded-full blur-sm animate-pulse"
+                style={{ 
+                  backgroundColor: '#FFFFFF',
+                  animationDuration: '0.8s',
+                }}
+              ></div>
+              <div 
+                className="absolute -inset-2 rounded-full blur-md animate-pulse"
+                style={{ 
+                  backgroundColor: colors.primaryLight,
+                  opacity: 0.6,
+                  animationDuration: '1.2s',
+                  animationDelay: '0.3s',
+                }}
+              ></div>
+            </>
+          )}
         </div>
       ))}
 
-      {/* Faint trailing stars */}
-      {[...Array(2)].map((_, i) => (
+      {!isMobile && [...Array(1)].map((_, i) => (
         <div
           key={`faint-${i}`}
           className="absolute w-0.5 h-0.5 rounded-full animate-shooting-star opacity-40"
