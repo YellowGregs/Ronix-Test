@@ -8,13 +8,16 @@ const BackgroundMusic: React.FC = () => {
   const analyserRef = useRef<AnalyserNode | null>(null);
   const dataArrayRef = useRef<Uint8Array | null>(null);
   const animationFrameRef = useRef<number | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.15); // Low volume by default
   const [beatIntensity, setBeatIntensity] = useState(0);
   const [frequencyData, setFrequencyData] = useState<number[]>([]);
   const [isVisualizationEnabled, setIsVisualizationEnabled] = useState(() => {
+  if (typeof window !== 'undefined') {
     return window.innerWidth >= 768;
+  }
+    return true;
   });
   const lastUpdateTimeRef = useRef<number>(0);
   const isMobile = window.innerWidth < 768;
