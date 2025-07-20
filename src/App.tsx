@@ -13,6 +13,7 @@ import GetKey from './components/GetKey';
 import Premium from './components/Premium';
 import ShootingStars from './components/ShootingStars';
 import GradientBlobs from './components/GradientBlobs';
+import BackgroundMusic from './components/BackgroundMusic';
 import { ThemeProvider } from './context/ThemeContext';
 
 function HomePage() {
@@ -87,6 +88,9 @@ function App() {
           <div className="relative z-10">
             <Navigation />
             <AnimatedRoutes />
+        {/* idek why ronver want this 😭 */}
+            <BackgroundMusic />
+            
           </div>
         </div>
       </Router>
