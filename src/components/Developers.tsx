@@ -211,7 +211,7 @@ const Developers: React.FC = () => {
             playsInline
             className="absolute inset-0 w-full h-full object-cover"
           >
-            <source src="https://files.catbox.moe/2lht8i.mp4" type="video/mp4" />
+            <source src="https://files.catbox.moe/ny9lu8.mp4" type="video/mp4" />
           </video>
           <div className="text-center relative z-10">
             <p className="text-red-400 mb-4">Error loading contributors: {error}</p>
