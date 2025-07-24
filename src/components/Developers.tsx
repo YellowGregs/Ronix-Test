@@ -281,7 +281,7 @@ const Developers: React.FC = () => {
                   }}
                 >
                   {/* Background Video or Banner */}
-                  {currentDeveloper.id === 'custom-forevermoretogether' ? (
+                  {currentDeveloper.custom && currentDeveloper.customVideo ? (
                     <div className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden">
                       <video
                         autoPlay
