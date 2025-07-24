@@ -6,7 +6,7 @@ import { useTheme, Theme } from '../context/ThemeContext';
 
 const Navigation: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [showThemeMenu, setShowThemeMenu] = useState(false); 
+  const [showThemeMenu, setShowThemeMenu] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, setTheme, getThemeColors } = useTheme();
   const location = useLocation();
@@ -27,6 +27,7 @@ const Navigation: React.FC = () => {
     { name: 'Script', path: '/script' },
     { name: 'Get Key', path: '/get-key' },
     { name: 'Premium', path: '/premium' },
+    { name: 'Contributors', path: '/developers' },
   ];
 
   const themes: { name: string; value: Theme; color: string }[] = [
@@ -58,8 +59,8 @@ const Navigation: React.FC = () => {
         style={{
           borderColor: isScrolled ? `${colors.primary}40` : `${colors.primary}20`,
           boxShadow: isScrolled ? `0 25px 50px ${colors.primary}20` : undefined,
-          minWidth: window.innerWidth < 768 ? '320px' : '900px',
-          maxWidth: window.innerWidth < 768 ? '90vw' : '950px',
+          minWidth: '1000px',
+          maxWidth: '1050px',
         }}
       >
         <div className="flex items-center justify-between gap-8">
@@ -75,7 +76,7 @@ const Navigation: React.FC = () => {
             </h1>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden sm:flex items-center space-x-6">
             {navItems.map((item) => (
               <Link
                 key={item.name}
@@ -162,7 +163,7 @@ const Navigation: React.FC = () => {
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-200"
+              className="sm:hidden flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-200"
               style={{ borderColor: `${colors.primary}30` }}
             >
               {isMobileMenuOpen ? (
@@ -176,7 +177,7 @@ const Navigation: React.FC = () => {
       </nav>
 
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 md:hidden">
+        <div className="fixed inset-0 z-40 sm:hidden">
           <div 
             className="absolute inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setIsMobileMenuOpen(false)}

@@ -11,6 +11,7 @@ import Download from './components/Download';
 import Script from './components/Script';
 import GetKey from './components/GetKey';
 import Premium from './components/Premium';
+import Contributors from './components/Developers';
 import ShootingStars from './components/ShootingStars';
 import GradientBlobs from './components/GradientBlobs';
 import BackgroundMusic from './components/BackgroundMusic';
@@ -71,6 +72,7 @@ function AnimatedRoutes() {
           <Route path="/script" element={<Script />} />
           <Route path="/get-key" element={<GetKey />} />
           <Route path="/premium" element={<Premium />} />
+          <Route path="/developers" element={<Contributors />} />
         </Routes>
       </motion.div>
     </AnimatePresence>

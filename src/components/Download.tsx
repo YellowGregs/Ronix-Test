@@ -55,7 +55,7 @@ const Download: React.FC = () => {
       name: 'Vietnam', 
       icon: <span className="text-lg">🇻🇳</span>, 
       version: 'v.1.0.0',
-      url: 'https://www.mediafire.com/file/o9r60gm8mnv1djc/🇻🇳Ronix_VIETNAM🤍.apk/file',
+      url: '', // vietnam apk link here
       manualStatus: null,
       flag: null,
     },

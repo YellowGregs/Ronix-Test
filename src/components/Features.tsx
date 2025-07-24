@@ -48,30 +48,28 @@ const Features: React.FC = () => {
         </div>
 
         <div className="flex justify-center">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-4xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 max-w-4xl">
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="group relative bg-black/30 backdrop-blur-sm rounded-2xl p-4 sm:p-6 transition-all duration-300 border overflow-hidden hover:scale-[1.02]"
+                className="group relative bg-black/30 backdrop-blur-sm rounded-2xl p-6 transition-all duration-500 border overflow-hidden hover:scale-[1.02]"
                 style={{
                   borderColor: `${colors.primary}20`,
                   background: `linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2))`,
                 }}
                 onMouseEnter={(e) => {
-                  if (window.innerWidth < 768) return; // Skip hover effects on mobile
                   e.currentTarget.style.borderColor = colors.primary;
                   e.currentTarget.style.background = `linear-gradient(135deg, ${colors.primary}08, rgba(0,0,0,0.3))`;
                   e.currentTarget.style.boxShadow = `0 20px 40px ${colors.primary}25`;
                 }}
                 onMouseLeave={(e) => {
-                  if (window.innerWidth < 768) return; // Skip hover effects on mobile
                   e.currentTarget.style.borderColor = `${colors.primary}20`;
                   e.currentTarget.style.background = `linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2))`;
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               >
                 <div 
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"
                   style={{
                     background: `linear-gradient(135deg, ${colors.primary}10, transparent, ${colors.primaryLight}10)`,
                     filter: 'blur(1px)',
@@ -81,19 +79,17 @@ const Features: React.FC = () => {
                 <div className="relative z-10">
                   <div className="relative mb-5">
                     <div 
-                      className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 border rounded-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3"
+                      className="flex items-center justify-center w-12 h-12 border rounded-xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-3"
                       style={{
                         backgroundColor: `${colors.primary}10`,
                         borderColor: `${colors.primary}30`,
                       }}
                       onMouseEnter={(e) => {
-                        if (window.innerWidth < 768) return; // Skip hover effects on mobile
                         e.currentTarget.style.backgroundColor = `${colors.primary}20`;
                         e.currentTarget.style.borderColor = colors.primary;
                         e.currentTarget.style.boxShadow = `0 0 20px ${colors.primary}40`;
                       }}
                       onMouseLeave={(e) => {
-                        if (window.innerWidth < 768) return; // Skip hover effects on mobile
                         e.currentTarget.style.backgroundColor = `${colors.primary}10`;
                         e.currentTarget.style.borderColor = `${colors.primary}30`;
                         e.currentTarget.style.boxShadow = 'none';
@@ -101,23 +97,23 @@ const Features: React.FC = () => {
                     >
                       <div 
                         style={{ color: colors.primaryLight }} 
-                        className="group-hover:text-white transition-colors duration-300"
+                        className="group-hover:text-white transition-colors duration-500"
                       >
                         {feature.icon}
                       </div>
                     </div>
                   </div>
                   
-                  <h3 className="text-base sm:text-lg font-bold text-white mb-3 transition-colors duration-300">
+                  <h3 className="text-lg font-bold text-white mb-3 transition-colors duration-500">
                     {feature.title}
                   </h3>
-                  <p className="text-gray-400 leading-relaxed group-hover:text-gray-200 transition-colors duration-300 text-xs sm:text-sm">
+                                    <p className="text-gray-400 leading-relaxed group-hover:text-gray-200 transition-colors duration-500 text-sm">
                     {feature.description}
                   </p>
                 </div>
 
                 <div 
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none"
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none"
                   style={{
                     boxShadow: `0 25px 50px ${colors.primary}20`,
                   }}
