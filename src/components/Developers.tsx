@@ -81,7 +81,8 @@ const Developers: React.FC = () => {
       role: 'Community Contributor',
       description: 'Contributed to Ronver continuing/getting back into the community, then helping create Ronix',
       customAvatar: 'https://files.catbox.moe/tiq2pv.webp',
-      customVideo: 'https://files.catbox.moe/ny9lu8.mp4'
+      customVideo: 'https://files.catbox.moe/ny9lu8.mp4',
+      custom: true
     }
   ];
 
