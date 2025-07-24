@@ -293,19 +293,19 @@ const Developers: React.FC = () => {
                   }}
                 >
                   {/* Background Video or Banner */}
-                  {currentDeveloper.id === 'custom-forevermoretogether' ? (
-                    <div className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden">
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        className="absolute inset-0 w-full h-full object-cover"
-                      >
-                        <source src="https://files.catbox.moe/ny9lu8.mp4" type="video/mp4" />
-                      </video>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 rounded-2xl sm:rounded-3xl"></div>
-                    </div>
+                  {currentDeveloper.id === 'custom-forevermoretogether' && currentDeveloper.customVideo ? (
+  <div className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden">
+    <video
+      autoPlay
+      muted
+      loop
+      playsInline
+      className="absolute inset-0 w-full h-full object-cover"
+    >
+      <source src={currentDeveloper.customVideo} type="video/mp4" />
+    </video>
+    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 rounded-2xl sm:rounded-3xl"></div>
+  </div>
                   ) : currentDeveloper.bannerUrl ? (
                     <div 
                       className="absolute inset-0 rounded-2xl sm:rounded-3xl"
