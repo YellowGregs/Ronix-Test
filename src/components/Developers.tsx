@@ -284,14 +284,20 @@ const Developers: React.FC = () => {
                   {currentDeveloper.custom && currentDeveloper.customVideo ? (
                     <div className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden">
                       <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        className="absolute inset-0 w-full h-full object-cover"
-                      >
-                        <source src="https://files.catbox.moe/ny9lu8.mp4" type="video/mp4" />
-                      </video>
+  autoPlay
+  muted
+  loop
+  playsInline
+  className="absolute inset-0 w-full h-full object-cover"
+  onError={(e) => {
+    const target = e.target as HTMLVideoElement;
+    target.src = 'https://files.catbox.moe/2lht8i.mp4'; // fallback
+  }}
+>
+  <source src={currentDeveloper.customVideo} type="video/mp4" />
+  Your browser does not support the video tag.
+</video>
+
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 rounded-2xl sm:rounded-3xl"></div>
                     </div>
                   ) : currentDeveloper.bannerUrl ? (
