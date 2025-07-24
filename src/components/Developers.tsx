@@ -82,7 +82,19 @@ const Developers: React.FC = () => {
       description: 'Contributed to Ronver continuing/getting back into the community, then helping create Ronix',
       customAvatar: 'https://files.catbox.moe/tiq2pv.webp',
       customVideo: 'https://files.catbox.moe/ny9lu8.mp4',
-      custom: true
+      custom: true,
+    },
+    {
+      id: '960225879382958134',
+      name: 'Console',
+      role: 'N/A',
+      description: ':shrug:',
+    },
+    {
+      id: '444915621801492490',
+      name: 'ICrazych',
+      role: 'N/A',
+      description: 'Hi',
     }
   ];
 
