@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { FaDiscord, FaGithub } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
 import Footer from './Footer';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 
 interface Developer {
@@ -28,6 +28,8 @@ const Developers: React.FC = () => {
   const colors = getThemeColors();
   const audioRef = useRef<HTMLAudioElement>(null);
   const location = useLocation();
+  const navigate = useNavigate();
+
 
   const Developer_Data = [
     {
@@ -178,7 +180,14 @@ const Developers: React.FC = () => {
 
 useEffect(() => {
   const params = new URLSearchParams(location.search);
-  const targetName = params.get('con');
+  let targetName = params.get('con');
+
+  if (!targetName && developers.length > 0) {
+    targetName = developers[0].name;
+
+    navigate(`?con=${encodeURIComponent(targetName)}`, { replace: true });
+    return;
+  }
 
   if (targetName && developers.length > 0) {
     const index = developers.findIndex(dev =>
@@ -190,6 +199,7 @@ useEffect(() => {
     }
   }
 }, [developers, location.search]);
+
 
 
   const next_dev = () => {
