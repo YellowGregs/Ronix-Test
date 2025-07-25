@@ -81,8 +81,7 @@ const Developers: React.FC = () => {
       role: 'Community Contributor',
       description: 'Contributed to Ronver continuing/getting back into the community, then helping create Ronix',
       customAvatar: 'https://files.catbox.moe/tiq2pv.webp',
-      customVideo: 'https://files.catbox.moe/ny9lu8.mp4',
-      custom: false
+      customVideo: 'https://files.catbox.moe/ny9lu8.mp4'
     },
     {
       id: '960225879382958134',
@@ -101,6 +100,7 @@ const Developers: React.FC = () => {
   useEffect(() => {
   const fetch_dev_data = async () => {
     setLoading(true);
+    setError(null);
 
     const fetched = await Promise.all(Developer_Data.map(async (dev) => {
       try {
@@ -108,13 +108,27 @@ const Developers: React.FC = () => {
           return { ...dev, avatarUrl: dev.customAvatar };
         }
 
-        const [userResponse, bannerResponse] = await Promise.all([
-          fetch(`https://avatar-cyan.vercel.app/api/${dev.id}`),
-          fetch(`https://avatar-cyan.vercel.app/api/banner/${dev.id}`)
-        ]);
-
-        const userData = userResponse.ok ? await userResponse.json() : {};
-        const bannerData = bannerResponse.ok ? await bannerResponse.json() : {};
+        // Fetch user data with error handling
+        let userData = {};
+        let bannerData = {};
+        
+        try {
+          const userResponse = await fetch(`https://avatar-cyan.vercel.app/api/${dev.id}`);
+          if (userResponse.ok) {
+            userData = await userResponse.json();
+          }
+        } catch (userError) {
+          console.warn(`Failed to fetch user data for ${dev.name}:`, userError);
+        }
+        
+        try {
+          const bannerResponse = await fetch(`https://avatar-cyan.vercel.app/api/banner/${dev.id}`);
+          if (bannerResponse.ok) {
+            bannerData = await bannerResponse.json();
+          }
+        } catch (bannerError) {
+          console.warn(`Failed to fetch banner data for ${dev.name}:`, bannerError);
+        }
 
         return {
           ...dev,
@@ -124,7 +138,7 @@ const Developers: React.FC = () => {
           bannerUrl: bannerData.bannerUrl
         };
       } catch (err) {
-        console.error(`Failed to fetch ${dev.name}:`, err);
+        console.warn(`Failed to fetch data for ${dev.name}:`, err);
         return dev;
       }
     }));
@@ -133,6 +147,7 @@ const Developers: React.FC = () => {
     setLoading(false);
   };
 
+  // Only fetch data once on component mount
   fetch_dev_data();
 }, []);
 
@@ -293,19 +308,20 @@ const Developers: React.FC = () => {
                   }}
                 >
                   {/* Background Video or Banner */}
-                  {currentDeveloper.id === 'custom-forevermoretogether' && currentDeveloper.customVideo ? (
-  <div className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden">
-    <video
-      autoPlay
-      muted
-      loop
-      playsInline
-      className="absolute inset-0 w-full h-full object-cover"
-    >
-      <source src={currentDeveloper.customVideo} type="video/mp4" />
-    </video>
-    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 rounded-2xl sm:rounded-3xl"></div>
-  </div>
+                  {currentDeveloper.id === 'custom-forevermoretogether' ? (
+                    <div className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden">
+                      <video
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover"
+                        key={currentDeveloper.id}
+                      >
+                        <source src="https://files.catbox.moe/ny9lu8.mp4" type="video/mp4" />
+                      </video>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 rounded-2xl sm:rounded-3xl"></div>
+                    </div>
                   ) : currentDeveloper.bannerUrl ? (
                     <div 
                       className="absolute inset-0 rounded-2xl sm:rounded-3xl"
