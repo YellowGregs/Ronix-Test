@@ -120,7 +120,6 @@ const Developers: React.FC = () => {
           return { ...dev, avatarUrl: dev.customAvatar };
         }
 
-        // Fetch user data with error handling
         let userData = {};
         let bannerData = {};
         
@@ -159,7 +158,6 @@ const Developers: React.FC = () => {
     setLoading(false);
   };
 
-  // Only fetch data once on component mount
   fetch_dev_data();
 }, []);
 
@@ -281,7 +279,6 @@ const Developers: React.FC = () => {
 
           <div className="relative max-w-5xl mx-auto">
             <div className="flex items-center justify-center">
-              {/* Left Arrow */}
               <button
                 onClick={prev_dev}
                 disabled={isTransitioning}
@@ -307,7 +304,6 @@ const Developers: React.FC = () => {
                 <ChevronLeft size={20} style={{ color: colors.primaryLight }} />
               </button>
 
-              {/* Card Container */}
               <div className="mx-16 sm:mx-20 w-full max-w-lg">
                 <div 
                   className={`backdrop-blur-md rounded-2xl sm:rounded-3xl p-6 sm:p-8 border transition-all duration-500 hover:scale-[1.02] overflow-hidden relative ${
@@ -319,7 +315,6 @@ const Developers: React.FC = () => {
                     background: 'rgba(0,0,0,0.4)',
                   }}
                 >
-                  {/* Background Video or Banner */}
                   {currentDeveloper.id === 'custom-forevermoretogether' ? (
                     <div className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden">
                       <video
@@ -363,7 +358,6 @@ const Developers: React.FC = () => {
                   
                   <div className="relative z-10">
                     <div className="text-center">
-                      {/* Profile Picture */}
                       <div className="relative mb-4 sm:mb-6">
                         <div className="absolute -inset-2 rounded-full opacity-60 animate-pulse-glow"
                              style={{
@@ -402,7 +396,6 @@ const Developers: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Name */}
                       <h2 
                         className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 font-orbitron drop-shadow-lg"
                         style={{ 
@@ -413,7 +406,6 @@ const Developers: React.FC = () => {
                         {currentDeveloper.name}
                       </h2>
 
-                      {/* Role Badge */}
                       <div 
                         className="inline-block px-3 py-1 sm:px-4 sm:py-1.5 rounded-full border mb-3 sm:mb-4 text-sm backdrop-blur-md"
                         style={{
@@ -427,7 +419,6 @@ const Developers: React.FC = () => {
                         <span className="font-semibold">{currentDeveloper.role}</span>
                       </div>
 
-                      {/* Description */}
                       <p className="text-white leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base px-2 drop-shadow-lg font-medium"
                          style={{
                            textShadow: '0 2px 4px rgba(0,0,0,0.9), 0 1px 2px rgba(0,0,0,0.8)'
@@ -435,7 +426,6 @@ const Developers: React.FC = () => {
                         {currentDeveloper.description}
                       </p>
 
-                      {/* Social Buttons */}
                       <div className="flex items-center justify-center gap-3">
                         {currentDeveloper.id !== 'custom-forevermoretogether' && (
                           <button
@@ -494,7 +484,6 @@ const Developers: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Arrow */}
               <button
                 onClick={next_dev}
                 disabled={isTransitioning}
@@ -521,7 +510,6 @@ const Developers: React.FC = () => {
               </button>
             </div>
 
-            {/* Navigation Dots */}
             <div className="flex justify-center mt-6 sm:mt-8 space-x-2">
               {developers.map((_, index) => (
                 <button
@@ -541,7 +529,6 @@ const Developers: React.FC = () => {
             </div>
           </div>
 
-          {/* Stats Section */}
           <div className="mt-8 sm:mt-12 max-w-2xl mx-auto">
             <div 
               className="bg-black/50 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-6 border relative overflow-hidden"
