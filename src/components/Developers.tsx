@@ -24,6 +24,7 @@ const Developers: React.FC = () => {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
+  const forevermore_audio_ref = React.useRef<HTMLAudioElement>(null);
 
   const Developer_Data = [
     {
