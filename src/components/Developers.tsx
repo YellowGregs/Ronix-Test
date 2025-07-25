@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { FaDiscord, FaGithub } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
 import Footer from './Footer';
+import { useLocation } from 'react-router-dom';
+
 
 interface Developer {
   id: string;
