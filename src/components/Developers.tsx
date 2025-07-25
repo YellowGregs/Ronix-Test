@@ -76,6 +76,18 @@ const Developers: React.FC = () => {
       github: 'https://github.com/YellowGregs'
     },
     {
+      id: '1210372273807298640',
+      name: 'Bdokkx',
+      role: 'N/A',
+      description: 'idk'
+    },
+    {
+      id: '1049145878801293473',
+      name: 'Itskh4ng',
+      role: 'UI Developer',
+      description: 'UI/UX Developer',
+    },
+    {
       id: 'custom-forevermoretogether',
       name: 'Forevermoretogether',
       role: 'Community Contributor',
