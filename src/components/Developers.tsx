@@ -25,6 +25,7 @@ const Developers: React.FC = () => {
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
   const audioRef = useRef<HTMLAudioElement>(null);
+  const location = useLocation();
 
   const Developer_Data = [
     {
@@ -173,6 +174,20 @@ const Developers: React.FC = () => {
   }
 }, [currentIndex]);
 
+useEffect(() => {
+  const params = new URLSearchParams(location.search);
+  const targetName = params.get('con');
+
+  if (targetName && developers.length > 0) {
+    const index = developers.findIndex(dev =>
+      dev.name.toLowerCase() === targetName.toLowerCase()
+    );
+
+    if (index !== -1) {
+      setCurrentIndex(index);
+    }
+  }
+}, [developers, location.search]);
 
 
   const next_dev = () => {
