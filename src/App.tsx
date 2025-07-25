@@ -72,7 +72,7 @@ function AnimatedRoutes() {
           <Route path="/script" element={<Script />} />
           <Route path="/get-key" element={<GetKey />} />
           <Route path="/premium" element={<Premium />} />
-          <Route path="/developers" element={<Contributors />} />
+          <Route path="/contribution" element={<Contributors />} />
         </Routes>
       </motion.div>
     </AnimatePresence>
