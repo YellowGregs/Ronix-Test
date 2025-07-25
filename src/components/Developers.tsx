@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { FaDiscord, FaGithub } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
