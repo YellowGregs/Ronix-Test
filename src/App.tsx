@@ -90,7 +90,7 @@ function App() {
           <div className="relative z-10">
             <Navigation />
             <AnimatedRoutes />
-            <BackgroundMusic />
+{/*             <BackgroundMusic /> */}
           </div>
         </div>
       </Router>
