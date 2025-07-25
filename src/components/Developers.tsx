@@ -24,7 +24,7 @@ const Developers: React.FC = () => {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
-  const forevermore_audio_ref = React.useRef<HTMLAudioElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const Developer_Data = [
     {
@@ -162,6 +162,18 @@ const Developers: React.FC = () => {
   fetch_dev_data();
 }, []);
 
+  useEffect(() => {
+  if (developers[currentIndex]?.id === 'custom-forevermoretogether') {
+    audioRef.current?.play().catch(() => {});
+  } else {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+  }
+}, [currentIndex]);
+
+
 
   const next_dev = () => {
     if (isTransitioning) return;
@@ -260,6 +272,7 @@ const Developers: React.FC = () => {
 
   return (
     <>
+      <audio ref={audioRef} src="https://files.catbox.moe/ny9lu8.mp3" preload="auto" />
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 sm:pt-32 pb-12 px-4 sm:px-6">
 
         <div className="max-w-7xl mx-auto w-full relative z-10">
