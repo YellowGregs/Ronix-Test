@@ -27,7 +27,7 @@ const Navigation: React.FC = () => {
     { name: 'Script', path: '/script' },
     { name: 'Get Key', path: '/get-key' },
     { name: 'Premium', path: '/premium' },
-    { name: 'Contributors', path: '/developers' },
+    { name: 'Contributors', path: '/contribution' },
   ];
 
   const themes: { name: string; value: Theme; color: string }[] = [
