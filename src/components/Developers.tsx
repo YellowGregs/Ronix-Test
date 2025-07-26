@@ -86,7 +86,7 @@ const Developers: React.FC = () => {
       id: '1210372273807298640',
       name: 'Bdokkx',
       role: 'N/A',
-      description: 'idk'
+      description: 'What the fuck does he do i have no clue'
     },
     {
       id: '1049145878801293473',
