@@ -29,6 +29,7 @@ const Developers: React.FC = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const [hasInitialized, setHasInitialized] = useState(false);
 
 
   const Developer_Data = [
@@ -182,8 +183,11 @@ useEffect(() => {
   const params = new URLSearchParams(location.search);
   let targetName = params.get('con');
 
-  if (!targetName && developers.length > 0) {
-    targetName = developers[0].name;
+  if (!targetName && developers.length > 0 && !hasInitialized) {
+    const randomIndex = Math.floor(Math.random() * developers.length);
+    targetName = developers[randomIndex].name;
+    setCurrentIndex(randomIndex);
+    setHasInitialized(true);
 
     navigate(`?con=${encodeURIComponent(targetName)}`, { replace: true });
     return;
@@ -196,9 +200,15 @@ useEffect(() => {
 
     if (index !== -1) {
       setCurrentIndex(index);
+      setHasInitialized(true);
+    } else if (!hasInitialized) {
+      const randomIndex = Math.floor(Math.random() * developers.length);
+      setCurrentIndex(randomIndex);
+      setHasInitialized(true);
+      navigate(`?con=${encodeURIComponent(developers[randomIndex].name)}`, { replace: true });
     }
   }
-}, [developers, location.search]);
+}, [developers, location.search, navigate, hasInitialized]);
 
 
 
@@ -206,7 +216,9 @@ useEffect(() => {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setTimeout(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % developers.length);
+      const newIndex = (currentIndex + 1) % developers.length;
+      setCurrentIndex(newIndex);
+      navigate(`?con=${encodeURIComponent(developers[newIndex].name)}`, { replace: true });
       setTimeout(() => setIsTransitioning(false), 200);
     }, 200);
   };
@@ -215,7 +227,9 @@ useEffect(() => {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setTimeout(() => {
-      setCurrentIndex((prevIndex) => (prevIndex - 1 + developers.length) % developers.length);
+      const newIndex = (currentIndex - 1 + developers.length) % developers.length;
+      setCurrentIndex(newIndex);
+      navigate(`?con=${encodeURIComponent(developers[newIndex].name)}`, { replace: true });
       setTimeout(() => setIsTransitioning(false), 200);
     }, 200);
   };
@@ -225,6 +239,7 @@ useEffect(() => {
     setIsTransitioning(true);
     setTimeout(() => {
       setCurrentIndex(index);
+      navigate(`?con=${encodeURIComponent(developers[index].name)}`, { replace: true });
       setTimeout(() => setIsTransitioning(false), 200);
     }, 200);
   };
