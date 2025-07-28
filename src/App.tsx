@@ -1,6 +1,6 @@
 import React from 'react';
 // import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom'; // this should work i hope so
+import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom'; // this should work
 import { AnimatePresence, motion } from 'framer-motion';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
