@@ -8,9 +8,9 @@ const Script: React.FC = () => {
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
 
-  const scriptCode = `loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/7d8a2a1a9a562a403b52532e58a14065.lua"))()`;
+  const loadstring = `loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/7d8a2a1a9a562a403b52532e58a14065.lua"))()`;
 
-  const supportedGames = [
+  const supported_game = [
     { 
       name: 'Dead Rails', 
       thumbnail: 'https://tr.rbxcdn.com/180DAY-f1fc69ef143ef773afb49f5b9f739e77/500/280/Image/Jpeg/noFilter',
@@ -39,7 +39,7 @@ const Script: React.FC = () => {
   ];
 
   const handleCopyScript = () => {
-    navigator.clipboard.writeText(scriptCode);
+    navigator.clipboard.writeText(loadstring);
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
   };
@@ -105,7 +105,7 @@ const Script: React.FC = () => {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 overflow-x-auto custom-scrollbar py-1">
                     <code className="whitespace-nowrap block leading-relaxed select-text">
-                      {scriptCode}
+                      {loadstring}
                     </code>
                   </div>
                   <button
@@ -173,7 +173,7 @@ const Script: React.FC = () => {
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-                {supportedGames.map((game, index) => (
+                {supported_game.map((game, index) => (
                   <div 
                     key={index} 
                     className="group relative bg-black/40 rounded-lg p-4 border transition-all duration-300 hover:scale-105 overflow-hidden cursor-pointer"
