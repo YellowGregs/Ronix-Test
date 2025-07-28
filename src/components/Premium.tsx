@@ -8,7 +8,7 @@ const Premium: React.FC = () => {
   const { getThemeColors } = useTheme();
   const colors = getThemeColors();
 
-  const handleDiscordClick = () => {
+  const discord_click = () => {
     window.open('https://discord.gg/ronixhub', '_blank');
   };
 
@@ -291,7 +291,7 @@ const Premium: React.FC = () => {
 
           <div className="text-center mb-16">
             <button
-              onClick={handleDiscordClick}
+              onClick={discord_click}
               className="group relative flex items-center justify-center gap-3 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-500 hover:scale-105 overflow-hidden mx-auto"
               style={{
                 background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
