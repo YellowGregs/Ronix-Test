@@ -28,7 +28,7 @@ function HomePage() {
   );
 }
 
-const pageVariants = {
+const page_variants = {
   initial: {
     opacity: 0,
     y: 30,
@@ -46,7 +46,7 @@ const pageVariants = {
   }
 };
 
-const pageTransition = {
+const page_trans = {
   type: "tween",
   ease: [0.25, 0.46, 0.45, 0.94],
   duration: 0.8
@@ -62,8 +62,8 @@ function AnimatedRoutes() {
         initial="initial"
         animate="in"
         exit="out"
-        variants={pageVariants}
-        transition={pageTransition}
+        variants={page_variants}
+        transition={page_trans}
         className="will-change-transform"
       >
         <Routes location={location}>
