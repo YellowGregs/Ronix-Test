@@ -7,7 +7,7 @@ const ShootingStars: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {/* Regular shooting stars */}
+      {/* Regular */}
       {[...Array(3)].map((_, i) => (
         <div
           key={`regular-${i}`}
@@ -28,7 +28,7 @@ const ShootingStars: React.FC = () => {
         </div>
       ))}
 
-      {/* Blinking bright shooting stars */}
+      {/* Blinking bright  */}
       {[...Array(4)].map((_, i) => (
         <div
           key={`bright-${i}`}
@@ -62,7 +62,7 @@ const ShootingStars: React.FC = () => {
         </div>
       ))}
 
-      {/* Faint trailing stars */}
+      {/* Faint trailing*/}
       {[...Array(2)].map((_, i) => (
         <div
           key={`faint-${i}`}
