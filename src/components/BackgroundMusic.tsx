@@ -48,7 +48,6 @@ const BackgroundMusic: React.FC = () => {
   const startBeatDetection = () => {
     const detectBeat = () => {
       const now = performance.now();
-      // Throttle to 60fps max for performance
       if (now - lastUpdateTimeRef.current < 16.67) {
         if (isPlaying) {
           animationFrameRef.current = requestAnimationFrame(detectBeat);
@@ -61,7 +60,6 @@ const BackgroundMusic: React.FC = () => {
       
       analyserRef.current.getByteFrequencyData(dataArrayRef.current);
       
-      // Optimized
       const bassRange = dataArrayRef.current.slice(0, 6);
       const bassAverage = bassRange.reduce((sum, value) => sum + value, 0) / bassRange.length;
       
@@ -73,7 +71,6 @@ const BackgroundMusic: React.FC = () => {
       
       setBeatIntensity(normalizedIntensity);
       
-      // Reduced bars for better performance
       const bars = window.innerWidth < 768 ? 16 : 24;
       const frequencyBars: number[] = [];
       const step = Math.floor(dataArrayRef.current.length / bars);
