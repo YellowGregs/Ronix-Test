@@ -54,26 +54,26 @@ const Developers: React.FC = () => {
     {
       id: '970776722461057096',
       name: 'Zyn',
-      role: 'N/A',
-      description: 'idk'
+      role: 'Script Dev',
+      description: 'Script Developer of Ronix'
     },
     {
       id: '743187499148640286',
       name: 'Frame',
       role: 'N/A',
-      description: 'idk what he does'
+      description: 'N/A'
     },
     {
       id: '499924174329085953',
       name: 'Binary32',
       role: 'N/A',
-      description: 'idk what he does'
+      description: 'N/A'
     },
     {
       id: '1392241202866290718',
       name: 'Habibi',
       role: 'N/A',
-      description: 'idk what he does'
+      description: 'N/A'
     },
     {
       id: '773952016036790272',
@@ -85,14 +85,14 @@ const Developers: React.FC = () => {
     {
       id: '1210372273807298640',
       name: 'Bdokkx',
-      role: 'N/A',
-      description: 'What the fuck does he do i have no clue, but i do know hes jobless.'
+      role: 'Script Dev',
+      description: 'Script Developer for Ronix.'
     },
     {
       id: '1049145878801293473',
       name: 'Itskh4ng',
       role: 'UI Developer',
-      description: 'UI/UX Developer',
+      description: 'Android UI/UX Developer',
     },
     {
       id: 'custom-forevermoretogether',
@@ -105,14 +105,14 @@ const Developers: React.FC = () => {
     {
       id: '960225879382958134',
       name: 'Console',
-      role: 'N/A',
-      description: ':shrug:',
+      role: 'Window Developer',
+      description: 'Window Developer for Ronix',
     },
     {
       id: '444915621801492490',
       name: 'ICrazych',
       role: 'N/A',
-      description: 'Hi',
+      description: 'N/A',
     }
   ];
 
