@@ -369,55 +369,20 @@ const Download: React.FC = () => {
                 </div>
               )}
 
-              {selectedPlatform === 'macos' && selectedPlatformStatus?.status === 'Released' && (
-                <div className={`mb-6 transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
-                  <div 
-                    className="bg-black/60 p-3 rounded-lg border font-mono text-sm text-gray-300 mb-3 relative group max-h-20 overflow-y-auto custom-scrollbar"
-                    style={{ borderColor: `${colors.primary}20` }}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex-1 overflow-x-auto custom-scrollbar py-1">
-                        <code className="whitespace-nowrap block leading-relaxed select-text">
-                          bash -c "$(curl -fsSL https://www.ronixmac.lol/install)"
-                        </code>
-                      </div>
-                      <button
-                        onClick={() => {
-                          navigator.clipboard.writeText('bash -c "$(curl -fsSL https://www.ronixmac.lol/install)"');
-                          setShowCopyNotification(true);
-                        }}
-                        className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-200 hover:scale-110 flex-shrink-0"
-                        style={{ 
-                          borderColor: `${colors.primary}40`,
-                          backgroundColor: `${colors.primary}10`,
-                          color: colors.primaryLight
-                        }}
-                      >
-                        <Copy size={14} />
-                      </button>
-                    </div>
-                  </div>
-                  
-                  <p className="text-gray-400 text-xs">
-                    Copy and paste this command into your Terminal to install Ronix
-                  </p>
-                </div>
-              )}
-
               <button
                 onClick={handleDownload}
-                disabled={!selectedPlatformStatus || selectedPlatformStatus.status !== 'Released' || selectedPlatform === 'macos'}
+                disabled={!selectedPlatformStatus || selectedPlatformStatus.status !== 'Released'}
                 className="w-full flex items-center justify-center gap-3 text-white px-6 py-3 rounded-xl font-semibold text-base transition-all duration-500 group relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{
-                  background: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released' || selectedPlatform === 'macos'
+                  background: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released'
                     ? '#6B7280' 
                     : `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
-                  boxShadow: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released' || selectedPlatform === 'macos'
+                  boxShadow: !selectedPlatformStatus || selectedPlatformStatus.status !== 'Released'
                     ? 'none' 
                     : `0 8px 25px ${colors.primary}30`,
                 }}
               >
-                {selectedPlatformStatus && selectedPlatformStatus.status === 'Released' && selectedPlatform !== 'macos' && (
+                {selectedPlatformStatus && selectedPlatformStatus.status === 'Released' && (
                   <div 
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
                     style={{
@@ -439,7 +404,6 @@ const Download: React.FC = () => {
                   <span className="font-semibold tracking-wide">
                     {selectedPlatformStatus?.status === 'Discontinued' ? 'Discontinued' :
                      selectedPlatformStatus?.status === 'W.I.P' ? 'In Development' :
-                     selectedPlatform === 'macos' ? 'Use Terminal Command Above' :
                      `Download for ${selectedPlatformData?.name}`}
                   </span>
                 </div>
