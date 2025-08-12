@@ -23,7 +23,7 @@ const Download: React.FC = () => {
       name: 'Windows', 
       icon: <FaWindows size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://loot-link.com/s?II1JdfST', // Empty URL = W.I.P automatically
+      url: 'https://rekonise.com/ronix-utility-download-5qtng', // Empty URL = W.I.P automatically
       manualStatus: null, // Can override: 'Released', 'W.I.P', 'Discontinued', or null for auto-detection
     },
     { 
@@ -31,7 +31,7 @@ const Download: React.FC = () => {
       name: 'macOS', 
       icon: <FaApple size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://loot-link.com/s?II1JdfST',
+      url: 'https://rekonise.com/ronix-utility-download-5qtng',
       manualStatus: 'Released',
     },
     { 
@@ -47,7 +47,7 @@ const Download: React.FC = () => {
       name: 'Android', 
       icon: <FaAndroid size={18} />, 
       version: 'v.1.0.0',
-      url: 'https://loot-link.com/s?II1JdfST',
+      url: 'https://rekonise.com/ronix-utility-download-5qtng',
       manualStatus: null,
     },
     { 
@@ -55,7 +55,7 @@ const Download: React.FC = () => {
       name: 'Vietnam', 
       icon: <span className="text-lg">🇻🇳</span>, 
       version: 'v.1.0.0',
-      url: '', // vietnam apk link here
+      url: 'https://rekonise.com/ronix-utility-download-5qtng',
       manualStatus: null,
       flag: null,
     },
