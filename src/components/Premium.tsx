@@ -102,7 +102,7 @@ const Premium: React.FC = () => {
               }}
             >
               <AlertTriangle size={16} />
-              <span className="font-medium">Currently Android Only</span>
+              <span className="font-medium">Available for Android & MacOS</span>
             </div>
           </div>
 
