@@ -58,6 +58,12 @@ const Developers: React.FC = () => {
       description: 'Script Developer of Ronix'
     },
     {
+      id: '1320353633866354708',
+      name: 'BaorTheYapper',
+      role: 'Script Dev',
+      description: 'Script Developer'
+    },
+    {
       id: '743187499148640286',
       name: 'Frame',
       role: 'N/A',
@@ -81,6 +87,13 @@ const Developers: React.FC = () => {
       role: 'Web Developer',
       description: 'Web Developer & UI/UX Designer',
       github: 'https://github.com/YellowGregs'
+    },
+    {
+      id: '804955810820128798',
+      name: 'Wspboy12',
+      role: 'Web Developer & Designer',
+      description: 'Web Developer & Designer',
+      github: 'https://github.com/Wspboy12'
     },
     {
       id: '1049145878801293473',
@@ -323,7 +336,7 @@ useEffect(() => {
               Meet Our Contributors
             </h1>
             <p className="text-base sm:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed px-4">
-              The talented team behind Ronix Hub, working tirelessly to bring you the best experience.
+              The contributors behind Ronix, working tirelessly to bring you the best experience.
             </p>
           </div>
 
