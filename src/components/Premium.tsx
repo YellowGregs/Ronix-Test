@@ -93,7 +93,7 @@ const Premium: React.FC = () => {
               Unlock the full potential of Ronix with premium features and unlimited access
             </p>
 
-            <div 
+{/*             <div 
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm"
               style={{ 
                 backgroundColor: '#F59E0B10',
@@ -103,7 +103,7 @@ const Premium: React.FC = () => {
             >
               <AlertTriangle size={16} />
               <span className="font-medium">Available for Android & MacOS</span>
-            </div>
+            </div> */}
           </div>
 
           <div className="mb-16">
@@ -192,7 +192,7 @@ const Premium: React.FC = () => {
                 <div className="space-y-3 mb-6">
                   <div className="flex items-center gap-3 p-3 rounded-lg bg-black/30">
                     <Check size={16} className="text-green-500 flex-shrink-0" />
-                    <span className="text-gray-300 text-sm">Ronix Android No-Key Version</span>
+                    <span className="text-gray-300 text-sm">No-Key Version</span>
                   </div>
                 </div>
               </div>
@@ -227,7 +227,7 @@ const Premium: React.FC = () => {
 
                 <div className="space-y-3 mb-6">
                   {[
-                    'Ronix Android No-Key Version',
+                    'Ronix No-Key Version',
                     'Includes 8 permanent keys',
                     'Infinite HlWD RESETS!',
                     'Early access to updates'
