@@ -395,16 +395,193 @@ const Developers: React.FC = () => {
                 textShadow: `0 0 30px ${colors.primary}50`,
               }}
             >
-              Our Development Team
+              Our Contributor
             </h1>
             <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
               Meet the talented developers and contributors who make Ronix possible
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-            
-            <div className="lg:col-span-2">
+          {/* Three-column layout: Navigation | Contributor | Stats */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+            <div className="lg:col-span-3 order-2 lg:order-1">
+              <div className="h-full">
+                <div 
+                  className="bg-black/60 backdrop-blur-xl rounded-3xl p-6 border h-full"
+                  style={{ 
+                    borderColor: `${colors.primary}30`,
+                    boxShadow: `0 10px 30px ${colors.primary}15`
+                  }}
+                >
+                  <div className="flex items-center gap-2 mb-4">
+                    <Users size={16} style={{ color: colors.primary }} />
+                    <span 
+                      className="text-sm font-semibold font-orbitron"
+                      style={{ color: colors.primaryLight }}
+                    >
+                      Contributors
+                    </span>
+                  </div>
+                  
+                  <div 
+                    className="text-xs text-gray-400 font-orbitron mb-4 text-center"
+                  >
+                    {currentIndex + 1} of {developers.length}
+                  </div>
+
+                  {/* Mobile dots navigation */}
+                  <div className="lg:hidden mb-6">
+                    <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
+                      {developers.slice(Math.max(0, currentIndex - 2), Math.min(developers.length, currentIndex + 3)).map((dev, relativeIndex) => {
+                        const actualIndex = Math.max(0, currentIndex - 2) + relativeIndex;
+                        const isActive = actualIndex === currentIndex;
+                        
+                        return (
+                          <button
+                            key={actualIndex}
+                            onClick={() => goToSlide(actualIndex)}
+                            disabled={isTransitioning}
+                            className={`relative transition-all duration-300 ${
+                              isTransitioning ? 'opacity-50' : ''
+                            }`}
+                            style={{ cursor: isTransitioning ? 'not-allowed' : 'pointer' }}
+                          >
+                            <div 
+                              className={`rounded-full border-2 transition-all duration-300 ${
+                                isActive ? 'w-8 h-3 scale-110' : 'w-3 h-3 hover:scale-125'
+                              }`}
+                              style={{
+                                background: isActive 
+                                  ? `linear-gradient(90deg, ${colors.primary}, ${colors.primaryLight})` 
+                                  : 'transparent',
+                                borderColor: isActive ? colors.primary : `${colors.primary}50`,
+                                boxShadow: isActive 
+                                  ? `0 0 15px ${colors.primary}70, 0 0 30px ${colors.primary}40` 
+                                  : 'none',
+                              }}
+                            />
+                            {isActive && (
+                              <div 
+                                className="absolute inset-0 rounded-full animate-pulse"
+                                style={{ 
+                                  background: `linear-gradient(90deg, ${colors.primary}60, ${colors.primaryLight}60)`,
+                                  animationDuration: '2s'
+                                }}
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Desktop grid navigation */}
+                  <div className="hidden lg:block mb-6">
+                    <div className="grid grid-cols-3 gap-1.5 mb-4">
+                      {developers.map((dev, index) => (
+                        <button
+                          key={index}
+                          onClick={() => goToSlide(index)}
+                          disabled={isTransitioning}
+                          className={`group relative transition-all duration-300 ${
+                            isTransitioning ? 'opacity-50' : ''
+                          }`}
+                          style={{ cursor: isTransitioning ? 'not-allowed' : 'pointer' }}
+                          title={dev.name}
+                        >
+                          <div 
+                            className={`w-full aspect-square rounded-xl border-2 transition-all duration-300 relative overflow-hidden ${
+                              index === currentIndex ? 'scale-110' : 'hover:scale-105'
+                            }`}
+                            style={{
+                              background: index === currentIndex 
+                                ? `linear-gradient(135deg, ${colors.primary}40, ${colors.primaryLight}30)` 
+                                : `linear-gradient(135deg, ${colors.primary}15, rgba(0,0,0,0.3))`,
+                              borderColor: index === currentIndex ? colors.primary : `${colors.primary}40`,
+                              boxShadow: index === currentIndex 
+                                ? `0 0 20px ${colors.primary}60, 0 0 40px ${colors.primary}30` 
+                                : 'none',
+                              transform: 'scale(0.85)',
+                            }}
+                          >
+                            {dev.avatarUrl ? (
+                              <img 
+                                src={dev.avatarUrl}
+                                alt={dev.name}
+                                className="w-full h-full object-cover rounded-lg"
+                                onError={(e) => {
+                                  const target = e.target as HTMLImageElement;
+                                  target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(dev.name)}&background=${colors.primary.slice(1)}&color=ffffff&size=64`;
+                                }}
+                              />
+                            ) : (
+                              <div 
+                                className="w-full h-full flex items-center justify-center text-xs font-bold"
+                                style={{ color: colors.primaryLight }}
+                              >
+                                {dev.name.charAt(0).toUpperCase()}
+                              </div>
+                            )}
+                            
+                            {index === currentIndex && (
+                              <>
+                                <div 
+                                  className="absolute inset-0 rounded-lg animate-ping"
+                                  style={{ 
+                                    background: `linear-gradient(135deg, ${colors.primary}30, ${colors.primaryLight}20)`,
+                                    animationDuration: '2s'
+                                  }}
+                                />
+                                <div 
+                                  className="absolute inset-0 rounded-lg"
+                                  style={{
+                                    background: `linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%)`,
+                                    animation: 'shimmer 2s ease-in-out infinite',
+                                  }}
+                                />
+                              </>
+                            )}
+                          </div>
+                          
+                          {/* Name tooltip on hover */}
+                          <div 
+                            className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 px-2 py-1 bg-black/90 border rounded-lg text-xs font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap z-20 pointer-events-none"
+                            style={{
+                              borderColor: `${colors.primary}40`,
+                              color: colors.primaryLight,
+                              boxShadow: `0 4px 15px ${colors.primary}25`
+                            }}
+                          >
+                            {dev.name}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div className="text-center">
+                    <div 
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-medium"
+                      style={{
+                        backgroundColor: `${colors.primary}15`,
+                        borderColor: `${colors.primary}40`,
+                        color: colors.primaryLight
+                      }}
+                    >
+                      <div 
+                        className="w-2 h-2 rounded-full animate-pulse"
+                        style={{ backgroundColor: colors.primary }}
+                      />
+                      <span className="hidden lg:inline">Click avatar</span>
+                      <span className="lg:hidden">Navigate</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Contributor Card - Center */}
+            <div className="lg:col-span-6 order-1 lg:order-2">
               <div className="relative">
                 <div 
                   className={`backdrop-blur-md rounded-2xl p-6 border transition-all duration-500 overflow-hidden relative ${
@@ -414,7 +591,7 @@ const Developers: React.FC = () => {
                     borderColor: `${colors.primary}40`,
                     boxShadow: `0 15px 30px ${colors.primary}20`,
                     background: 'rgba(0,0,0,0.6)',
-                    minHeight: '300px',
+                    minHeight: '400px',
                   }}
                 >
                   {currentDeveloper?.id === 'custom-forevermoretogether' ? (
@@ -569,6 +746,7 @@ const Developers: React.FC = () => {
                   </div>
                 </div>
 
+                {/* Navigation arrows - below contributor card */}
                 <div className="flex items-center justify-center gap-8 mt-6">
                   <button
                     onClick={prev_dev}
@@ -607,7 +785,6 @@ const Developers: React.FC = () => {
                     <ChevronLeft size={24} style={{ color: colors.primaryLight }} className="relative z-10 group-hover:scale-110 transition-transform duration-300" />
                   </button>
 
-
                   <button
                     onClick={next_dev}
                     disabled={isTransitioning}
@@ -645,13 +822,13 @@ const Developers: React.FC = () => {
                     <ChevronRight size={24} style={{ color: colors.primaryLight }} className="relative z-10 group-hover:scale-110 transition-transform duration-300" />
                   </button>
                 </div>
-
               </div>
             </div>
 
-            <div className="lg:col-span-1">
+            {/* Team Stats Card - Right Side */}
+            <div className="lg:col-span-3 order-3 lg:order-3">
               <div 
-                className="bg-black/50 backdrop-blur-xl rounded-xl p-6 border relative overflow-hidden h-fit"
+                className="bg-black/50 backdrop-blur-xl rounded-2xl p-6 border relative overflow-hidden h-full"
                 style={{ 
                   borderColor: `${colors.primary}40`,
                   boxShadow: `0 10px 25px ${colors.primary}15`
@@ -680,187 +857,6 @@ const Developers: React.FC = () => {
                   <p className="text-white text-sm font-medium mb-4">
                     Total Contributors
                   </p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Navigation Section */}
-          <div className="max-w-4xl mx-auto">
-            <div className="mt-8">
-              <div 
-                className="bg-black/60 backdrop-blur-xl rounded-3xl p-6 border max-w-2xl mx-auto"
-                style={{ 
-                  borderColor: `${colors.primary}30`,
-                  boxShadow: `0 10px 30px ${colors.primary}15`
-                }}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="text-center flex-1">
-                    <div className="flex items-center justify-center gap-2 mb-2">
-                      <Users size={16} style={{ color: colors.primary }} />
-                      <span 
-                        className="text-sm font-semibold font-orbitron"
-                        style={{ color: colors.primaryLight }}
-                      >
-                        Contributors
-                      </span>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div 
-                      className="text-xs text-gray-400 font-orbitron"
-                    >
-                      {currentIndex + 1} of {developers.length}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="text-center mb-4">
-                  <div className="flex items-center justify-center gap-3 mb-4">
-                    {developers.slice(Math.max(0, currentIndex - 2), Math.min(developers.length, currentIndex + 3)).map((dev, relativeIndex) => {
-                      const actualIndex = Math.max(0, currentIndex - 2) + relativeIndex;
-                      const isActive = actualIndex === currentIndex;
-                      
-                      return (
-                        <button
-                          key={actualIndex}
-                          onClick={() => goToSlide(actualIndex)}
-                          disabled={isTransitioning}
-                          className={`relative transition-all duration-300 ${
-                            isTransitioning ? 'opacity-50' : ''
-                          }`}
-                          style={{ cursor: isTransitioning ? 'not-allowed' : 'pointer' }}
-                        >
-                          <div 
-                            className={`rounded-full border-2 transition-all duration-300 ${
-                              isActive ? 'w-8 h-3 scale-110' : 'w-3 h-3 hover:scale-125'
-                            }`}
-                            style={{
-                              background: isActive 
-                                ? `linear-gradient(90deg, ${colors.primary}, ${colors.primaryLight})` 
-                                : 'transparent',
-                              borderColor: isActive ? colors.primary : `${colors.primary}50`,
-                              boxShadow: isActive 
-                                ? `0 0 15px ${colors.primary}70, 0 0 30px ${colors.primary}40` 
-                                : 'none',
-                            }}
-                          />
-                          {isActive && (
-                            <div 
-                              className="absolute inset-0 rounded-full animate-pulse"
-                              style={{ 
-                                background: `linear-gradient(90deg, ${colors.primary}60, ${colors.primaryLight}60)`,
-                                animationDuration: '2s'
-                              }}
-                            />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Desktop Navigation */}
-                <div className="hidden sm:block mb-4">
-                  <div className="grid grid-cols-8 lg:grid-cols-12 gap-2 mb-4">
-                    {developers.map((dev, index) => (
-                      <button
-                        key={index}
-                        onClick={() => goToSlide(index)}
-                        disabled={isTransitioning}
-                        className={`group relative transition-all duration-300 ${
-                          isTransitioning ? 'opacity-50' : ''
-                        }`}
-                        style={{ cursor: isTransitioning ? 'not-allowed' : 'pointer' }}
-                        title={dev.name}
-                      >
-                        <div 
-                          className={`w-full aspect-square rounded-xl border-2 transition-all duration-300 relative overflow-hidden ${
-                            index === currentIndex ? 'scale-110' : 'hover:scale-105'
-                          }`}
-                          style={{
-                            background: index === currentIndex 
-                              ? `linear-gradient(135deg, ${colors.primary}40, ${colors.primaryLight}30)` 
-                              : `linear-gradient(135deg, ${colors.primary}15, rgba(0,0,0,0.3))`,
-                            borderColor: index === currentIndex ? colors.primary : `${colors.primary}40`,
-                            boxShadow: index === currentIndex 
-                              ? `0 0 20px ${colors.primary}60, 0 0 40px ${colors.primary}30` 
-                              : 'none',
-                          }}
-                        >
-                          {dev.avatarUrl ? (
-                            <img 
-                              src={dev.avatarUrl}
-                              alt={dev.name}
-                              className="w-full h-full object-cover rounded-lg"
-                              onError={(e) => {
-                                const target = e.target as HTMLImageElement;
-                                target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(dev.name)}&background=${colors.primary.slice(1)}&color=ffffff&size=64`;
-                              }}
-                            />
-                          ) : (
-                            <div 
-                              className="w-full h-full flex items-center justify-center text-xs font-bold"
-                              style={{ color: colors.primaryLight }}
-                            >
-                              {dev.name.charAt(0).toUpperCase()}
-                            </div>
-                          )}
-                          
-                          {index === currentIndex && (
-                            <>
-                              <div 
-                                className="absolute inset-0 rounded-lg animate-ping"
-                                style={{ 
-                                  background: `linear-gradient(135deg, ${colors.primary}30, ${colors.primaryLight}20)`,
-                                  animationDuration: '2s'
-                                }}
-                              />
-                              <div 
-                                className="absolute inset-0 rounded-lg"
-                                style={{
-                                  background: `linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%)`,
-                                  animation: 'shimmer 2s ease-in-out infinite',
-                                }}
-                              />
-                            </>
-                          )}
-                        </div>
-                        
-                        {/* Name tooltip on hover */}
-                        <div 
-                          className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 px-2 py-1 bg-black/90 border rounded-lg text-xs font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap z-20"
-                          style={{
-                            borderColor: `${colors.primary}40`,
-                            color: colors.primaryLight,
-                            boxShadow: `0 4px 15px ${colors.primary}25`
-                          }}
-                        >
-                          {dev.name}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                
-                <div className="text-center">
-                  <div 
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-medium"
-                    style={{
-                      backgroundColor: `${colors.primary}15`,
-                      borderColor: `${colors.primary}40`,
-                      color: colors.primaryLight
-                    }}
-                  >
-                    <div 
-                      className="w-2 h-2 rounded-full animate-pulse"
-                      style={{ backgroundColor: colors.primary }}
-                    />
-                    <span className="hidden sm:inline">Click any avatar to view contributor</span>
-                    <span className="sm:hidden">Swipe or use arrows to navigate</span>
-                  </div>
                 </div>
               </div>
             </div>
