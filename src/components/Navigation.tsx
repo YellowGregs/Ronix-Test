@@ -264,61 +264,144 @@ const Navigation: React.FC = () => {
           ></div>
           
           <div 
-            className="absolute top-20 left-4 right-4 bg-black/95 backdrop-blur-md border rounded-2xl p-6 animate-slideDown"
+            className="absolute top-20 left-4 right-4 bg-black/95 backdrop-blur-xl border rounded-3xl p-8 animate-slideDown shadow-2xl"
+            className="absolute top-20 left-4 right-4 bg-black/95 backdrop-blur-xl border rounded-2xl p-4 animate-slideDown shadow-2xl"
             style={{ 
               borderColor: `${colors.primary}40`,
-              boxShadow: `0 25px 50px ${colors.primary}30`,
+              boxShadow: `0 15px 30px ${colors.primary}30, 0 0 60px ${colors.primary}20`,
+              background: `linear-gradient(135deg, rgba(0,0,0,0.95), rgba(0,0,0,0.9))`,
             }}
           >
-            <div className="flex items-center justify-between mb-6">
+            {/* Header with gradient line */}
+            <div className="flex items-center justify-between mb-4">
               <h3 
                 className="font-orbitron font-bold text-lg"
                 style={{
                   color: colors.primary,
-                  textShadow: `0 0 15px ${colors.primary}50`,
+                  textShadow: `0 0 20px ${colors.primary}60`,
                 }}
               >
-                Menu
+                Navigation
               </h3>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 hover:bg-white/10"
+                className="flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-300 hover:scale-110"
+                style={{
+                  borderColor: `${colors.primary}30`,
+                  backgroundColor: `${colors.primary}10`,
+                }}
               >
-                <X size={16} style={{ color: colors.primaryLight }} />
+                <X size={14} style={{ color: colors.primaryLight }} />
               </button>
             </div>
 
-            <div className="space-y-3 mb-6">
+            {/* Gradient separator */}
+            <div 
+              className="h-px mb-4 rounded-full"
+              style={{
+                background: `linear-gradient(to right, transparent, ${colors.primary}60, ${colors.primaryLight}40, ${colors.primary}60, transparent)`,
+                boxShadow: `0 0 10px ${colors.primary}40`,
+              }}
+            />
+
+            {/* Navigation items */}
+            <div className="space-y-2 mb-4">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   to={item.path}
                   onClick={() => handleNavClick(item.path)}
-                  className="flex items-center justify-between p-4 rounded-xl transition-all duration-200 group border font-orbitron"
+                  className="flex items-center justify-between p-3 rounded-xl transition-all duration-300 group border font-orbitron relative overflow-hidden"
                   style={{
-                    borderColor: `${colors.primary}20`,
-                    background: `linear-gradient(135deg, ${colors.primary}05, transparent)`,
+                    borderColor: location.pathname === item.path ? `${colors.primary}60` : `${colors.primary}25`,
+                    background: location.pathname === item.path 
+                      ? `linear-gradient(135deg, ${colors.primary}15, ${colors.primaryLight}08)` 
+                      : `linear-gradient(135deg, ${colors.primary}08, rgba(0,0,0,0.2))`,
+                    boxShadow: location.pathname === item.path 
+                      ? `0 4px 15px ${colors.primary}20` 
+                      : 'none',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = `${colors.primary}60`;
-                    e.currentTarget.style.background = `linear-gradient(135deg, ${colors.primary}15, ${colors.primaryLight}05)`;
+                    if (location.pathname !== item.path) {
+                      e.currentTarget.style.borderColor = `${colors.primary}50`;
+                      e.currentTarget.style.background = `linear-gradient(135deg, ${colors.primary}12, ${colors.primaryLight}06)`;
+                      e.currentTarget.style.boxShadow = `0 3px 10px ${colors.primary}15`;
+                    }
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = `${colors.primary}20`;
-                    e.currentTarget.style.background = `linear-gradient(135deg, ${colors.primary}05, transparent)`;
+                    if (location.pathname !== item.path) {
+                      e.currentTarget.style.borderColor = `${colors.primary}25`;
+                      e.currentTarget.style.background = `linear-gradient(135deg, ${colors.primary}08, rgba(0,0,0,0.2))`;
+                      e.currentTarget.style.boxShadow = 'none';
+                    }
                   }}
                 >
-                  <span className="text-white font-medium text-base">{item.name}</span>
+                  {/* Shimmer effect for active item */}
+                  {location.pathname === item.path && (
+                    <div 
+                      className="absolute inset-0 opacity-30"
+                      style={{
+                        background: `linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%)`,
+                        animation: 'shimmer 3s ease-in-out infinite',
+                      }}
+                    />
+                  )}
+                  
+                  <div className="relative z-10 flex items-center gap-3">
+                    <div 
+                      className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                        location.pathname === item.path ? 'scale-125 animate-pulse' : 'group-hover:scale-110'
+                      }`}
+                      style={{ 
+                        backgroundColor: location.pathname === item.path ? colors.primary : colors.primaryLight,
+                        boxShadow: location.pathname === item.path ? `0 0 8px ${colors.primary}60` : 'none',
+                      }}
+                    />
+                    <span 
+                      className={`font-medium text-base transition-all duration-300 ${
+                        location.pathname === item.path ? 'text-white font-semibold' : 'text-gray-200 group-hover:text-white'
+                      }`}
+                    >
+                      {item.name}
+                    </span>
+                  </div>
+                  
                   <div 
-                    className="w-2 h-2 rounded-full transition-all duration-200 group-hover:scale-125"
-                    style={{ backgroundColor: colors.primary }}
-                  ></div>
+                    className={`w-6 h-6 rounded-lg border flex items-center justify-center transition-all duration-300 ${
+                      location.pathname === item.path ? 'scale-110' : 'group-hover:scale-105'
+                    }`}
+                    style={{
+                      borderColor: location.pathname === item.path ? colors.primary : `${colors.primary}40`,
+                      backgroundColor: location.pathname === item.path ? `${colors.primary}20` : `${colors.primary}10`,
+                    }}
+                  >
+                    <div 
+                      className="w-1 h-1 rounded-full"
+                      style={{ backgroundColor: colors.primaryLight }}
+                    />
+                  </div>
                 </Link>
               ))}
             </div>
 
-            <div className="border-t pt-4" style={{ borderColor: `${colors.primary}20` }}>
-              <h4 className="text-gray-300 font-medium mb-3 text-sm font-orbitron">Choose Theme</h4>
+            {/* Theme section with improved design */}
+            <div 
+              className="border-t pt-4" 
+              style={{ 
+                borderColor: `${colors.primary}30`,
+                borderImage: `linear-gradient(to right, transparent, ${colors.primary}60, transparent) 1`,
+              }}
+            >
+              <div className="flex items-center justify-center gap-2 mb-3">
+                <Palette size={16} style={{ color: colors.primary }} />
+                <h4 
+                  className="text-white font-semibold text-sm font-orbitron"
+                  style={{ color: colors.primaryLight }}
+                >
+                  Choose Theme
+                </h4>
+              </div>
+              
               <div className="grid grid-cols-5 gap-2">
                 {themes.map((themeOption) => (
                   <button
@@ -327,19 +410,80 @@ const Navigation: React.FC = () => {
                       setTheme(themeOption.value);
                       setIsMobileMenuOpen(false);
                     }}
-                    className={`flex flex-col items-center p-3 rounded-xl transition-all duration-200 border font-orbitron ${
-                      theme === themeOption.value 
-                        ? 'border-white/30 bg-white/10' 
-                        : 'border-transparent hover:bg-white/5'
+                    className={`flex flex-col items-center p-2 rounded-xl transition-all duration-300 border font-orbitron group relative overflow-hidden ${
+                      theme === themeOption.value ? 'scale-105' : 'hover:scale-105'
                     }`}
+                    style={{
+                      borderColor: theme === themeOption.value ? `${themeOption.color}60` : `${themeOption.color}30`,
+                      background: theme === themeOption.value 
+                        ? `linear-gradient(135deg, ${themeOption.color}20, ${themeOption.color}10)` 
+                        : `linear-gradient(135deg, ${themeOption.color}08, rgba(0,0,0,0.2))`,
+                      boxShadow: theme === themeOption.value 
+                        ? `0 4px 15px ${themeOption.color}25` 
+                        : 'none',
+                    }}
                   >
+                    {/* Shimmer effect for active theme */}
+                    {theme === themeOption.value && (
+                      <div 
+                        className="absolute inset-0 opacity-40"
+                        style={{
+                          background: `linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%)`,
+                          animation: 'shimmer 2s ease-in-out infinite',
+                        }}
+                      />
+                    )}
+                    
                     <div
-                      className="w-4 h-4 rounded-full mb-1"
-                      style={{ backgroundColor: themeOption.color }}
-                    ></div>
-                    <span className="text-gray-300 text-xs">{themeOption.name}</span>
+                      className={`w-4 h-4 rounded-full mb-1 border-2 transition-all duration-300 relative ${
+                        theme === themeOption.value ? 'scale-110' : 'group-hover:scale-105'
+                      }`}
+                      style={{ 
+                        backgroundColor: themeOption.color,
+                        borderColor: theme === themeOption.value ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.2)',
+                        boxShadow: theme === themeOption.value 
+                          ? `0 0 8px ${themeOption.color}50` 
+                          : `0 0 8px ${themeOption.color}40`,
+                      }}
+                    >
+                      {theme === themeOption.value && (
+                        <div 
+                          className="absolute inset-0 rounded-full animate-ping"
+                          style={{ 
+                            backgroundColor: themeOption.color,
+                            animationDuration: '2s'
+                          }}
+                        />
+                      )}
+                    </div>
+                    
+                    <span 
+                      className={`text-xs font-medium transition-all duration-300 relative z-10 ${
+                        theme === themeOption.value ? 'text-white font-semibold' : 'text-gray-300 group-hover:text-white'
+                      }`}
+                    >
+                      {themeOption.name}
+                    </span>
                   </button>
                 ))}
+              </div>
+              
+              {/* Theme selection indicator */}
+              <div className="mt-3 text-center">
+                <div 
+                  className="inline-flex items-center gap-2 px-2 py-1 rounded-full border text-xs"
+                  style={{
+                    backgroundColor: `${colors.primary}15`,
+                    borderColor: `${colors.primary}40`,
+                    color: colors.primaryLight
+                  }}
+                >
+                  <div 
+                    className="w-2 h-2 rounded-full animate-pulse"
+                    style={{ backgroundColor: colors.primary }}
+                  />
+                  <span>Current: {themes.find(t => t.value === theme)?.name}</span>
+                </div>
               </div>
             </div>
           </div>
