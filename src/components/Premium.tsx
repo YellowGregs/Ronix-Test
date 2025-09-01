@@ -77,10 +77,10 @@ const Premium: React.FC = () => {
         'Ultimate Priority Support'
       ],
       platforms: [
-        { icon: <FaWindows size={16} />, name: 'Windows Beta' },
-        { icon: <FaApple size={16} />, name: 'macOS Beta' },
-        { icon: <FaApple size={16} />, name: 'iOS Beta' },
-        { icon: <FaAndroid size={16} />, name: 'Android Beta' }
+        { icon: <FaWindows size={16} />, name: 'Windows' },
+        { icon: <FaApple size={16} />, name: 'macOS' },
+        { icon: <FaApple size={16} />, name: 'iOS' },
+        { icon: <FaAndroid size={16} />, name: 'Android' }
       ]
     }
   ];
