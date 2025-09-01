@@ -5,7 +5,6 @@ import { useTheme } from '../context/ThemeContext';
 import Footer from './Footer';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-
 interface Developer {
   id: string;
   name: string;
@@ -31,7 +30,6 @@ const Developers: React.FC = () => {
   const navigate = useNavigate();
   const [hasInitialized, setHasInitialized] = useState(false);
 
-
   const Developer_Data = [
     {
       id: '1320353633866354708',
@@ -56,12 +54,6 @@ const Developers: React.FC = () => {
       name: 'Zyn',
       role: 'Script Dev',
       description: 'Script Developer of Ronix'
-    },
-    {
-      id: '1320353633866354708',
-      name: 'BaorTheYapper',
-      role: 'Script Dev',
-      description: 'Script Developer'
     },
     {
       id: '743187499148640286',
@@ -120,104 +112,156 @@ const Developers: React.FC = () => {
       name: 'ICrazych',
       role: 'N/A',
       description: 'N/A',
+    },
+    {
+      id: '1322368185516687413',
+      name: 'sihost',
+      role: 'Developer',
+      description: 'Developer'
+    },
+    {
+      id: '1010213438972231750',
+      name: 'nuageux',
+      role: 'Developer',
+      description: 'Developer'
+    },
+    {
+      id: '1319549583017250908',
+      name: 'pzxl',
+      role: 'Developer',
+      description: 'Developer'
+    },
+    {
+      id: '1167163310358134855',
+      name: 'Synex',
+      role: 'Developer',
+      description: 'Developer'
+    },
+    {
+      id: '1269004077791055986',
+      name: 'Severity',
+      role: 'Developer',
+      description: 'Developer'
+    },
+    {
+      id: '667452866654371870',
+      name: 'Anitta',
+      role: 'Developer',
+      description: 'Developer'
+    },
+    {
+      id: '936359052533960794',
+      name: 'Saint',
+      role: 'Developer',
+      description: 'Developer'
+    },
+    {
+      id: '1149815662659784824',
+      name: 'RLYY',
+      role: 'Developer',
+      description: 'Developer'
+    },
+    {
+      id: '1178393849115181076',
+      name: 'Johannesbuerger',
+      role: 'Developer',
+      description: 'Developer'
     }
   ];
 
   useEffect(() => {
-  const fetch_dev_data = async () => {
-    setLoading(true);
-    setError(null);
+    const fetch_dev_data = async () => {
+      setLoading(true);
+      setError(null);
 
-    const fetched = await Promise.all(Developer_Data.map(async (dev) => {
-      try {
-        if (dev.customAvatar) {
-          return { ...dev, avatarUrl: dev.customAvatar };
-        }
-
-        let userData = {};
-        let bannerData = {};
-        
+      const fetched = await Promise.all(Developer_Data.map(async (dev) => {
         try {
-          const userResponse = await fetch(`https://avatar-cyan.vercel.app/api/${dev.id}`);
-          if (userResponse.ok) {
-            userData = await userResponse.json();
+          if (dev.customAvatar) {
+            return { ...dev, avatarUrl: dev.customAvatar };
           }
-        } catch (userError) {
-          console.warn(`Failed to fetch user data for ${dev.name}:`, userError);
-        }
-        
-        try {
-          const bannerResponse = await fetch(`https://avatar-cyan.vercel.app/api/banner/${dev.id}`);
-          if (bannerResponse.ok) {
-            bannerData = await bannerResponse.json();
+
+          let userData = {};
+          let bannerData = {};
+          
+          try {
+            const userResponse = await fetch(`https://avatar-cyan.vercel.app/api/${dev.id}`);
+            if (userResponse.ok) {
+              userData = await userResponse.json();
+            }
+          } catch (userError) {
+            console.warn(`Failed to fetch user data for ${dev.name}:`, userError);
           }
-        } catch (bannerError) {
-          console.warn(`Failed to fetch banner data for ${dev.name}:`, bannerError);
+          
+          try {
+            const bannerResponse = await fetch(`https://avatar-cyan.vercel.app/api/banner/${dev.id}`);
+            if (bannerResponse.ok) {
+              bannerData = await bannerResponse.json();
+            }
+          } catch (bannerError) {
+            console.warn(`Failed to fetch banner data for ${dev.name}:`, bannerError);
+          }
+
+          return {
+            ...dev,
+            id: dev.id,
+            avatarUrl: userData.avatarUrl,
+            username: userData.username,
+            bannerUrl: bannerData.bannerUrl
+          };
+        } catch (err) {
+          console.warn(`Failed to fetch data for ${dev.name}:`, err);
+          return dev;
         }
+      }));
 
-        return {
-          ...dev,
-          id: dev.id,
-          avatarUrl: userData.avatarUrl,
-          username: userData.username,
-          bannerUrl: bannerData.bannerUrl
-        };
-      } catch (err) {
-        console.warn(`Failed to fetch data for ${dev.name}:`, err);
-        return dev;
-      }
-    }));
+      setDevelopers(fetched);
+      setLoading(false);
+    };
 
-    setDevelopers(fetched);
-    setLoading(false);
-  };
-
-  fetch_dev_data();
-}, []);
+    fetch_dev_data();
+  }, []);
 
   useEffect(() => {
-  if (developers[currentIndex]?.id === 'custom-forevermoretogether') {
-    audioRef.current?.play().catch(() => {});
-  } else {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
+    if (developers[currentIndex]?.id === 'custom-forevermoretogether') {
+      audioRef.current?.play().catch(() => {});
+    } else {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
     }
-  }
-}, [currentIndex]);
+  }, [currentIndex]);
 
-useEffect(() => {
-  const params = new URLSearchParams(location.search);
-  let targetName = params.get('con');
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    let targetName = params.get('con');
 
-  if (!targetName && developers.length > 0 && !hasInitialized) {
-    const randomIndex = Math.floor(Math.random() * developers.length);
-    targetName = developers[randomIndex].name;
-    setCurrentIndex(randomIndex);
-    setHasInitialized(true);
-
-    navigate(`?con=${encodeURIComponent(targetName)}`, { replace: true });
-    return;
-  }
-
-  if (targetName && developers.length > 0) {
-    const index = developers.findIndex(dev =>
-      dev.name.toLowerCase() === targetName.toLowerCase()
-    );
-
-    if (index !== -1) {
-      setCurrentIndex(index);
-      setHasInitialized(true);
-    } else if (!hasInitialized) {
+    if (!targetName && developers.length > 0 && !hasInitialized) {
       const randomIndex = Math.floor(Math.random() * developers.length);
+      targetName = developers[randomIndex].name;
       setCurrentIndex(randomIndex);
       setHasInitialized(true);
-      navigate(`?con=${encodeURIComponent(developers[randomIndex].name)}`, { replace: true });
+
+      navigate(`?con=${encodeURIComponent(targetName)}`, { replace: true });
+      return;
     }
-  }
-}, [developers, location.search, navigate, hasInitialized]);
 
+    if (targetName && developers.length > 0) {
+      const index = developers.findIndex(dev =>
+        dev.name.toLowerCase() === targetName.toLowerCase()
+      );
 
+      if (index !== -1) {
+        setCurrentIndex(index);
+        setHasInitialized(true);
+      } else if (!hasInitialized) {
+        const randomIndex = Math.floor(Math.random() * developers.length);
+        setCurrentIndex(randomIndex);
+        setHasInitialized(true);
+        navigate(`?con=${encodeURIComponent(developers[randomIndex].name)}`, { replace: true });
+      }
+    }
+  }, [developers, location.search, navigate, hasInitialized]);
 
   const next_dev = () => {
     if (isTransitioning) return;
@@ -263,16 +307,6 @@ useEffect(() => {
     return (
       <>
         <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
-          <div className="absolute inset-0 bg-black/60"></div>
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-          >
-            <source src="https://files.catbox.moe/2lht8i.mp4" type="video/mp4" /> 
-          </video>
           <div className="text-center relative z-10">
             <div 
               className="w-16 h-16 border-4 border-t-transparent rounded-full animate-spin mx-auto mb-4"
@@ -290,16 +324,6 @@ useEffect(() => {
     return (
       <>
         <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-12 px-4 sm:px-6">
-          <div className="absolute inset-0 bg-black/60"></div>
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-          >
-            <source src="https://files.catbox.moe/2lht8i.mp4" type="video/mp4" />
-          </video>
           <div className="text-center relative z-10">
             <p className="text-red-400 mb-4">Error loading contributors: {error}</p>
             <button 
@@ -318,12 +342,10 @@ useEffect(() => {
 
   const currentDeveloper = developers[currentIndex];
 
-
   return (
     <>
       <audio ref={audioRef} src="https://files.catbox.moe/ny9lu8.mp4" preload="auto" />
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 sm:pt-32 pb-12 px-4 sm:px-6">
-
         <div className="max-w-7xl mx-auto w-full relative z-10">
           <div className="text-center mb-8 sm:mb-16">
             <h1 
@@ -406,15 +428,17 @@ useEffect(() => {
                     </div>
                   ) : (
                     <div className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden">
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        className="absolute inset-0 w-full h-full object-cover"
-                      >
-                        <source src="https://files.catbox.moe/2lht8i.mp4" type="video/mp4" />
-                      </video>
+                      <div 
+                        className="absolute inset-0 fire-gradient animate-fire-pulse"
+                        style={{
+                          background: `linear-gradient(45deg, 
+                            ${colors.primary}20, 
+                            ${colors.primaryLight}15, 
+                            ${colors.primaryDark}25, 
+                            ${colors.primary}20)`,
+                          backgroundSize: '400% 400%',
+                        }}
+                      ></div>
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20"></div>
                     </div>
                   )}
@@ -510,8 +534,8 @@ useEffect(() => {
                           >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -skew-x-12 group-hover:animate-pulse"></div>
                             <div className="relative z-10 flex items-center gap-2">
-                            <FaDiscord size={16} />
-                            <span>Discord</span>
+                              <FaDiscord size={16} />
+                              <span>Discord</span>
                             </div>
                           </button>
                         )}
@@ -536,8 +560,8 @@ useEffect(() => {
                           >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -skew-x-12"></div>
                             <div className="relative z-10 flex items-center gap-2">
-                            <FaGithub size={16} />
-                            <span>GitHub</span>
+                              <FaGithub size={16} />
+                              <span>GitHub</span>
                             </div>
                           </button>
                         )}
@@ -602,31 +626,31 @@ useEffect(() => {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-transparent via-black/20 to-black/40 rounded-xl sm:rounded-2xl"></div>
               <div className="relative z-10">
-              <h3 
-                className="text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-center font-orbitron drop-shadow-lg"
-                style={{ 
-                  color: colors.primary,
-                  textShadow: `0 0 20px ${colors.primary}60, 0 2px 4px rgba(0,0,0,0.8)`
-                }}
-              >
-                Contributors Team
-              </h3>
-              
-              <div className="text-center">
-                <div 
-                  className="text-2xl sm:text-3xl font-black mb-2 font-orbitron drop-shadow-lg"
+                <h3 
+                  className="text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-center font-orbitron drop-shadow-lg"
                   style={{ 
-                    color: colors.primaryLight,
-                    textShadow: `0 0 25px ${colors.primaryLight}70, 0 2px 4px rgba(0,0,0,0.8)`
+                    color: colors.primary,
+                    textShadow: `0 0 20px ${colors.primary}60, 0 2px 4px rgba(0,0,0,0.8)`
                   }}
                 >
-                  {developers.length}
+                  Contributors Team
+                </h3>
+                
+                <div className="text-center">
+                  <div 
+                    className="text-2xl sm:text-3xl font-black mb-2 font-orbitron drop-shadow-lg"
+                    style={{ 
+                      color: colors.primaryLight,
+                      textShadow: `0 0 25px ${colors.primaryLight}70, 0 2px 4px rgba(0,0,0,0.8)`
+                    }}
+                  >
+                    {developers.length}
+                  </div>
+                  <p className="text-white text-sm sm:text-base font-medium drop-shadow-md"
+                     style={{ textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
+                    Total Contributors
+                  </p>
                 </div>
-                <p className="text-white text-sm sm:text-base font-medium drop-shadow-md"
-                   style={{ textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>
-                  Total Contributors
-                </p>
-              </div>
               </div>
             </div>
           </div>
