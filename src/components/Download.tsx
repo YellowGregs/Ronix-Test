@@ -207,7 +207,7 @@ const Download: React.FC = () => {
       />
       
       <section className="min-h-screen relative overflow-hidden pt-32 pb-16 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           
           <div className="text-center mb-12">
             <div className="flex items-center justify-center mb-6">
@@ -259,9 +259,9 @@ const Download: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
             
-            <div className="space-y-8">
+            <div className="space-y-6">
               <div 
-                className="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border transition-all duration-300"
+                className="bg-black/40 backdrop-blur-sm rounded-2xl p-5 border transition-all duration-300"
                 style={{ 
                   borderColor: `${colors.primary}30`,
                   background: `linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4))`,
@@ -270,7 +270,7 @@ const Download: React.FC = () => {
               >
                 <div className="mb-8">
                   <h3 
-                    className="text-lg font-bold mb-4 font-orbitron flex items-center gap-2"
+                    className="font-bold mb-4 text-base font-orbitron flex items-center gap-2"
                     style={{ color: colors.primary }}
                   >
                     <Smartphone size={18} />
@@ -467,7 +467,7 @@ const Download: React.FC = () => {
               {/* Certification Section */}
               <div className="mt-8">
                 <div 
-                  className="bg-black/30 backdrop-blur-sm rounded-2xl p-6 border max-w-md mx-auto"
+                  className="bg-black/30 backdrop-blur-sm rounded-2xl p-4 border"
                   style={{ 
                     borderColor: `${colors.primary}25`,
                     background: `linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2))`,
@@ -486,7 +486,7 @@ const Download: React.FC = () => {
                         <img
                           src="https://files.catbox.moe/jr0i5h.png"
                           alt="Security Certified"
-                          className="h-12 w-auto"
+                          className="h-10 w-auto"
                         />
                       </a>
                     </div>
@@ -530,7 +530,7 @@ const Download: React.FC = () => {
                   </div>
 
                   <div className="text-center">
-                    <p className="text-gray-300 text-sm font-medium">
+                    <p className="text-gray-300 text-xs font-medium">
                       Verified by safety professionals
                     </p>
                   </div>
@@ -538,10 +538,10 @@ const Download: React.FC = () => {
               </div>
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-6">
               
               <div 
-                className="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border"
+                className="bg-black/40 backdrop-blur-sm rounded-2xl p-5 border"
                 style={{ 
                   borderColor: `${colors.primary}30`,
                   background: `linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4))`,
@@ -549,7 +549,7 @@ const Download: React.FC = () => {
                 }}
               >
                 <h3 
-                  className="font-bold mb-6 text-lg font-orbitron flex items-center gap-2"
+                  className="font-bold mb-4 text-base font-orbitron flex items-center gap-2"
                   style={{ color: colors.primary }}
                 >
                   <Star size={18} />
@@ -578,7 +578,7 @@ const Download: React.FC = () => {
               </div>
 
               <div 
-                className="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border"
+                className="bg-black/40 backdrop-blur-sm rounded-2xl p-5 border"
                 style={{ 
                   borderColor: `${colors.primary}30`,
                   background: `linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4))`,
@@ -586,7 +586,7 @@ const Download: React.FC = () => {
                 }}
               >
                 <h3 
-                  className="font-bold mb-4 text-lg font-orbitron flex items-center gap-2"
+                  className="font-bold mb-4 text-base font-orbitron flex items-center gap-2"
                   style={{ color: colors.primary }}
                 >
                   <CheckCircle size={18} />
