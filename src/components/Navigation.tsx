@@ -63,7 +63,7 @@ const Navigation: React.FC = () => {
           maxWidth: '1050px',
         }}
       >
-        <div className="flex items-center justify-between gap-8">
+        <div className="flex items-center justify-between gap-6">
           <Link to="/" className="flex items-center">
             <h1 
               className="font-orbitron font-black text-xl transition-all duration-200 hover:scale-105 cursor-pointer"
@@ -76,13 +76,19 @@ const Navigation: React.FC = () => {
             </h1>
           </Link>
 
-          <div className="hidden sm:flex items-center space-x-6">
+          <div className="hidden sm:flex items-center space-x-4">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
                 onClick={() => handleNavClick(item.path)}
-                className="relative text-gray-300 hover:text-white transition-all duration-300 font-medium text-sm tracking-wide group py-2 font-orbitron"
+                className={`relative text-gray-300 hover:text-white transition-all duration-300 font-medium text-sm tracking-wide group py-2 px-2 rounded-lg font-orbitron ${
+                  location.pathname === item.path ? 'text-white' : ''
+                }`}
+                style={{
+                  backgroundColor: location.pathname === item.path ? `${colors.primary}15` : 'transparent',
+                  border: location.pathname === item.path ? `1px solid ${colors.primary}30` : '1px solid transparent',
+                }}
               >
                 {item.name}
                 <span 
@@ -103,21 +109,44 @@ const Navigation: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-3">
-            <div className="relative">
+            <div className="relative group">
               <button
                 onClick={() => setShowThemeMenu(!showThemeMenu)}
-                className="flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-200 hover:scale-105"
+                className="flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-300 hover:scale-105 relative overflow-hidden"
                 style={{
                   borderColor: `${colors.primary}30`,
                   backgroundColor: showThemeMenu ? `${colors.primary}15` : undefined,
+                  boxShadow: showThemeMenu ? `0 0 20px ${colors.primary}40` : undefined,
                 }}
               >
+                <div 
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                  style={{
+                    background: `linear-gradient(135deg, ${colors.primary}20, ${colors.primary}10)`,
+                  }}
+                ></div>
+                <div className="relative z-10">
                 <Palette size={16} style={{ color: colors.primaryLight }} />
+                </div>
               </button>
 
               {showThemeMenu && (
-                <div className="absolute top-12 right-0 bg-black/95 backdrop-blur-md border rounded-xl p-3 min-w-[140px] animate-slideDown"
-                     style={{ borderColor: `${colors.primary}30` }}>
+                <div 
+                  className="absolute top-12 right-0 bg-black/95 backdrop-blur-xl border rounded-2xl p-4 min-w-[160px] shadow-2xl"
+                  style={{ 
+                    borderColor: `${colors.primary}40`,
+                    boxShadow: `0 25px 50px ${colors.primary}30, 0 0 100px ${colors.primary}20`,
+                    animation: 'dropdown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards'
+                  }}
+                >
+                  <div className="mb-3">
+                    <h4 
+                      className="text-xs font-semibold uppercase tracking-wider font-orbitron"
+                      style={{ color: colors.primary }}
+                    >
+                      Choose Theme
+                    </h4>
+                  </div>
                   {themes.map((themeOption) => (
                     <button
                       key={themeOption.value}
@@ -125,15 +154,66 @@ const Navigation: React.FC = () => {
                         setTheme(themeOption.value);
                         setShowThemeMenu(false);
                       }}
-                      className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-sm transition-all duration-150 font-orbitron ${
-                        theme === themeOption.value ? 'bg-white/10' : 'hover:bg-white/5'
+                      className={`w-full flex items-center space-x-3 px-3 py-3 rounded-xl text-sm transition-all duration-300 font-orbitron group/theme relative overflow-hidden ${
+                        theme === themeOption.value ? 'scale-105' : 'hover:scale-102'
                       }`}
+                      style={{
+                        background: theme === themeOption.value 
+                          ? `linear-gradient(135deg, ${themeOption.color}20, ${themeOption.color}10)` 
+                          : 'transparent',
+                        border: theme === themeOption.value 
+                          ? `1px solid ${themeOption.color}40` 
+                          : '1px solid transparent',
+                      }}
+                      onMouseEnter={(e) => {
+                        if (theme !== themeOption.value) {
+                          e.currentTarget.style.background = `linear-gradient(135deg, ${themeOption.color}15, ${themeOption.color}05)`;
+                          e.currentTarget.style.border = `1px solid ${themeOption.color}30`;
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        if (theme !== themeOption.value) {
+                          e.currentTarget.style.background = 'transparent';
+                          e.currentTarget.style.border = '1px solid transparent';
+                        }
+                      }}
                     >
-                      <div
-                        className="w-3 h-3 rounded-full"
-                        style={{ backgroundColor: themeOption.color }}
+                      <div 
+                        className="absolute inset-0 opacity-0 group-hover/theme:opacity-100 transition-all duration-300"
+                        style={{
+                          background: `linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%)`,
+                          transform: 'translateX(-100%)',
+                        }}
                       ></div>
-                      <span className="text-gray-300">{themeOption.name}</span>
+                      <div
+                        className={`w-4 h-4 rounded-full border-2 transition-all duration-300 relative ${
+                          theme === themeOption.value ? 'scale-110' : 'group-hover/theme:scale-105'
+                        }`}
+                        style={{ 
+                          backgroundColor: themeOption.color,
+                          borderColor: theme === themeOption.value ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.2)',
+                          boxShadow: theme === themeOption.value 
+                            ? `0 0 15px ${themeOption.color}60, 0 0 30px ${themeOption.color}30` 
+                            : `0 0 8px ${themeOption.color}40`,
+                        }}
+                      >
+                        {theme === themeOption.value && (
+                          <div 
+                            className="absolute inset-0 rounded-full animate-ping"
+                            style={{ 
+                              backgroundColor: themeOption.color,
+                              animationDuration: '2s'
+                            }}
+                          ></div>
+                        )}
+                      </div>
+                      <span 
+                        className={`transition-all duration-300 relative z-10 ${
+                          theme === themeOption.value ? 'text-white font-semibold' : 'text-gray-300'
+                        }`}
+                      >
+                        {themeOption.name}
+                      </span>
                     </button>
                   ))}
                 </div>
