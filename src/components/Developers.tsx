@@ -97,7 +97,7 @@ const Developers: React.FC = () => {
       id: 'custom-forevermoretogether',
       name: 'Forevermoretogether',
       role: 'Community Lead',
-      description: 'Community Leader & Project Coordinator',
+      description: 'Contributed to Ronver continuing/getting back into the community, then helping create Ronix',
       customAvatar: 'https://files.catbox.moe/tiq2pv.webp',
       customVideo: 'https://files.catbox.moe/ny9lu8.mp4'
     },
