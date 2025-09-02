@@ -38,7 +38,7 @@ const Premium: React.FC = () => {
     {
       id: 'plus',
       name: 'Early Access Plus',
-      price: '$20',
+      price: '$30',
       period: 'one-time',
       boosts: '10 boosts',
       color: '#8B5CF6',
@@ -50,7 +50,7 @@ const Premium: React.FC = () => {
         'Premium Unlock: early updates',
         'Infinite HWID Resets',
         '8 Permanent Keys - per product',
-        'Include all Ronix products (Android, Mac, Windows, iOS) no key version'
+        'Include all Ronix products no key version'
       ],
       platforms: [
         { icon: <FaWindows size={16} />, name: 'Windows' },
@@ -167,6 +167,68 @@ const Premium: React.FC = () => {
               >
                 {tier.isCrimson && (
                   <>
+                    <div className="absolute inset-0 pointer-events-none">
+                      <div 
+                        className="absolute top-4 left-4 w-8 h-12 opacity-60 animate-pulse"
+                        style={{
+                          background: `linear-gradient(45deg, transparent 40%, ${tier.color}80 50%, transparent 60%)`,
+                          clipPath: 'polygon(20% 0%, 40% 20%, 30% 35%, 60% 35%, 70% 50%, 45% 50%, 55% 70%, 30% 70%, 40% 100%, 20% 80%, 30% 65%, 0% 65%)',
+                          animationDuration: '2s',
+                          animationDelay: '0s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute top-6 right-6 w-6 h-10 opacity-50 animate-pulse"
+                        style={{
+                          background: `linear-gradient(-45deg, transparent 40%, ${tier.color}70 50%, transparent 60%)`,
+                          clipPath: 'polygon(20% 0%, 40% 20%, 30% 35%, 60% 35%, 70% 50%, 45% 50%, 55% 70%, 30% 70%, 40% 100%, 20% 80%, 30% 65%, 0% 65%)',
+                          animationDuration: '2.5s',
+                          animationDelay: '0.8s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute bottom-8 left-6 w-5 h-8 opacity-40 animate-pulse"
+                        style={{
+                          background: `linear-gradient(30deg, transparent 40%, ${tier.color}60 50%, transparent 60%)`,
+                          clipPath: 'polygon(20% 0%, 40% 20%, 30% 35%, 60% 35%, 70% 50%, 45% 50%, 55% 70%, 30% 70%, 40% 100%, 20% 80%, 30% 65%, 0% 65%)',
+                          animationDuration: '3s',
+                          animationDelay: '1.5s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute top-12 right-12 w-2 h-2 rounded-full animate-ping"
+                        style={{
+                          backgroundColor: tier.color,
+                          boxShadow: `0 0 10px ${tier.color}80`,
+                          animationDuration: '1.5s',
+                          animationDelay: '0.3s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute bottom-16 right-8 w-1.5 h-1.5 rounded-full animate-ping"
+                        style={{
+                          backgroundColor: tier.color,
+                          boxShadow: `0 0 8px ${tier.color}70`,
+                          animationDuration: '2s',
+                          animationDelay: '1s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute top-20 left-12 w-1 h-1 rounded-full animate-ping"
+                        style={{
+                          backgroundColor: tier.color,
+                          boxShadow: `0 0 6px ${tier.color}60`,
+                          animationDuration: '1.8s',
+                          animationDelay: '2s',
+                        }}
+                      />
+                    </div>
+                    
                     <div 
                       className="absolute -inset-1 rounded-3xl opacity-0 group-hover/card:opacity-100 transition-all duration-500"
                       style={{
