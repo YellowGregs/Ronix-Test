@@ -35,49 +35,49 @@ const Developers: React.FC = () => {
       id: '1320353633866354708',
       name: 'BaorTheYapper',
       role: 'Script Developer',
-      description: 'Lead Script Developer for Ronix Hub'
+      description: 'Script Developer for Ronix Hub'
     },
     {
       id: '926894280797224980',
       name: 'Nop',
       role: 'Android Developer',
-      description: 'Android Platform Developer'
+      description: 'Android Developer'
     },
     {
       id: '413908051645431848',
       name: 'Xgladius',
       role: 'macOS Developer',
-      description: 'macOS Platform Developer'
+      description: 'macOS Developer'
     },
     {
       id: '970776722461057096',
       name: 'Zyn',
       role: 'Script Developer',
-      description: 'Core Script Developer for Ronix'
+      description: 'Script Developer for Ronix'
     },
     {
       id: '743187499148640286',
       name: 'Frame',
       role: 'Developer',
-      description: 'Core Team Developer'
+      description: 'N/A'
     },
     {
       id: '499924174329085953',
       name: 'Binary32',
       role: 'Developer',
-      description: 'Backend Developer'
+      description: 'N/A'
     },
     {
       id: '1392241202866290718',
       name: 'Habibi',
       role: 'Developer',
-      description: 'Platform Developer'
+      description: 'PN/A'
     },
     {
       id: '773952016036790272',
       name: 'YellowGreg',
       role: 'Web Developer',
-      description: 'Frontend Developer & UI/UX Designer',
+      description: 'Web Developer',
       github: 'https://github.com/YellowGregs'
     },
     {
@@ -105,67 +105,67 @@ const Developers: React.FC = () => {
       id: '960225879382958134',
       name: 'Console',
       role: 'Windows Developer',
-      description: 'Windows Platform Developer'
+      description: 'Windows Developer'
     },
     {
       id: '444915621801492490',
       name: 'ICrazych',
       role: 'Developer',
-      description: 'Core Team Developer'
+      description: 'N/A'
     },
     {
       id: '1322368185516687413',
       name: 'sihost',
       role: 'Developer',
-      description: 'Platform Developer'
+      description: 'N/A'
     },
     {
       id: '1010213438972231750',
       name: 'nuageux',
       role: 'Developer',
-      description: 'Backend Developer'
+      description: 'N/A'
     },
     {
       id: '1319549583017250908',
       name: 'pzxl',
       role: 'Developer',
-      description: 'Core Developer'
+      description: 'N/A'
     },
     {
       id: '1167163310358134855',
       name: 'Synex',
       role: 'Developer',
-      description: 'Platform Developer'
+      description: 'N/A'
     },
     {
       id: '1269004077791055986',
       name: 'Severity',
       role: 'Developer',
-      description: 'Security Developer'
+      description: 'N/A'
     },
     {
       id: '667452866654371870',
       name: 'Anitta',
       role: 'Developer',
-      description: 'Frontend Developer'
+      description: 'N/A'
     },
     {
       id: '936359052533960794',
       name: 'Saint',
       role: 'Developer',
-      description: 'Core Team Developer'
+      description: 'N/A'
     },
     {
       id: '1149815662659784824',
       name: 'RLYY',
-      role: 'Developer',
-      description: 'Platform Developer'
+      role: 'Designer',
+      description: 'A Designer for Ronix'
     },
     {
       id: '1178393849115181076',
       name: 'Johannesbuerger',
       role: 'Developer',
-      description: 'Backend Developer'
+      description: 'N/A'
     }
   ];
 
