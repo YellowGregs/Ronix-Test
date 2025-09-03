@@ -167,64 +167,186 @@ const Premium: React.FC = () => {
               >
                 {tier.isCrimson && (
                   <>
-                    <div className="absolute inset-0 pointer-events-none">
+                    {/* Lightning Effects */}
+                    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl">
+                      {/* Main Lightning Bolts */}
                       <div 
-                        className="absolute top-4 left-4 w-8 h-12 opacity-60 animate-pulse"
+                        className="absolute top-4 left-6 w-0.5 h-16 opacity-80 animate-pulse"
                         style={{
-                          background: `linear-gradient(45deg, transparent 40%, ${tier.color}80 50%, transparent 60%)`,
-                          clipPath: 'polygon(20% 0%, 40% 20%, 30% 35%, 60% 35%, 70% 50%, 45% 50%, 55% 70%, 30% 70%, 40% 100%, 20% 80%, 30% 65%, 0% 65%)',
-                          animationDuration: '2s',
+                          background: `linear-gradient(to bottom, transparent, ${tier.color}FF, ${tier.color}AA, transparent)`,
+                          boxShadow: `0 0 8px ${tier.color}FF, 0 0 16px ${tier.color}80`,
+                          animationDuration: '0.8s',
                           animationDelay: '0s',
+                          clipPath: 'polygon(40% 0%, 60% 0%, 45% 30%, 70% 30%, 50% 60%, 75% 60%, 40% 100%, 60% 100%, 55% 70%, 30% 70%, 50% 40%, 25% 40%)',
                         }}
                       />
                       
                       <div 
-                        className="absolute top-6 right-6 w-6 h-10 opacity-50 animate-pulse"
+                        className="absolute top-8 right-4 w-0.5 h-20 opacity-70 animate-pulse"
                         style={{
-                          background: `linear-gradient(-45deg, transparent 40%, ${tier.color}70 50%, transparent 60%)`,
-                          clipPath: 'polygon(20% 0%, 40% 20%, 30% 35%, 60% 35%, 70% 50%, 45% 50%, 55% 70%, 30% 70%, 40% 100%, 20% 80%, 30% 65%, 0% 65%)',
-                          animationDuration: '2.5s',
-                          animationDelay: '0.8s',
+                          background: `linear-gradient(to bottom, transparent, ${tier.color}DD, ${tier.color}88, transparent)`,
+                          boxShadow: `0 0 6px ${tier.color}DD, 0 0 12px ${tier.color}60`,
+                          animationDuration: '1.2s',
+                          animationDelay: '0.4s',
+                          clipPath: 'polygon(40% 0%, 60% 0%, 45% 25%, 70% 25%, 50% 50%, 75% 50%, 40% 100%, 60% 100%, 55% 75%, 30% 75%, 50% 50%, 25% 50%)',
                         }}
                       />
                       
                       <div 
-                        className="absolute bottom-8 left-6 w-5 h-8 opacity-40 animate-pulse"
+                        className="absolute bottom-6 left-4 w-0.5 h-12 opacity-60 animate-pulse"
                         style={{
-                          background: `linear-gradient(30deg, transparent 40%, ${tier.color}60 50%, transparent 60%)`,
-                          clipPath: 'polygon(20% 0%, 40% 20%, 30% 35%, 60% 35%, 70% 50%, 45% 50%, 55% 70%, 30% 70%, 40% 100%, 20% 80%, 30% 65%, 0% 65%)',
-                          animationDuration: '3s',
-                          animationDelay: '1.5s',
-                        }}
-                      />
-                      
-                      <div 
-                        className="absolute top-12 right-12 w-2 h-2 rounded-full animate-ping"
-                        style={{
-                          backgroundColor: tier.color,
-                          boxShadow: `0 0 10px ${tier.color}80`,
+                          background: `linear-gradient(to bottom, transparent, ${tier.color}BB, ${tier.color}66, transparent)`,
+                          boxShadow: `0 0 4px ${tier.color}BB, 0 0 8px ${tier.color}40`,
                           animationDuration: '1.5s',
-                          animationDelay: '0.3s',
+                          animationDelay: '0.8s',
+                          clipPath: 'polygon(40% 0%, 60% 0%, 45% 40%, 70% 40%, 50% 80%, 75% 80%, 40% 100%, 60% 100%, 55% 60%, 30% 60%, 50% 20%, 25% 20%)',
                         }}
                       />
                       
                       <div 
-                        className="absolute bottom-16 right-8 w-1.5 h-1.5 rounded-full animate-ping"
+                        className="absolute top-12 left-12 w-1 h-1 rounded-full animate-ping"
+                        style={{
+                          backgroundColor: '#FFFFFF',
+                          boxShadow: `0 0 8px ${tier.color}FF, 0 0 16px #FFFFFF`,
+                          animationDuration: '0.6s',
+                          animationDelay: '0.2s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute top-20 right-8 w-0.5 h-0.5 rounded-full animate-ping"
                         style={{
                           backgroundColor: tier.color,
-                          boxShadow: `0 0 8px ${tier.color}70`,
-                          animationDuration: '2s',
+                          boxShadow: `0 0 6px ${tier.color}FF, 0 0 12px ${tier.color}80`,
+                          animationDuration: '0.9s',
+                          animationDelay: '0.6s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute bottom-12 right-6 w-0.5 h-0.5 rounded-full animate-ping"
+                        style={{
+                          backgroundColor: '#FFFFFF',
+                          boxShadow: `0 0 4px ${tier.color}FF, 0 0 8px #FFFFFF`,
+                          animationDuration: '1.1s',
                           animationDelay: '1s',
                         }}
                       />
                       
                       <div 
-                        className="absolute top-20 left-12 w-1 h-1 rounded-full animate-ping"
+                        className="absolute top-16 left-20 w-0.5 h-0.5 rounded-full animate-ping"
                         style={{
                           backgroundColor: tier.color,
-                          boxShadow: `0 0 6px ${tier.color}60`,
+                          boxShadow: `0 0 5px ${tier.color}FF, 0 0 10px ${tier.color}60`,
+                          animationDuration: '0.7s',
+                          animationDelay: '1.4s',
+                        }}
+                      />
+                      
+                      {/* Crackling Energy Lines */}
+                      <div 
+                        className="absolute top-6 left-8 w-8 h-0.5 opacity-60 animate-pulse"
+                        style={{
+                          background: `linear-gradient(to right, transparent, ${tier.color}AA, transparent)`,
+                          boxShadow: `0 0 4px ${tier.color}80`,
+                          animationDuration: '0.5s',
+                          animationDelay: '0.3s',
+                          transform: 'rotate(25deg)',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute bottom-8 right-10 w-6 h-0.5 opacity-50 animate-pulse"
+                        style={{
+                          background: `linear-gradient(to right, transparent, ${tier.color}88, transparent)`,
+                          boxShadow: `0 0 3px ${tier.color}60`,
+                          animationDuration: '0.8s',
+                          animationDelay: '1.2s',
+                          transform: 'rotate(-35deg)',
+                        }}
+                      />
+                      
+                      {/* Pulsing Energy Orbs */}
+                      <div 
+                        className="absolute top-10 right-12 w-2 h-2 rounded-full animate-pulse"
+                        style={{
+                          background: `radial-gradient(circle, #FFFFFF, ${tier.color}AA)`,
+                          boxShadow: `0 0 12px ${tier.color}FF, 0 0 24px ${tier.color}80, 0 0 36px #FFFFFF40`,
+                          animationDuration: '1.3s',
+                          animationDelay: '0.7s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute bottom-14 left-8 w-1.5 h-1.5 rounded-full animate-pulse"
+                        style={{
+                          background: `radial-gradient(circle, ${tier.color}FF, ${tier.color}60)`,
+                          boxShadow: `0 0 10px ${tier.color}FF, 0 0 20px ${tier.color}60`,
+                          animationDuration: '0.9s',
+                          animationDelay: '1.6s',
+                        }}
+                      />
+                      
+                      {/* Animated Border Glow */}
+                      <div 
+                        className="absolute inset-0 rounded-3xl opacity-40 animate-pulse"
+                        style={{
+                          background: `linear-gradient(45deg, transparent 30%, ${tier.color}40 50%, transparent 70%)`,
+                          animation: 'shimmer 3s ease-in-out infinite',
+                        }}
+                      />
+                      
+                      {/* Corner Lightning */}
+                      <div 
+                        className="absolute top-2 left-2 w-3 h-3 opacity-70 animate-ping"
+                        style={{
+                          background: `radial-gradient(circle, #FFFFFF, ${tier.color}80)`,
+                          clipPath: 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)',
+                          animationDuration: '2s',
+                          animationDelay: '0.5s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute bottom-2 right-2 w-2.5 h-2.5 opacity-60 animate-ping"
+                        style={{
+                          background: `radial-gradient(circle, ${tier.color}FF, ${tier.color}60)`,
+                          clipPath: 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)',
                           animationDuration: '1.8s',
-                          animationDelay: '2s',
+                          animationDelay: '1.2s',
+                        }}
+                      />
+                    </div>
+                    
+                    <div className="absolute inset-0 pointer-events-none">
+                      {/* Enhanced Floating Particles */}
+                      <div 
+                        className="absolute top-8 left-8 w-1 h-1 rounded-full animate-ping"
+                        style={{
+                          backgroundColor: '#FFFFFF',
+                          boxShadow: `0 0 8px ${tier.color}FF, 0 0 16px #FFFFFF80`,
+                          animationDuration: '1.2s',
+                          animationDelay: '0.3s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute top-16 right-10 w-0.5 h-0.5 rounded-full animate-ping"
+                        style={{
+                          backgroundColor: tier.color,
+                          boxShadow: `0 0 6px ${tier.color}FF, 0 0 12px ${tier.color}80`,
+                          animationDuration: '0.8s',
+                          animationDelay: '0.7s',
+                        }}
+                      />
+                      
+                      <div 
+                        className="absolute bottom-12 left-12 w-0.5 h-0.5 rounded-full animate-ping"
+                        style={{
+                          backgroundColor: '#FFFFFF',
+                          boxShadow: `0 0 4px ${tier.color}FF, 0 0 8px #FFFFFF60`,
+                          animationDuration: '1.5s',
+                          animationDelay: '1.1s',
                         }}
                       />
                     </div>
@@ -232,15 +354,34 @@ const Premium: React.FC = () => {
                     <div 
                       className="absolute -inset-1 rounded-3xl opacity-0 group-hover/card:opacity-100 transition-all duration-500"
                       style={{
-                        background: `linear-gradient(135deg, ${tier.color}20, transparent, ${tier.color}15)`,
+                        background: `linear-gradient(135deg, ${tier.color}30, transparent, ${tier.color}20)`,
                         filter: 'blur(2px)',
                       }}
                     />
                     <div 
-                      className="absolute inset-0 rounded-3xl opacity-30 animate-pulse"
+                      className="absolute inset-0 rounded-3xl opacity-40 animate-pulse"
                       style={{
-                        background: `radial-gradient(circle at 50% 50%, ${tier.color}15, transparent 70%)`,
+                        background: `radial-gradient(circle at 50% 50%, ${tier.color}20, transparent 70%)`,
+                        animationDuration: '2s',
+                      }}
+                    />
+                    
+                    {/* Crimson Aura Effect */}
+                    <div 
+                      className="absolute -inset-4 rounded-3xl opacity-60 animate-pulse"
+                      style={{
+                        background: `radial-gradient(circle, ${tier.color}15, transparent 60%)`,
+                        filter: 'blur(8px)',
                         animationDuration: '3s',
+                      }}
+                    />
+                    
+                    {/* Dynamic Energy Waves */}
+                    <div 
+                      className="absolute inset-0 rounded-3xl opacity-30"
+                      style={{
+                        background: `conic-gradient(from 0deg, transparent, ${tier.color}20, transparent, ${tier.color}15, transparent)`,
+                        animation: 'spin 8s linear infinite',
                       }}
                     />
                   </>
@@ -263,32 +404,56 @@ const Premium: React.FC = () => {
                 <div className="relative z-10">
                   <div className="text-center mb-8">
                     <div 
-                      className="w-16 h-16 rounded-2xl border flex items-center justify-center mx-auto mb-4 transition-all duration-300 hover:scale-110"
+                      className={`w-16 h-16 rounded-2xl border flex items-center justify-center mx-auto mb-4 transition-all duration-300 hover:scale-110 relative ${
+                        tier.isCrimson ? 'animate-pulse' : ''
+                      }`}
                       style={{ 
                         borderColor: `${tier.color}40`,
-                        backgroundColor: `${tier.color}15`,
-                        boxShadow: `0 10px 25px ${tier.color}25`
+                        backgroundColor: tier.isCrimson ? `${tier.color}20` : `${tier.color}15`,
+                        boxShadow: tier.isCrimson 
+                          ? `0 15px 30px ${tier.color}40, 0 0 60px ${tier.color}30, inset 0 0 20px ${tier.color}10` 
+                          : `0 10px 25px ${tier.color}25`
                       }}
                     >
+                      {tier.isCrimson && (
+                        <div 
+                          className="absolute inset-0 rounded-2xl animate-ping"
+                          style={{
+                            background: `linear-gradient(135deg, ${tier.color}30, transparent)`,
+                            animationDuration: '2s',
+                          }}
+                        />
+                      )}
                       <div style={{ color: tier.color }}>
                         {tier.icon}
                       </div>
                     </div>
                     
-                    <h3 className="text-xl font-bold text-white mb-2 font-orbitron">
+                    <h3 className={`text-xl font-bold text-white mb-2 font-orbitron ${
+                      tier.isCrimson ? 'animate-pulse' : ''
+                    }`} style={{
+                      textShadow: tier.isCrimson ? `0 0 20px ${tier.color}80, 0 0 40px ${tier.color}40` : undefined
+                    }}>
                       {tier.name}
                     </h3>
                     
                     <div className="flex items-baseline justify-center gap-1 mb-2">
-                      <span className="text-3xl font-black text-white">{tier.price}</span>
+                      <span className={`text-3xl font-black text-white ${
+                        tier.isCrimson ? 'animate-pulse' : ''
+                      }`} style={{
+                        textShadow: tier.isCrimson ? `0 0 15px ${tier.color}60` : undefined
+                      }}>{tier.price}</span>
                       <span className="text-gray-400 text-sm">{tier.period}</span>
                     </div>
                     
                     <div 
-                      className="inline-block px-3 py-1 rounded-full text-xs font-medium"
+                      className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
+                        tier.isCrimson ? 'animate-pulse' : ''
+                      }`}
                       style={{
-                        backgroundColor: `${tier.color}20`,
-                        color: tier.color
+                        backgroundColor: tier.isCrimson ? `${tier.color}25` : `${tier.color}20`,
+                        color: tier.color,
+                        boxShadow: tier.isCrimson ? `0 0 15px ${tier.color}50` : undefined
                       }}
                     >
                       {tier.boosts}
