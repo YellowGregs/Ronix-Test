@@ -33,7 +33,7 @@ const Navigation: React.FC = () => {
   const themes: { name: string; value: Theme; color: string }[] = [
     { name: 'Purple', value: 'purple', color: '#8B5CF6' },
     { name: 'Gray', value: 'gray', color: '#6B7280' },
-    { name: 'Green', value: 'green', color: '#10B981' },
+    { name: 'Phrog', value: 'green', color: '#10B981' },
     { name: 'Red', value: 'red', color: '#EF4444' },
     { name: 'Blue', value: 'blue', color: '#3B82F6' },
   ];
