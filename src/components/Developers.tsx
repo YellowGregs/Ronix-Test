@@ -429,7 +429,6 @@ const Developers: React.FC = () => {
                     {currentIndex + 1} of {developers.length}
                   </div>
 
-                  {/* Mobile dots navigation */}
                   <div className="lg:hidden mb-6">
                     <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
                       {developers.slice(Math.max(0, currentIndex - 2), Math.min(developers.length, currentIndex + 3)).map((dev, relativeIndex) => {
@@ -475,7 +474,6 @@ const Developers: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Desktop grid navigation */}
                   <div className="hidden lg:block mb-6">
                     <div className="grid grid-cols-3 gap-1.5 mb-4">
                       {developers.map((dev, index) => (
@@ -543,7 +541,6 @@ const Developers: React.FC = () => {
                             )}
                           </div>
                           
-                          {/* Name tooltip on hover */}
                           <div 
                             className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 px-2 py-1 bg-black/90 border rounded-lg text-xs font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap z-20 pointer-events-none"
                             style={{
@@ -580,7 +577,6 @@ const Developers: React.FC = () => {
               </div>
             </div>
 
-            {/* Contributor Card - Center */}
             <div className="lg:col-span-6 order-1 lg:order-2">
               <div className="relative">
                 <div 
@@ -746,7 +742,6 @@ const Developers: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Navigation arrows - below contributor card */}
                 <div className="flex items-center justify-center gap-8 mt-6">
                   <button
                     onClick={prev_dev}
@@ -825,7 +820,6 @@ const Developers: React.FC = () => {
               </div>
             </div>
 
-            {/* Team Stats Card - Right Side */}
             <div className="lg:col-span-3 order-3 lg:order-3">
               <div 
                 className="bg-black/50 backdrop-blur-xl rounded-2xl p-6 border relative overflow-hidden h-full"
