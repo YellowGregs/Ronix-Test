@@ -272,7 +272,6 @@ const Navigation: React.FC = () => {
               background: `linear-gradient(135deg, rgba(0,0,0,0.95), rgba(0,0,0,0.9))`,
             }}
           >
-            {/* Header with gradient line */}
             <div className="flex items-center justify-between mb-4">
               <h3 
                 className="font-orbitron font-bold text-lg"
@@ -295,7 +294,6 @@ const Navigation: React.FC = () => {
               </button>
             </div>
 
-            {/* Gradient separator */}
             <div 
               className="h-px mb-4 rounded-full"
               style={{
@@ -304,7 +302,6 @@ const Navigation: React.FC = () => {
               }}
             />
 
-            {/* Navigation items */}
             <div className="space-y-2 mb-4">
               {navItems.map((item) => (
                 <Link
@@ -336,7 +333,6 @@ const Navigation: React.FC = () => {
                     }
                   }}
                 >
-                  {/* Shimmer effect for active item */}
                   {location.pathname === item.path && (
                     <div 
                       className="absolute inset-0 opacity-30"
@@ -384,7 +380,6 @@ const Navigation: React.FC = () => {
               ))}
             </div>
 
-            {/* Theme section with improved design */}
             <div 
               className="border-t pt-4" 
               style={{ 
@@ -423,7 +418,6 @@ const Navigation: React.FC = () => {
                         : 'none',
                     }}
                   >
-                    {/* Shimmer effect for active theme */}
                     {theme === themeOption.value && (
                       <div 
                         className="absolute inset-0 opacity-40"
@@ -468,7 +462,6 @@ const Navigation: React.FC = () => {
                 ))}
               </div>
               
-              {/* Theme selection indicator */}
               <div className="mt-3 text-center">
                 <div 
                   className="inline-flex items-center gap-2 px-2 py-1 rounded-full border text-xs"
