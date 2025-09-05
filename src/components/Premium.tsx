@@ -167,9 +167,7 @@ const Premium: React.FC = () => {
               >
                 {tier.isCrimson && (
                   <>
-                    {/* Lightning Effects */}
                     <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl">
-                      {/* Main Lightning Bolts */}
                       <div 
                         className="absolute top-4 left-6 w-0.5 h-16 opacity-80 animate-pulse"
                         style={{
@@ -243,7 +241,6 @@ const Premium: React.FC = () => {
                         }}
                       />
                       
-                      {/* Crackling Energy Lines */}
                       <div 
                         className="absolute top-6 left-8 w-8 h-0.5 opacity-60 animate-pulse"
                         style={{
@@ -266,7 +263,6 @@ const Premium: React.FC = () => {
                         }}
                       />
                       
-                      {/* Pulsing Energy Orbs */}
                       <div 
                         className="absolute top-10 right-12 w-2 h-2 rounded-full animate-pulse"
                         style={{
@@ -287,7 +283,6 @@ const Premium: React.FC = () => {
                         }}
                       />
                       
-                      {/* Animated Border Glow */}
                       <div 
                         className="absolute inset-0 rounded-3xl opacity-40 animate-pulse"
                         style={{
@@ -296,7 +291,6 @@ const Premium: React.FC = () => {
                         }}
                       />
                       
-                      {/* Corner Lightning */}
                       <div 
                         className="absolute top-2 left-2 w-3 h-3 opacity-70 animate-ping"
                         style={{
@@ -319,7 +313,6 @@ const Premium: React.FC = () => {
                     </div>
                     
                     <div className="absolute inset-0 pointer-events-none">
-                      {/* Enhanced Floating Particles */}
                       <div 
                         className="absolute top-8 left-8 w-1 h-1 rounded-full animate-ping"
                         style={{
@@ -366,7 +359,6 @@ const Premium: React.FC = () => {
                       }}
                     />
                     
-                    {/* Crimson Aura Effect */}
                     <div 
                       className="absolute -inset-4 rounded-3xl opacity-60 animate-pulse"
                       style={{
@@ -376,7 +368,6 @@ const Premium: React.FC = () => {
                       }}
                     />
                     
-                    {/* Dynamic Energy Waves */}
                     <div 
                       className="absolute inset-0 rounded-3xl opacity-30"
                       style={{
