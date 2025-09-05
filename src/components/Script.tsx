@@ -12,11 +12,6 @@ const Script: React.FC = () => {
 
   const supported_game = [
     { 
-      name: 'Dead Rails', 
-      thumbnail: 'https://tr.rbxcdn.com/180DAY-f1fc69ef143ef773afb49f5b9f739e77/500/280/Image/Jpeg/noFilter',
-      url: 'https://www.roblox.com/games/116495829188952'
-    },
-    { 
       name: 'Steal a Brainrot', 
       thumbnail: 'https://tr.rbxcdn.com/180DAY-ed9d6bce77bef487c201322fd2c26812/512/512/Image/Webp/noFilter',
       url: 'https://www.roblox.com/games/109983668079237'
@@ -32,9 +27,9 @@ const Script: React.FC = () => {
       url: 'https://www.roblox.com/games/2753915549'
     },
     { 
-      name: 'DIG', 
-      thumbnail: 'https://static.beebom.com/wp-content/uploads/2025/06/Roblox-Dig-Release-Date-and-Time-event-page-image.jpg?quality=75&strip=all',
-      url: 'https://www.roblox.com/games/126244816328678'
+      name: 'Build a plan', 
+      thumbnail: 'https://tr.rbxcdn.com/180DAY-879ae885247274b6198c6626cc7c384e/768/432/Image/Webp/noFilter',
+      url: 'https://www.roblox.com/games/137925884276740'
     },
   ];
 
