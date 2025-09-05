@@ -32,12 +32,6 @@ const Developers: React.FC = () => {
 
   const Developer_Data = [
     {
-      id: '1320353633866354708',
-      name: 'BaorTheYapper',
-      role: 'Script Developer',
-      description: 'Script Developer for Ronix Hub'
-    },
-    {
       id: '926894280797224980',
       name: 'Nop',
       role: 'Android Developer',
@@ -54,18 +48,6 @@ const Developers: React.FC = () => {
       name: 'Zyn',
       role: 'Script Developer',
       description: 'Script Developer for Ronix'
-    },
-    {
-      id: '743187499148640286',
-      name: 'Frame',
-      role: 'Developer',
-      description: 'N/A'
-    },
-    {
-      id: '499924174329085953',
-      name: 'Binary32',
-      role: 'Developer',
-      description: 'N/A'
     },
     {
       id: '1392241202866290718',
@@ -134,12 +116,6 @@ const Developers: React.FC = () => {
     {
       id: '1167163310358134855',
       name: 'Synex',
-      role: 'Developer',
-      description: 'N/A'
-    },
-    {
-      id: '1269004077791055986',
-      name: 'Severity',
       role: 'Developer',
       description: 'N/A'
     },
