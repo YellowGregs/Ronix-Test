@@ -465,7 +465,7 @@ const Download: React.FC = () => {
               </div>
 
               {/* Certification Section */}
-              <div className="mt-8">
+{/*               <div className="mt-8">
                 <div 
                   className="bg-black/30 backdrop-blur-sm rounded-2xl p-4 border"
                   style={{ 
@@ -537,7 +537,7 @@ const Download: React.FC = () => {
                 </div>
               </div>
             </div>
-
+ */}
             <div className="space-y-6">
               
               <div 
