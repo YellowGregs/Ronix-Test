@@ -259,9 +259,9 @@ const Download: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
             
-            <div className="space-y-6">
+            <div className="space-y-8">
               <div 
-                className="bg-black/40 backdrop-blur-sm rounded-2xl p-5 border transition-all duration-300"
+                className="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border transition-all duration-300"
                 style={{ 
                   borderColor: `${colors.primary}30`,
                   background: `linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4))`,
@@ -270,7 +270,7 @@ const Download: React.FC = () => {
               >
                 <div className="mb-8">
                   <h3 
-                    className="font-bold mb-4 text-base font-orbitron flex items-center gap-2"
+                    className="font-bold mb-6 text-lg font-orbitron flex items-center gap-2"
                     style={{ color: colors.primary }}
                   >
                     <Smartphone size={18} />
@@ -464,84 +464,11 @@ const Download: React.FC = () => {
                 </button>
               </div>
 
-              {/* Certification Section */}
-{/*               <div className="mt-8">
-                <div 
-                  className="bg-black/30 backdrop-blur-sm rounded-2xl p-4 border"
-                  style={{ 
-                    borderColor: `${colors.primary}25`,
-                    background: `linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2))`,
-                    boxShadow: `0 8px 25px ${colors.primary}15`
-                  }}
-                >
-                  <div className="flex items-center justify-center gap-6 mb-4">
-                    <div className="relative">
-                      <a
-                        href="https://discord.gg/Ud9n8tVjEy"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="block"
-                        aria-label="Security Certification"
-                      >
-                        <img
-                          src="https://files.catbox.moe/jr0i5h.png"
-                          alt="Security Certified"
-                          className="h-10 w-auto"
-                        />
-                      </a>
-                    </div>
-
-                    <div 
-                      className="w-px h-12 rounded-full"
-                      style={{ backgroundColor: `${colors.primary}30` }}
-                    />
-
-                    <div className="group">
-                      <a
-                        href="https://discord.gg/Ud9n8tVjEy"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-300 hover:scale-105 relative overflow-hidden"
-                        style={{
-                          borderColor: `${colors.primary}30`,
-                          backgroundColor: `${colors.primary}10`,
-                        }}
-                      >
-                        <div 
-                          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
-                          style={{
-                            background: `linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%)`,
-                            transform: 'translateX(-100%)',
-                            animation: 'shimmer 2s ease-in-out infinite',
-                          }}
-                        />
-                        <div 
-                          className="w-2 h-2 rounded-full animate-pulse"
-                          style={{ backgroundColor: '#10B981' }}
-                        />
-                        <span 
-                          className="text-sm font-medium relative z-10"
-                          style={{ color: colors.primaryLight }}
-                        >
-                          More Info
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="text-center">
-                    <p className="text-gray-300 text-xs font-medium">
-                      Verified by safety professionals
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
             
-            <div className="space-y-6">
-              */} 
+            <div className="space-y-8">
               <div 
-                className="bg-black/40 backdrop-blur-sm rounded-2xl p-5 border"
+                className="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border"
                 style={{ 
                   borderColor: `${colors.primary}30`,
                   background: `linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4))`,
@@ -549,7 +476,7 @@ const Download: React.FC = () => {
                 }}
               >
                 <h3 
-                  className="font-bold mb-4 text-base font-orbitron flex items-center gap-2"
+                  className="font-bold mb-6 text-lg font-orbitron flex items-center gap-2"
                   style={{ color: colors.primary }}
                 >
                   <Star size={18} />
@@ -578,7 +505,7 @@ const Download: React.FC = () => {
               </div>
 
               <div 
-                className="bg-black/40 backdrop-blur-sm rounded-2xl p-5 border"
+                className="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border"
                 style={{ 
                   borderColor: `${colors.primary}30`,
                   background: `linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4))`,
@@ -586,7 +513,7 @@ const Download: React.FC = () => {
                 }}
               >
                 <h3 
-                  className="font-bold mb-4 text-base font-orbitron flex items-center gap-2"
+                  className="font-bold mb-6 text-lg font-orbitron flex items-center gap-2"
                   style={{ color: colors.primary }}
                 >
                   <CheckCircle size={18} />
@@ -594,11 +521,11 @@ const Download: React.FC = () => {
                 </h3>
                 
                 <div className={`transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
-                  <p className="text-gray-300 text-sm leading-relaxed mb-4">
+                  <p className="text-gray-300 text-base leading-relaxed mb-4">
                     {selectedPlatformData?.description}
                   </p>
                   
-                  <div className="flex items-center gap-2 text-xs">
+                  <div className="flex items-center gap-2 text-sm">
                     <div 
                       className="w-2 h-2 rounded-full animate-pulse"
                       style={{ backgroundColor: selectedPlatformStatus?.statusColor }}
