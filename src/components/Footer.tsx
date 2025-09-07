@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
   };
 
   const footerLinks = {
-    'Quick Links': ['Features', 'Download'],
+    'Quick Links': ['Download'],
   }; 
 
   return ( 
