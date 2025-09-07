@@ -9,7 +9,7 @@ const Premium: React.FC = () => {
   const colors = getThemeColors();
 
   const discord_click = () => {
-    window.open('https://discord.gg/ronixhub', '_blank');
+    window.open('https://discord.gg/28GW4vf4cF', '_blank');
   };
 
   const premiumTiers = [
