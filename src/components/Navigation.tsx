@@ -24,8 +24,8 @@ const Navigation: React.FC = () => {
   const navItems = [
     { name: 'Home', path: '/' },
     { name: 'Download', path: '/download' },
-    { name: 'Script', path: '/script' },
-    { name: 'Get Key', path: '/get-key' },
+    // { name: 'Script', path: '/script' },
+    // { name: 'Get Key', path: '/get-key' },
     { name: 'Premium', path: '/premium' },
     { name: 'Contributors', path: '/contribution' },
   ];
