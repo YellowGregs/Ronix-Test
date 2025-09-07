@@ -537,9 +537,9 @@ const Download: React.FC = () => {
                 </div>
               </div>
             </div>
- */}
+            
             <div className="space-y-6">
-              
+              */} 
               <div 
                 className="bg-black/40 backdrop-blur-sm rounded-2xl p-5 border"
                 style={{ 
