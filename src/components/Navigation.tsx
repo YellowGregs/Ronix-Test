@@ -73,9 +73,9 @@ const Navigation: React.FC = () => {
               }}
             >
               RONIX
-              <span className="inline-block ml-1 text-sm animate-bounce opacity-60">
+              {/* <span className="inline-block ml-1 text-sm animate-bounce opacity-60">
                 🎃
-              </span>
+              </span> */}
             </h1>
           </Link>
 
