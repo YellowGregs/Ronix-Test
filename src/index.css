@@ -244,6 +244,30 @@ body {
   }
 }
 
+@keyframes spooky-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+@keyframes halloween-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px #F97316, 0 0 20px #F97316, 0 0 30px #F97316;
+  }
+  50% {
+    text-shadow: 0 0 20px #FB923C, 0 0 30px #FB923C, 0 0 40px #FB923C;
+  }
+}
+
 .animate-fadeInUp {
   animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
@@ -284,6 +308,13 @@ body {
   animation: drift 15s ease-in-out infinite;
 }
 
+.animate-spooky-float {
+  animation: spooky-float 4s ease-in-out infinite;
+}
+
+.animate-halloween-glow {
+  animation: halloween-glow 3s ease-in-out infinite;
+}
 .animation-delay-2000 {
   animation-delay: 2s;
 }

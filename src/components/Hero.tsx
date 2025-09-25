@@ -9,6 +9,19 @@ const Hero: React.FC = () => {
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 px-4 sm:px-6">
+      <div className="absolute top-32 left-8 text-4xl opacity-20 animate-float" style={{ animationDelay: '0s' }}>
+        🎃
+      </div>
+      <div className="absolute top-40 right-12 text-3xl opacity-15 animate-float" style={{ animationDelay: '2s' }}>
+        👻
+      </div>
+      <div className="absolute bottom-32 left-16 text-2xl opacity-25 animate-float" style={{ animationDelay: '4s' }}>
+        🦇
+      </div>
+      <div className="absolute bottom-40 right-20 text-3xl opacity-20 animate-float" style={{ animationDelay: '1s' }}>
+        🕷️
+      </div>
+      
       <div className="text-center z-10 max-w-4xl mx-auto w-full">
         <div className="mb-8 animate-float">
           <h1 
@@ -19,6 +32,9 @@ const Hero: React.FC = () => {
             }}
           >
             RONIX
+            <span className="absolute -top-4 -right-8 text-2xl animate-bounce opacity-60" style={{ animationDelay: '0.5s' }}>
+              🎃
+            </span>
             <div 
               className="absolute inset-0 font-orbitron font-black text-5xl sm:text-6xl md:text-7xl opacity-30 blur-sm -z-10"
               style={{ color: colors.primary }}
@@ -35,7 +51,7 @@ const Hero: React.FC = () => {
         </div>
 
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 animate-fadeInUp leading-tight">
-          The Best Roblox Utility.
+          The Best Roblox Utility. 🎃
         </h2>
 
         <p className="text-lg sm:text-xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed animate-fadeInUp">

@@ -109,6 +109,19 @@ const Premium: React.FC = () => {
   return (
     <>
       <section className="min-h-screen relative overflow-hidden pt-32 pb-16 px-4 sm:px-6">
+        <div className="absolute top-20 left-8 text-2xl opacity-15 animate-float" style={{ animationDelay: '1s' }}>
+          🎃
+        </div>
+        <div className="absolute top-28 right-12 text-xl opacity-20 animate-float" style={{ animationDelay: '3s' }}>
+          👻
+        </div>
+        <div className="absolute bottom-24 left-16 text-lg opacity-12 animate-float" style={{ animationDelay: '2s' }}>
+          🦇
+        </div>
+        <div className="absolute bottom-32 right-20 text-xl opacity-18 animate-float" style={{ animationDelay: '0s' }}>
+          🕷️
+        </div>
+        
         <div className="max-w-7xl mx-auto">
           
           <div className="text-center mb-16 animate-fadeInUp">
@@ -122,6 +135,9 @@ const Premium: React.FC = () => {
                 }}
               >
                 <Crown size={32} className="text-yellow-400 group-hover:scale-110 transition-transform duration-500" />
+                <span className="absolute -top-3 -right-3 text-lg animate-spin opacity-50" style={{ animationDuration: '3s' }}>
+                  🕸️
+                </span>
                 <div 
                   className="absolute inset-0 rounded-2xl opacity-40 blur-lg animate-pulse"
                   style={{

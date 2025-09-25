@@ -207,6 +207,19 @@ const Download: React.FC = () => {
       />
       
       <section className="min-h-screen relative overflow-hidden pt-32 pb-16 px-4 sm:px-6">
+        <div className="absolute top-24 left-6 text-2xl opacity-20 animate-float" style={{ animationDelay: '0s' }}>
+          🎃
+        </div>
+        <div className="absolute top-32 right-8 text-xl opacity-15 animate-float" style={{ animationDelay: '2s' }}>
+          👻
+        </div>
+        <div className="absolute bottom-32 left-12 text-lg opacity-25 animate-float" style={{ animationDelay: '4s' }}>
+          🦇
+        </div>
+        <div className="absolute bottom-40 right-16 text-xl opacity-18 animate-float" style={{ animationDelay: '1s' }}>
+          🕸️
+        </div>
+        
         <div className="max-w-4xl mx-auto">
           
           <div className="text-center mb-12">
@@ -220,6 +233,9 @@ const Download: React.FC = () => {
                 }}
               >
                 <DownloadIcon size={24} style={{ color: colors.primary }} className="group-hover:scale-110 transition-transform duration-500" />
+                <span className="absolute -top-2 -right-2 text-sm animate-bounce opacity-60">
+                  🎃
+                </span>
                 <div 
                   className="absolute inset-0 rounded-xl opacity-30 blur-md animate-pulse"
                   style={{

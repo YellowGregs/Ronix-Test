@@ -31,6 +31,19 @@ const Features: React.FC = () => {
 
   return (
     <section id="features" className="py-16 px-4 sm:px-6 relative">
+      <div className="absolute top-10 left-10 text-2xl opacity-10 animate-float" style={{ animationDelay: '1s' }}>
+        🕸️
+      </div>
+      <div className="absolute top-20 right-8 text-xl opacity-15 animate-float" style={{ animationDelay: '3s' }}>
+        🦇
+      </div>
+      <div className="absolute bottom-16 left-1/4 text-2xl opacity-12 animate-float" style={{ animationDelay: '2s' }}>
+        👻
+      </div>
+      <div className="absolute bottom-20 right-1/3 text-xl opacity-18 animate-float" style={{ animationDelay: '4s' }}>
+        🎃
+      </div>
+      
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 
@@ -41,6 +54,9 @@ const Features: React.FC = () => {
             }}
           >
             Why Choose Ronix Hub?
+            <span className="inline-block ml-4 text-2xl animate-bounce opacity-50">
+              🕷️
+            </span>
           </h2>
           <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto">
             Here are some feautes, why you should choose Ronix.

@@ -17,6 +17,19 @@ const Footer: React.FC = () => {
   return ( 
     <footer className="bg-black/95 border-t py-8 px-4 sm:px-6 relative overflow-hidden"
             style={{ borderColor: `${colors.primary}20` }}>
+      <div className="absolute top-4 left-8 text-lg opacity-15 animate-float" style={{ animationDelay: '1s' }}>
+        🕷️
+      </div>
+      <div className="absolute top-6 right-12 text-base opacity-20 animate-float" style={{ animationDelay: '3s' }}>
+        🦇
+      </div>
+      <div className="absolute bottom-4 left-1/4 text-sm opacity-10 animate-float" style={{ animationDelay: '2s' }}>
+        👻
+      </div>
+      <div className="absolute bottom-6 right-1/3 text-lg opacity-18 animate-float" style={{ animationDelay: '0s' }}>
+        🎃
+      </div>
+      
       <div 
         className="absolute inset-0 opacity-30"
         style={{

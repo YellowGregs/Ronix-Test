@@ -32,6 +32,16 @@ const FAQ: React.FC = () => {
 
   return (
     <section id="faq" className="py-12 px-4 sm:px-6 relative">
+      <div className="absolute top-8 left-6 text-xl opacity-15 animate-float" style={{ animationDelay: '0s' }}>
+        🕸️
+      </div>
+      <div className="absolute top-12 right-10 text-lg opacity-20 animate-float" style={{ animationDelay: '2s' }}>
+        🦇
+      </div>
+      <div className="absolute bottom-10 left-12 text-xl opacity-12 animate-float" style={{ animationDelay: '4s' }}>
+        👻
+      </div>
+      
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
           <h2 
@@ -42,6 +52,9 @@ const FAQ: React.FC = () => {
             }}
           >
             Frequently Asked Questions
+            <span className="inline-block ml-3 text-lg animate-pulse opacity-40">
+              🎃
+            </span>
           </h2>
           <p className="text-base sm:text-lg text-gray-300">
             Got questions? We've got answers. Find everything you need to know about Ronix.

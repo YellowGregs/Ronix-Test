@@ -20,9 +20,9 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const themeColors = {
   purple: {
-    primary: '#8B5CF6',
-    primaryLight: '#A78BFA',
-    primaryDark: '#5B21B6',
+    primary: '#F97316',
+    primaryLight: '#FB923C',
+    primaryDark: '#C2410C',
     gradient: 'from-purple-400 via-purple-500 to-purple-700',
     border: 'border-purple-500/30',
     borderHover: 'border-purple-500/80',

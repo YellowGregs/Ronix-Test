@@ -342,6 +342,19 @@ const Developers: React.FC = () => {
     <>
       <audio ref={audioRef} src="https://files.catbox.moe/ny9lu8.mp4" preload="auto" />
       <section className="min-h-screen relative overflow-hidden pt-24 pb-16 px-4 sm:px-6">
+        <div className="absolute top-16 left-6 text-xl opacity-15 animate-float" style={{ animationDelay: '0s' }}>
+          🎃
+        </div>
+        <div className="absolute top-24 right-10 text-lg opacity-20 animate-float" style={{ animationDelay: '2s' }}>
+          👻
+        </div>
+        <div className="absolute bottom-20 left-12 text-base opacity-12 animate-float" style={{ animationDelay: '4s' }}>
+          🦇
+        </div>
+        <div className="absolute bottom-28 right-16 text-xl opacity-18 animate-float" style={{ animationDelay: '1s' }}>
+          🕸️
+        </div>
+        
         <div className="max-w-7xl mx-auto relative z-10">
           
           <div className="text-center mb-16 mt-8">
@@ -355,6 +368,9 @@ const Developers: React.FC = () => {
                 }}
               >
                 <Users size={32} style={{ color: colors.primary }} className="group-hover:scale-110 transition-transform duration-500" />
+                <span className="absolute -top-2 -right-2 text-sm animate-pulse opacity-50">
+                  🕷️
+                </span>
                 <div 
                   className="absolute inset-0 rounded-2xl opacity-40 blur-lg animate-pulse"
                   style={{

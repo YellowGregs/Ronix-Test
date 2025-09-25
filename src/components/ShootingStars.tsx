@@ -7,6 +7,38 @@ const ShootingStars: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden">
+      {[...Array(3)].map((_, i) => (
+        <div
+          key={`bat-${i}`}
+          className="absolute text-lg animate-shooting-star opacity-40"
+          style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+            animationDelay: `${i * 2 + 1}s`,
+            animationDuration: `${8 + Math.random() * 4}s`,
+            color: '#8B4513',
+          }}
+        >
+          🦇
+        </div>
+      ))}
+      
+      {[...Array(2)].map((_, i) => (
+        <div
+          key={`ghost-${i}`}
+          className="absolute text-base animate-shooting-star opacity-30"
+          style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+            animationDelay: `${i * 3 + 2}s`,
+            animationDuration: `${10 + Math.random() * 3}s`,
+            color: '#F8F8FF',
+          }}
+        >
+          👻
+        </div>
+      ))}
+
       {/* Regular */}
       {[...Array(3)].map((_, i) => (
         <div

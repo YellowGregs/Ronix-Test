@@ -8,6 +8,55 @@ const GradientBlobs: React.FC = () => {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden">
       <div 
+        className="absolute top-20 left-10 w-8 h-8 animate-float opacity-60"
+        style={{ animationDelay: '0s', animationDuration: '6s' }}
+      >
+        🎃
+      </div>
+      
+      <div 
+        className="absolute top-32 right-20 w-6 h-6 animate-float opacity-50"
+        style={{ animationDelay: '2s', animationDuration: '8s' }}
+      >
+        👻
+      </div>
+      
+      <div 
+        className="absolute top-60 left-1/4 w-5 h-5 animate-float opacity-40"
+        style={{ animationDelay: '4s', animationDuration: '7s' }}
+      >
+        🦇
+      </div>
+      
+      <div 
+        className="absolute bottom-40 right-10 w-7 h-7 animate-float opacity-55"
+        style={{ animationDelay: '1s', animationDuration: '9s' }}
+      >
+        🕷️
+      </div>
+      
+      <div 
+        className="absolute top-1/2 right-1/4 w-6 h-6 animate-float opacity-45"
+        style={{ animationDelay: '3s', animationDuration: '5s' }}
+      >
+        🕸️
+      </div>
+      
+      <div 
+        className="absolute bottom-60 left-16 w-8 h-8 animate-float opacity-50"
+        style={{ animationDelay: '5s', animationDuration: '10s' }}
+      >
+        🎃
+      </div>
+      
+      <div 
+        className="absolute top-80 right-1/3 w-5 h-5 animate-float opacity-35"
+        style={{ animationDelay: '6s', animationDuration: '6s' }}
+      >
+        👻
+      </div>
+
+      <div 
         className="absolute top-0 left-1/2 transform -translate-x-1/2 w-96 h-32 rounded-full blur-3xl"
         style={{
           background: `radial-gradient(ellipse, ${colors.primary}25, ${colors.primaryLight}15, transparent)`,
