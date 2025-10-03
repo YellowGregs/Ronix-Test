@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
               }}
             >
               RONIX
-              <span className="absolute -top-6 -right-10 text-3xl animate-bounce opacity-70" style={{ animationDelay: '0.5s', animationDuration: '2s' }}>
+              <span className="absolute -top-6 -right-10 text-3xl opacity-70" style={{ animationDelay: '0.5s', animationDuration: '2s' }}>
                 🎃
               </span>
               <div
