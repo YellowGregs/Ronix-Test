@@ -108,34 +108,34 @@ const Premium: React.FC = () => {
 
   return (
     <>
-      <section className="min-h-screen relative overflow-hidden pt-32 pb-20 px-4 sm:px-6">
+      <section className="min-h-screen relative overflow-hidden pt-28 pb-16 px-4 sm:px-6">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 left-[8%] text-3xl opacity-20 animate-spooky-float" style={{ animationDelay: '1s' }}>
+          <div className="absolute top-24 left-[5%] text-4xl opacity-10 animate-spooky-float" style={{ animationDelay: '0s' }}>
             🎃
           </div>
-          <div className="absolute top-32 right-[10%] text-2xl opacity-15 animate-spooky-float" style={{ animationDelay: '3s' }}>
+          <div className="absolute top-40 right-[6%] text-3xl opacity-8 animate-spooky-float" style={{ animationDelay: '2s' }}>
             👻
           </div>
-          <div className="absolute bottom-28 left-[15%] text-2xl opacity-18 animate-spooky-float" style={{ animationDelay: '2s' }}>
+          <div className="absolute bottom-32 left-[8%] text-3xl opacity-10 animate-spooky-float" style={{ animationDelay: '4s' }}>
             🦇
           </div>
-          <div className="absolute bottom-40 right-[12%] text-3xl opacity-22 animate-spooky-float" style={{ animationDelay: '0s' }}>
+          <div className="absolute bottom-48 right-[7%] text-4xl opacity-12 animate-spooky-float" style={{ animationDelay: '6s' }}>
             🕷️
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20 animate-fadeInUp">
+          <div className="text-center mb-14 animate-fadeInUp">
             <div className="flex items-center justify-center mb-8">
               <div
-                className="relative p-6 rounded-3xl border group transition-all duration-500 hover:scale-110"
+                className="relative p-5 rounded-3xl border group transition-all duration-500 hover:scale-110"
                 style={{
                   background: `linear-gradient(135deg, ${colors.primary}20, rgba(0,0,0,0.5))`,
                   borderColor: `${colors.primary}60`,
                   boxShadow: `0 20px 40px ${colors.primary}30, 0 0 60px ${colors.primary}20`,
                 }}
               >
-                <Crown size={40} className="text-yellow-400 group-hover:rotate-12 transition-transform duration-500" />
+                <Crown size={36} className="text-yellow-400 group-hover:rotate-12 transition-transform duration-500" />
                 <div
                   className="absolute inset-0 rounded-3xl opacity-50 blur-2xl animate-pulse"
                   style={{
@@ -147,7 +147,7 @@ const Premium: React.FC = () => {
             </div>
 
             <h1
-              className="font-orbitron font-black text-4xl sm:text-5xl md:text-6xl mb-6"
+              className="font-orbitron font-black text-3xl sm:text-4xl md:text-5xl mb-5"
               style={{
                 color: colors.primary,
                 textShadow: `0 0 40px ${colors.primary}60, 0 5px 15px rgba(0,0,0,0.5)`,
@@ -156,31 +156,31 @@ const Premium: React.FC = () => {
               Ronix Premium
             </h1>
 
-            <p className="text-xl sm:text-2xl text-gray-300 mb-4 max-w-3xl mx-auto leading-relaxed font-light">
+            <p className="text-lg sm:text-xl text-gray-300 mb-3 max-w-3xl mx-auto leading-relaxed font-light">
               Unlock the full potential of Ronix with premium features
             </p>
-            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+            <p className="text-base text-gray-400 max-w-2xl mx-auto">
               Unlimited access across all platforms with exclusive benefits
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
             {premiumTiers.map((tier, index) => (
               <div
                 key={tier.id}
-                className={`relative backdrop-blur-sm rounded-3xl p-8 border transition-all duration-500 hover:scale-105 group/card ${
+                className={`relative backdrop-blur-xl rounded-3xl p-8 border-2 transition-all duration-500 hover:scale-[1.02] hover:-translate-y-2 group/card ${
                   tier.isPopular ? 'lg:-translate-y-4' : ''
                 }`}
                 style={{
-                  borderColor: tier.isPopular ? `${tier.color}80` : `${tier.color}50`,
+                  borderColor: tier.isPopular ? `${tier.color}70` : `${tier.color}40`,
                   background: tier.isCrimson
-                    ? `linear-gradient(135deg, ${tier.color}15, rgba(0,0,0,0.7), ${tier.color}10)`
-                    : `linear-gradient(135deg, ${tier.color}12, rgba(0,0,0,0.6))`,
+                    ? `linear-gradient(135deg, ${tier.color}18, rgba(0,0,0,0.8), ${tier.color}12)`
+                    : `linear-gradient(135deg, ${tier.color}15, rgba(0,0,0,0.7))`,
                   boxShadow: tier.isCrimson
-                    ? `0 25px 50px ${tier.color}35, 0 0 100px ${tier.color}25`
+                    ? `0 25px 50px -12px ${tier.color}40, 0 0 100px -25px ${tier.color}30, inset 0 1px 0 rgba(255,255,255,0.1)`
                     : tier.isPopular
-                    ? `0 30px 60px ${tier.color}30`
-                    : `0 20px 40px ${tier.color}20`
+                    ? `0 25px 50px -12px ${tier.color}35, inset 0 1px 0 rgba(255,255,255,0.08)`
+                    : `0 20px 40px -12px ${tier.color}25, inset 0 1px 0 rgba(255,255,255,0.05)`
                 }}
               >
                 {tier.isCrimson && (
@@ -245,7 +245,7 @@ const Premium: React.FC = () => {
                 <div className="relative z-10">
                   <div className="text-center mb-8">
                     <div
-                      className={`w-20 h-20 rounded-2xl border-2 flex items-center justify-center mx-auto mb-6 transition-all duration-500 hover:scale-110 hover:rotate-6 relative ${
+                      className={`w-16 h-16 rounded-2xl border-2 flex items-center justify-center mx-auto mb-5 transition-all duration-500 hover:scale-110 hover:rotate-6 relative ${
                         tier.isCrimson ? 'animate-pulse' : ''
                       }`}
                       style={{
@@ -271,7 +271,7 @@ const Premium: React.FC = () => {
                       </div>
                     </div>
 
-                    <h3 className={`text-2xl font-bold text-white mb-3 font-orbitron ${
+                    <h3 className={`text-xl font-bold text-white mb-3 font-orbitron ${
                       tier.isCrimson ? 'animate-pulse' : ''
                     }`} style={{
                       textShadow: tier.isCrimson ? `0 0 25px ${tier.color}90, 0 0 50px ${tier.color}50` : undefined,
@@ -281,7 +281,7 @@ const Premium: React.FC = () => {
                     </h3>
 
                     <div className="flex items-baseline justify-center gap-2 mb-3">
-                      <span className={`text-4xl font-black ${
+                      <span className={`text-3xl font-black ${
                         tier.isCrimson ? 'animate-pulse' : ''
                       }`} style={{
                         color: tier.color,
@@ -357,25 +357,25 @@ const Premium: React.FC = () => {
             ))}
           </div>
 
-          <div className="mb-20">
-            <div className="text-center mb-12">
+          <div className="mb-16">
+            <div className="text-center mb-10">
               <h2
-                className="text-3xl sm:text-4xl font-bold mb-4 font-orbitron flex items-center justify-center gap-3"
+                className="text-2xl sm:text-3xl font-bold mb-3 font-orbitron flex items-center justify-center gap-3"
                 style={{ color: colors.primary }}
               >
-                <DollarSign size={28} />
+                <DollarSign size={24} />
                 Payment Options
               </h2>
-              <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+              <p className="text-gray-300 text-base max-w-2xl mx-auto">
                 Choose your preferred payment method to upgrade to premium
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-5xl mx-auto mb-8">
               {paymentMethods.map((method, index) => (
                 <div
                   key={index}
-                  className="bg-black/50 backdrop-blur-sm rounded-2xl p-8 border text-center transition-all duration-500 hover:scale-105 group"
+                  className="bg-black/50 backdrop-blur-sm rounded-2xl p-6 border text-center transition-all duration-500 hover:scale-105 group"
                   style={{
                     borderColor: `${method.color}40`,
                     background: `linear-gradient(135deg, ${method.color}10, rgba(0,0,0,0.5))`
@@ -390,7 +390,7 @@ const Premium: React.FC = () => {
                   }}
                 >
                   <div
-                    className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-5 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6"
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6"
                     style={{
                       backgroundColor: `${method.color}25`,
                       border: `2px solid ${method.color}50`,
@@ -401,32 +401,32 @@ const Premium: React.FC = () => {
                       {method.icon}
                     </div>
                   </div>
-                  <h4 className="text-white font-bold text-xl mb-3 group-hover:scale-105 transition-transform duration-300">{method.name}</h4>
+                  <h4 className="text-white font-bold text-lg mb-2 group-hover:scale-105 transition-transform duration-300">{method.name}</h4>
                   <p className="text-gray-400 text-sm group-hover:text-gray-300 transition-colors duration-300">{method.description}</p>
                 </div>
               ))}
             </div>
 
             <div
-              className="bg-blue-500/15 border-2 border-blue-500/40 rounded-2xl p-8 max-w-4xl mx-auto"
+              className="bg-blue-500/15 border-2 border-blue-500/40 rounded-2xl p-6 max-w-4xl mx-auto"
               style={{
                 boxShadow: '0 20px 40px rgba(59, 130, 246, 0.2)'
               }}
             >
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <Gift size={24} className="text-blue-400" />
-                <span className="text-blue-300 font-bold text-xl">Ready to upgrade?</span>
+              <div className="flex items-center justify-center gap-3 mb-3">
+                <Gift size={20} className="text-blue-400" />
+                <span className="text-blue-300 font-bold text-lg">Ready to upgrade?</span>
               </div>
-              <p className="text-blue-200 text-center text-lg leading-relaxed">
+              <p className="text-blue-200 text-center text-base leading-relaxed">
                 Open a premium ticket in our Discord server to get started with your premium subscription
               </p>
             </div>
           </div>
 
-          <div className="text-center mb-20">
+          <div className="text-center mb-16">
             <button
               onClick={discord_click}
-              className="group relative flex items-center justify-center gap-4 text-white px-12 py-6 rounded-2xl font-bold text-xl transition-all duration-500 hover:scale-105 overflow-hidden mx-auto shadow-2xl"
+              className="group relative flex items-center justify-center gap-3 text-white px-10 py-4 rounded-2xl font-bold text-lg transition-all duration-500 hover:scale-105 overflow-hidden mx-auto shadow-2xl"
               style={{
                 background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
                 boxShadow: `0 20px 50px ${colors.primary}50`,
@@ -449,32 +449,32 @@ const Premium: React.FC = () => {
                 }}
               />
 
-              <div className="relative z-10 flex items-center gap-4">
-                <FaDiscord size={28} />
+              <div className="relative z-10 flex items-center gap-3">
+                <FaDiscord size={24} />
                 <span>Open Premium Ticket</span>
-                <ExternalLink size={24} />
+                <ExternalLink size={20} />
               </div>
             </button>
 
-            <p className="text-gray-400 mt-6 text-lg">
+            <p className="text-gray-400 mt-5 text-base">
               Join our Discord and create a ticket to purchase premium
             </p>
           </div>
 
           <div className="max-w-4xl mx-auto">
             <div
-              className="bg-red-500/15 border-2 border-red-500/40 rounded-2xl p-10"
+              className="bg-red-500/15 border-2 border-red-500/40 rounded-2xl p-8"
               style={{
                 boxShadow: '0 20px 40px rgba(220, 38, 38, 0.25)'
               }}
             >
-              <div className="flex items-center justify-center gap-4 mb-6">
-                <Shield size={28} className="text-red-400" />
-                <h3 className="text-red-400 font-bold text-2xl font-orbitron">IMPORTANT NOTICE</h3>
+              <div className="flex items-center justify-center gap-3 mb-5">
+                <Shield size={24} className="text-red-400" />
+                <h3 className="text-red-400 font-bold text-xl font-orbitron">IMPORTANT NOTICE</h3>
               </div>
 
-              <div className="text-center space-y-4">
-                <p className="text-red-200 text-lg leading-relaxed">
+              <div className="text-center space-y-3">
+                <p className="text-red-200 text-base leading-relaxed">
                   <strong>REMEMBER:</strong> If you use any fraudulent money, you will be refunded and reported for fraud.
                 </p>
                 <p className="text-red-300 text-base">

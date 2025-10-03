@@ -83,10 +83,10 @@ function App() {
   return (
     <ThemeProvider>
       <Router>
-        <div className="min-h-screen bg-black relative overflow-hidden">
+        <div className="min-h-screen bg-black relative overflow-hidden bg-grid-pattern">
           <GradientBlobs />
           <ShootingStars />
-          
+
           <div className="relative z-10">
             <Navigation />
             <AnimatedRoutes />

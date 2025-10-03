@@ -31,7 +31,8 @@ const Navigation: React.FC = () => {
   ];
 
   const themes: { name: string; value: Theme; color: string }[] = [
-    { name: 'Purple', value: 'purple', color: '#8B5CF6' },
+    { name: 'Orange', value: 'purple', color: '#F97316' },
+    { name: 'Purple', value: 'orange', color: '#A855F7' },
     { name: 'Gray', value: 'gray', color: '#6B7280' },
     { name: 'Phrog', value: 'green', color: '#10B981' },
     { name: 'Red', value: 'red', color: '#EF4444' },
@@ -51,57 +52,76 @@ const Navigation: React.FC = () => {
   return (
     <>
       <nav
-        className={`fixed top-4 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 ${
+        className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-500 ${
           isScrolled
-            ? 'glass-effect-nav shadow-xl scale-95'
-            : 'bg-black/30 border backdrop-blur-md'
-        } rounded-2xl px-8 py-4`}
+            ? 'glass-effect-nav shadow-2xl scale-[0.98]'
+            : 'bg-black/40 border-2 backdrop-blur-xl'
+        } rounded-3xl px-6 py-3`}
         style={{
-          borderColor: isScrolled ? `${colors.primary}40` : `${colors.primary}20`,
-          boxShadow: isScrolled ? `0 25px 50px ${colors.primary}20` : undefined,
+          borderColor: isScrolled ? `${colors.primary}50` : `${colors.primary}25`,
+          boxShadow: isScrolled
+            ? `0 20px 60px -10px ${colors.primary}30, 0 0 100px -20px ${colors.primary}20, inset 0 1px 0 rgba(255,255,255,0.1)`
+            : `0 8px 32px -8px ${colors.primary}15, inset 0 1px 0 rgba(255,255,255,0.05)`,
           minWidth: '1000px',
           maxWidth: '1050px',
+          background: isScrolled
+            ? `linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.75) 100%)`
+            : `linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.3) 100%)`,
         }}
       >
         <div className="flex items-center justify-between gap-6">
-          <Link to="/" className="flex items-center">
-            <h1 
-              className="font-orbitron font-black text-xl transition-all duration-200 hover:scale-105 cursor-pointer"
-              style={{
-                color: colors.primary,
-                textShadow: `0 0 20px ${colors.primary}50`,
-              }}
-            >
-              RONIX
-              {/* <span className="inline-block ml-1 text-sm animate-bounce opacity-60">
-                🎃
-              </span> */}
-            </h1>
+          <Link to="/" className="flex items-center group">
+            <div className="relative">
+              <h1
+                className="font-orbitron font-black text-2xl transition-all duration-300 cursor-pointer relative z-10"
+                style={{
+                  color: colors.primary,
+                  textShadow: `0 0 30px ${colors.primary}60, 0 0 15px ${colors.primary}40`,
+                }}
+              >
+                RONIX
+              </h1>
+              <div
+                className="absolute -inset-2 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl -z-10"
+                style={{
+                  background: `radial-gradient(circle, ${colors.primary}30, transparent 70%)`,
+                }}
+              ></div>
+            </div>
           </Link>
 
-          <div className="hidden sm:flex items-center space-x-4">
+          <div className="hidden sm:flex items-center space-x-2">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
                 onClick={() => handleNavClick(item.path)}
-                className={`relative text-gray-300 hover:text-white transition-all duration-300 font-medium text-sm tracking-wide group py-2 px-2 rounded-lg font-orbitron ${
+                className={`relative text-gray-300 hover:text-white transition-all duration-300 font-semibold text-sm tracking-wide group py-2.5 px-4 rounded-xl font-orbitron ${
                   location.pathname === item.path ? 'text-white' : ''
                 }`}
                 style={{
-                  backgroundColor: location.pathname === item.path ? `${colors.primary}15` : 'transparent',
-                  border: location.pathname === item.path ? `1px solid ${colors.primary}30` : '1px solid transparent',
+                  backgroundColor: location.pathname === item.path ? `${colors.primary}20` : 'transparent',
+                  border: location.pathname === item.path ? `1px solid ${colors.primary}40` : '1px solid transparent',
+                  boxShadow: location.pathname === item.path ? `0 0 20px ${colors.primary}20, inset 0 1px 0 rgba(255,255,255,0.1)` : 'none',
                 }}
               >
-                {item.name}
-                <span 
+                <span className="relative z-10">{item.name}</span>
+                {location.pathname === item.path && (
+                  <div
+                    className="absolute inset-0 rounded-xl opacity-50"
+                    style={{
+                      background: `linear-gradient(135deg, ${colors.primary}15, transparent)`,
+                    }}
+                  ></div>
+                )}
+                <span
                   className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 transition-all duration-300 group-hover:w-full rounded-full"
                   style={{
                     background: `linear-gradient(90deg, transparent, ${colors.primaryLight}, ${colors.primary}, ${colors.primaryLight}, transparent)`,
                     boxShadow: `0 0 8px ${colors.primary}60`,
                   }}
                 ></span>
-                <span 
+                <span
                   className="absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 w-0 h-1 transition-all duration-300 group-hover:w-3/4 rounded-full blur-sm opacity-0 group-hover:opacity-100"
                   style={{
                     background: `linear-gradient(90deg, transparent, ${colors.primary}80, transparent)`,
@@ -111,25 +131,27 @@ const Navigation: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2">
             <div className="relative group">
               <button
                 onClick={() => setShowThemeMenu(!showThemeMenu)}
-                className="flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-300 hover:scale-105 relative overflow-hidden"
+                className="flex items-center justify-center w-11 h-11 border-2 rounded-xl transition-all duration-300 hover:scale-105 relative overflow-hidden"
                 style={{
-                  borderColor: `${colors.primary}30`,
-                  backgroundColor: showThemeMenu ? `${colors.primary}15` : undefined,
-                  boxShadow: showThemeMenu ? `0 0 20px ${colors.primary}40` : undefined,
+                  borderColor: showThemeMenu ? `${colors.primary}60` : `${colors.primary}30`,
+                  backgroundColor: showThemeMenu ? `${colors.primary}20` : 'rgba(0,0,0,0.4)',
+                  boxShadow: showThemeMenu
+                    ? `0 0 30px ${colors.primary}40, inset 0 1px 0 rgba(255,255,255,0.1)`
+                    : `0 0 15px ${colors.primary}10`,
                 }}
               >
-                <div 
+                <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-300"
                   style={{
-                    background: `linear-gradient(135deg, ${colors.primary}20, ${colors.primary}10)`,
+                    background: `radial-gradient(circle at center, ${colors.primary}25, transparent 70%)`,
                   }}
                 ></div>
                 <div className="relative z-10">
-                <Palette size={16} style={{ color: colors.primaryLight }} />
+                  <Palette size={18} style={{ color: colors.primaryLight }} />
                 </div>
               </button>
 
@@ -223,24 +245,34 @@ const Navigation: React.FC = () => {
               )}
             </div>
 
-            <button 
+            <button
               onClick={() => window.open('https://discord.com/invite/ronix', '_blank')}
-              className="flex items-center justify-center w-10 h-10 bg-black/30 border rounded-xl transition-all duration-200 hover:scale-105 group"
+              className="flex items-center justify-center w-11 h-11 border-2 rounded-xl transition-all duration-300 hover:scale-110 group relative overflow-hidden"
               style={{
                 borderColor: `${colors.primary}30`,
+                backgroundColor: 'rgba(0,0,0,0.4)',
+                boxShadow: `0 0 15px ${colors.primary}10`,
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = `${colors.primary}15`;
+                e.currentTarget.style.backgroundColor = `${colors.primary}20`;
                 e.currentTarget.style.borderColor = `${colors.primary}60`;
+                e.currentTarget.style.boxShadow = `0 0 25px ${colors.primary}30, inset 0 1px 0 rgba(255,255,255,0.1)`;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+                e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.4)';
                 e.currentTarget.style.borderColor = `${colors.primary}30`;
+                e.currentTarget.style.boxShadow = `0 0 15px ${colors.primary}10`;
               }}
             >
-              <FaDiscord 
-                className="text-gray-300 group-hover:text-white transition-colors duration-200" 
-                size={14}
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                style={{
+                  background: `radial-gradient(circle at center, ${colors.primary}20, transparent 70%)`,
+                }}
+              ></div>
+              <FaDiscord
+                className="text-gray-300 group-hover:text-white transition-colors duration-300 relative z-10"
+                size={18}
               />
             </button>
 
@@ -266,8 +298,7 @@ const Navigation: React.FC = () => {
             onClick={() => setIsMobileMenuOpen(false)}
           ></div>
           
-          <div 
-            className="absolute top-20 left-4 right-4 bg-black/95 backdrop-blur-xl border rounded-3xl p-8 animate-slideDown shadow-2xl"
+          <div
             className="absolute top-20 left-4 right-4 bg-black/95 backdrop-blur-xl border rounded-2xl p-4 animate-slideDown shadow-2xl"
             style={{ 
               borderColor: `${colors.primary}40`,

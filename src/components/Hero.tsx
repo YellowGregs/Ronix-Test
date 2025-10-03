@@ -8,10 +8,10 @@ const Hero: React.FC = () => {
   const colors = getThemeColors();
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 px-4 sm:px-6">
+    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-24 px-4 sm:px-6">
 
 
-      <div className="text-center z-10 max-w-5xl mx-auto w-full">
+      <div className="text-center z-10 max-w-5xl mx-auto w-full flex flex-col items-center justify-center">
         <div className="mb-10 relative">
           <div className="inline-block relative group">
             <div
@@ -22,7 +22,7 @@ const Hero: React.FC = () => {
             />
 
             <h1
-              className="font-orbitron font-black text-6xl sm:text-7xl md:text-8xl mb-6 relative inline-block"
+              className="font-orbitron font-black text-6xl sm:text-7xl md:text-8xl mb-5 relative inline-block"
               style={{
                 color: colors.primary,
                 textShadow: `0 0 40px ${colors.primary}70, 0 0 80px ${colors.primary}40, 0 5px 15px rgba(0,0,0,0.5)`,
@@ -66,18 +66,18 @@ const Hero: React.FC = () => {
           </div>
         </div>
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8 animate-fadeInUp leading-tight">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 animate-fadeInUp leading-tight">
           The Ultimate Roblox Utility
         </h2>
 
-        <p className="text-xl sm:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed animate-fadeInUp font-light">
+        <p className="text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed animate-fadeInUp font-light">
           The ultimate solution for undetected, stable, and performant automation
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fadeInUp">
           <Link
             to="/download"
-            className="group relative flex items-center gap-4 text-white px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-500 hover:scale-105 overflow-hidden shadow-2xl"
+            className="group relative flex items-center gap-3 text-white px-7 py-3.5 rounded-2xl font-semibold text-base transition-all duration-500 hover:scale-105 overflow-hidden shadow-2xl"
             style={{
               background: `linear-gradient(135deg, ${colors.primary}, ${colors.primaryDark})`,
               boxShadow: `0 10px 40px ${colors.primary}50, inset 0 1px 0 rgba(255,255,255,0.2)`,
@@ -106,16 +106,16 @@ const Hero: React.FC = () => {
               <Sparkles size={16} style={{ color: 'rgba(255,255,255,0.8)' }} className="animate-pulse" />
             </div>
 
-            <div className="relative z-10 flex items-center gap-4">
+            <div className="relative z-10 flex items-center gap-3">
               <div
-                className="flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-12"
+                className="flex items-center justify-center w-7 h-7 rounded-xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-12"
                 style={{
                   background: `linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.15))`,
                   boxShadow: `0 0 20px ${colors.primary}80, inset 0 1px 0 rgba(255,255,255,0.4)`,
                   border: `1px solid rgba(255,255,255,0.3)`,
                 }}
               >
-                <Download size={18} className="text-white drop-shadow-lg" />
+                <Download size={16} className="text-white drop-shadow-lg" />
               </div>
               <span className="font-bold tracking-wide">Download Now</span>
             </div>
@@ -123,7 +123,7 @@ const Hero: React.FC = () => {
 
           <Link
             to="/premium"
-            className="group relative flex items-center gap-3 text-white px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-500 hover:scale-105 overflow-hidden"
+            className="group relative flex items-center gap-3 text-white px-7 py-3.5 rounded-2xl font-semibold text-base transition-all duration-500 hover:scale-105 overflow-hidden"
             style={{
               background: `linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4))`,
               boxShadow: `0 10px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1)`,
@@ -148,7 +148,7 @@ const Hero: React.FC = () => {
             />
 
             <div className="relative z-10 flex items-center gap-3">
-              <Sparkles size={18} style={{ color: colors.primaryLight }} className="group-hover:animate-spin" />
+              <Sparkles size={16} style={{ color: colors.primaryLight }} className="group-hover:animate-spin" />
               <span className="font-bold tracking-wide">View Premium</span>
             </div>
           </Link>

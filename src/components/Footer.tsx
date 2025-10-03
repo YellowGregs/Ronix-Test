@@ -15,18 +15,21 @@ const Footer: React.FC = () => {
   }; 
 
   return ( 
-    <footer className="bg-black/95 border-t py-8 px-4 sm:px-6 relative overflow-hidden"
-            style={{ borderColor: `${colors.primary}20` }}>
-      <div className="absolute top-4 left-8 text-lg opacity-15 animate-float" style={{ animationDelay: '1s' }}>
+    <footer className="bg-black/95 border-t-2 py-10 px-4 sm:px-6 relative overflow-hidden"
+            style={{
+              borderColor: `${colors.primary}30`,
+              boxShadow: `inset 0 1px 0 rgba(255,255,255,0.05)`,
+            }}>
+      <div className="absolute top-8 left-[3%] text-xl opacity-8 animate-float" style={{ animationDelay: '0s' }}>
         🕷️
       </div>
-      <div className="absolute top-6 right-12 text-base opacity-20 animate-float" style={{ animationDelay: '3s' }}>
+      <div className="absolute top-6 right-[4%] text-lg opacity-10 animate-float" style={{ animationDelay: '2s' }}>
         🦇
       </div>
-      <div className="absolute bottom-4 left-1/4 text-sm opacity-10 animate-float" style={{ animationDelay: '2s' }}>
+      <div className="absolute bottom-6 left-[6%] text-base opacity-6 animate-float" style={{ animationDelay: '4s' }}>
         👻
       </div>
-      <div className="absolute bottom-6 right-1/3 text-lg opacity-18 animate-float" style={{ animationDelay: '0s' }}>
+      <div className="absolute bottom-8 right-[5%] text-xl opacity-9 animate-float" style={{ animationDelay: '6s' }}>
         🎃
       </div>
       
@@ -55,23 +58,30 @@ const Footer: React.FC = () => {
             <div className="flex space-x-3">
               <button
                 onClick={handleDiscordClick}
-                className="flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-300 hover:scale-110 border group"
+                className="flex items-center justify-center w-11 h-11 rounded-xl transition-all duration-300 hover:scale-110 border-2 group relative overflow-hidden"
                 style={{
                   backgroundColor: `${colors.primary}15`,
-                  borderColor: `${colors.primary}30`,
+                  borderColor: `${colors.primary}35`,
+                  boxShadow: `0 0 15px ${colors.primary}10`,
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = colors.primary;
-                  e.currentTarget.style.borderColor = colors.primary;
-                  e.currentTarget.style.boxShadow = `0 0 20px ${colors.primary}50`;
+                  e.currentTarget.style.borderColor = colors.primaryLight;
+                  e.currentTarget.style.boxShadow = `0 0 25px ${colors.primary}60, inset 0 1px 0 rgba(255,255,255,0.2)`;
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = `${colors.primary}15`;
-                  e.currentTarget.style.borderColor = `${colors.primary}30`;
-                  e.currentTarget.style.boxShadow = 'none';
+                  e.currentTarget.style.borderColor = `${colors.primary}35`;
+                  e.currentTarget.style.boxShadow = `0 0 15px ${colors.primary}10`;
                 }}
               >
-                <FaDiscord className="text-gray-300 group-hover:text-white transition-colors duration-300" size={16} />
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    background: `radial-gradient(circle at center, rgba(255,255,255,0.2), transparent 70%)`,
+                  }}
+                ></div>
+                <FaDiscord className="text-gray-300 group-hover:text-white transition-colors duration-300 relative z-10" size={18} />
               </button>
             </div>
           </div>
@@ -113,9 +123,12 @@ const Footer: React.FC = () => {
           ))}
         </div>
 
-        <div 
-          className="border-t pt-4 flex flex-col lg:flex-row justify-between items-center gap-3"
-          style={{ borderColor: `${colors.primary}20` }}
+        <div
+          className="border-t pt-5 flex flex-col lg:flex-row justify-between items-center gap-3"
+          style={{
+            borderColor: `${colors.primary}30`,
+            boxShadow: `inset 0 1px 0 rgba(255,255,255,0.03)`,
+          }}
         >
           <div className="text-gray-400 text-sm font-orbitron text-center lg:text-left">
             © 2025 Ronix Hub. All rights reserved.

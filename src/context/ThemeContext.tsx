@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-export type Theme = 'purple' | 'gray' | 'green' | 'red' | 'blue';
+export type Theme = 'purple' | 'gray' | 'green' | 'red' | 'blue' | 'orange';
 
 interface ThemeContextType {
   theme: Theme;
@@ -23,6 +23,15 @@ const themeColors = {
     primary: '#F97316',
     primaryLight: '#FB923C',
     primaryDark: '#C2410C',
+    gradient: 'from-orange-400 via-orange-500 to-orange-700',
+    border: 'border-orange-500/30',
+    borderHover: 'border-orange-500/80',
+    glow: 'shadow-orange-500/20',
+  },
+  orange: {
+    primary: '#A855F7',
+    primaryLight: '#C084FC',
+    primaryDark: '#7E22CE',
     gradient: 'from-purple-400 via-purple-500 to-purple-700',
     border: 'border-purple-500/30',
     borderHover: 'border-purple-500/80',
@@ -68,9 +77,11 @@ const themeColors = {
 
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
-    // Load theme from localStorage on initial load
     const savedTheme = localStorage.getItem('ronix-theme');
-    return (savedTheme as Theme) || 'purple';
+    if (savedTheme) {
+      return savedTheme as Theme;
+    }
+    return 'purple';
   });
 
   const setTheme = (newTheme: Theme) => {
