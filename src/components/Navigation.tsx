@@ -246,7 +246,7 @@ const Navigation: React.FC = () => {
             </div>
 
             <button
-              onClick={() => window.open('https://discord.com/invite/ronix', '_blank')}
+              onClick={() => window.open('https://discord.gg/ronixstudios', '_blank')}
               className="flex items-center justify-center w-11 h-11 border-2 rounded-xl transition-all duration-300 hover:scale-110 group relative overflow-hidden"
               style={{
                 borderColor: `${colors.primary}30`,
