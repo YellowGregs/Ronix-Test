@@ -7,7 +7,7 @@ const Footer: React.FC = () => {
   const colors = getThemeColors();
 
   const handleDiscordClick = () => {
-    window.open('https://discord.com/invite/ronix', '_blank');
+    window.open('https://discord.gg/ronixstudios', '_blank');
   };
 
   const footerLinks = {
