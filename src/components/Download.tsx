@@ -18,15 +18,15 @@ const Download: React.FC = () => {
   const colors = getThemeColors();
 
   const platforms = [
-    { 
-      id: 'windows', 
-      name: 'Windows', 
-      icon: <FaWindows size={20} />,  
-      version: 'v1.0.0',
-      url: 'https://bstshrt.com/Varek/x4p',
-      manualStatus: null,
-      description: 'Window Utility',
-    },
+    // { 
+    //   id: 'windows', 
+    //   name: 'Windows', 
+    //   icon: <FaWindows size={20} />,  
+    //   version: 'v1.0.0',
+    //   url: 'https://bstshrt.com/Varek/x4p',
+    //   manualStatus: null,
+    //   description: 'Window Utility',
+    // },
     { 
       id: 'macos', 
       name: 'macOS', 
@@ -45,24 +45,24 @@ const Download: React.FC = () => {
       manualStatus: null,
       description: 'iOS Utility for iPhone and iPad devices.',
     },
-    { 
-      id: 'android', 
-      name: 'Android', 
-      icon: <FaAndroid size={20} />, 
-      version: 'v1.0.0',
-      url: 'https://bstshrt.com/Varek/x4p',
-      manualStatus: null,
-      description: 'Android Utility',
-    },
-    { 
-      id: 'vietnam', 
-      name: 'Vietnam', 
-      icon: <span className="text-xl">🇻🇳</span>, 
-      version: 'v1.0.0',
-      url: 'https://bstshrt.com/Varek/x4p',
-      manualStatus: null,
-      description: 'A Utility for vietnam region user.',
-    },
+    // { 
+    //   id: 'android', 
+    //   name: 'Android', 
+    //   icon: <FaAndroid size={20} />, 
+    //   version: 'v1.0.0',
+    //   url: 'https://bstshrt.com/Varek/x4p',
+    //   manualStatus: null,
+    //   description: 'Android Utility',
+    // },
+    // { 
+    //   id: 'vietnam', 
+    //   name: 'Vietnam', 
+    //   icon: <span className="text-xl">🇻🇳</span>, 
+    //   version: 'v1.0.0',
+    //   url: 'https://bstshrt.com/Varek/x4p',
+    //   manualStatus: null,
+    //   description: 'A Utility for vietnam region user.',
+    // },
   ];
 
   const _PlatformStatus = (platform: typeof platforms[0]) => {
