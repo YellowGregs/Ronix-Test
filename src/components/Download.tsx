@@ -9,7 +9,7 @@ import Notification from './Notification';
 const Download: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const [selectedPlatform, setSelectedPlatform] = useState('android');
+  const [selectedPlatform, setSelectedPlatform] = useState('macos');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [userCountry, setUserCountry] = useState<string | null>(null);
