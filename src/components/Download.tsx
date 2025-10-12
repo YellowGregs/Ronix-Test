@@ -117,7 +117,7 @@ const Download: React.FC = () => {
     if (platformParam && platforms.some(p => p.id === platformParam)) {
       setSelectedPlatform(platformParam);
     } else if (!platformParam) {
-      setSearchParams({ platform: 'android' });
+      setSearchParams({ platform: 'macos' });
     }
   }, [searchParams, setSearchParams]);
 
